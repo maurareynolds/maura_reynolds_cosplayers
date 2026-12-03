@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starlix | Inicio</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital@1&family=Montserrat:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/functions.js"></script>
+</head>
+<body data-pagina="inicio" class="con-hero">
+
+    <header class="navbar">
+        <div>
+            <button type="button" class="icono-nav" id="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-lateral"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <a class="logo" href="index.html"><img class="logo-icono" src="img/logo.png" alt="">Starlix</a>
+        <div class="nav-acciones">
+            <a class="icono-nav" href="explorar.html" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass"></i></a>
+            <div class="nav-notificaciones">
+                <button type="button" class="icono-nav btn-notificaciones" aria-label="Notificaciones" aria-expanded="false" aria-controls="panel-notificaciones"><i class="fa-regular fa-bell"></i><span class="insignia oculto"></span></button>
+            </div>
+            <a class="avatar avatar-usuario" href="perfil.html" aria-label="Mi perfil"><i class="fa-solid fa-user"></i></a>
+        </div>
+    </header>
+
+    <nav class="menu-lateral" id="menu-lateral" aria-label="Menú principal">
+        <div class="menu-encabezado">
+            <a class="logo" href="index.html"><img class="logo-icono" src="img/logo.png" alt="">Starlix</a>
+            <button type="button" class="icono-nav" id="btn-cerrar-menu" aria-label="Cerrar menú"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p class="menu-titulo">Descubre</p>
+        <a href="index.html" data-seccion="inicio"><i class="fa-solid fa-house"></i>Inicio</a>
+        <a href="explorar.html" data-seccion="explorar"><i class="fa-regular fa-compass"></i>Explorar</a>
+        <a href="explorar.html?tipo=Tutorial"><i class="fa-solid fa-play"></i>Tutoriales</a>
+        <a href="explorar.html?tipo=Plantilla"><i class="fa-solid fa-scissors"></i>Plantillas</a>
+        <a href="explorar.html?tipo=Material"><i class="fa-solid fa-cube"></i>Materiales</a>
+        <a href="explorar.html?tipo=Gu%C3%ADa"><i class="fa-solid fa-book-open"></i>Guías</a>
+        <a href="comunidad.html" data-seccion="comunidad"><i class="fa-solid fa-users"></i>Comunidad</a>
+        <p class="menu-titulo">Mi cuenta</p>
+        <a href="proyecto.html" data-seccion="proyecto"><i class="fa-solid fa-list-check"></i>Mi proyecto</a>
+        <a href="perfil.html" data-seccion="perfil"><i class="fa-regular fa-user"></i>Mi perfil</a>
+        <a href="perfil.html#guardados"><i class="fa-regular fa-bookmark"></i>Guardados</a>
+    </nav>
+    <div class="fondo-menu oculto" id="fondo-menu"></div>
+
+    <section class="panel-notificaciones oculto" id="panel-notificaciones" aria-label="Notificaciones">
+        <div class="panel-encabezado">
+            <h2>Notificaciones</h2>
+            <button type="button" class="boton-texto" id="btn-leer-todas">Marcar como leídas</button>
+        </div>
+        <ul id="lista-notificaciones"></ul>
+    </section>
+
+    <main>
+        <section class="hero" aria-label="Destacados">
+            <span class="arte" id="hero-arte" style="--tono: 28"></span>
+            <div class="contenedor hero-contenido">
+                <div class="hero-slide activo" id="slide-1" data-tono="28">
+                    <p class="ceja">Comunidad de cosplay</p>
+                    <h1>¡Encuentra inspiración para tu próximo cosplay!</h1>
+                    <p class="hero-texto">Aprende, crea y comparte con nuestra comunidad.</p>
+                </div>
+                <div class="hero-slide" id="slide-2" data-tono="200">
+                    <p class="ceja">Tutoriales</p>
+                    <p class="hero-titulo">Tutoriales paso a paso</p>
+                    <p class="hero-texto">Desde pelucas hasta armaduras, a tu ritmo y con materiales fáciles de conseguir.</p>
+                </div>
+                <div class="hero-slide" id="slide-3" data-tono="330">
+                    <p class="ceja">Mi proyecto</p>
+                    <p class="hero-titulo">Registra tu progreso</p>
+                    <p class="hero-texto">Sube tus avances, marca cada paso y comparte tu cosplay al terminar.</p>
+                </div>
+                <form class="buscador" action="explorar.html" method="get" role="search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" name="q" placeholder="Buscar personajes, tutoriales o recursos..." aria-label="Buscar personajes, tutoriales o recursos">
+                    <button type="submit" class="boton" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass solo-movil"></i><span>Buscar</span></button>
+                </form>
+                <div class="hero-pie">
+                    <div class="puntos" role="tablist" aria-label="Elegir destacado">
+                        <button type="button" role="tab" aria-selected="true" aria-controls="slide-1" aria-label="Destacado 1"></button>
+                        <button type="button" role="tab" aria-selected="false" aria-controls="slide-2" aria-label="Destacado 2"></button>
+                        <button type="button" role="tab" aria-selected="false" aria-controls="slide-3" aria-label="Destacado 3"></button>
+                    </div>
+                    <div class="hero-datos">
+                        <div><strong id="dato-recursos">0</strong>recursos</div>
+                        <div><strong id="dato-publicaciones">0</strong>publicaciones</div>
+                        <div><strong id="dato-eventos">0</strong>eventos</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="contenedor accesos-envoltura">
+            <nav class="accesos" aria-label="Accesos rápidos">
+                <a class="acceso" href="explorar.html"><i class="fa-regular fa-compass"></i>Explorar</a>
+                <a class="acceso" href="explorar.html?tipo=Tutorial"><i class="fa-solid fa-play"></i>Tutoriales</a>
+                <a class="acceso" href="explorar.html?tipo=Plantilla"><i class="fa-solid fa-scissors"></i>Plantillas</a>
+                <a class="acceso" href="explorar.html?tipo=Material"><i class="fa-solid fa-cube"></i>Materiales</a>
+                <a class="acceso" href="explorar.html?tipo=Gu%C3%ADa"><i class="fa-solid fa-book-open"></i>Guías</a>
+                <a class="acceso" href="comunidad.html"><i class="fa-solid fa-users"></i>Comunidad</a>
+            </nav>
+        </div>
+
+        <section class="contenedor seccion">
+            <div class="seccion-encabezado">
+                <div>
+                    <p class="ceja">Aprende paso a paso</p>
+                    <h2 class="titulo-seccion">Recomendados</h2>
+                </div>
+                <a class="ver-todo" href="explorar.html?tipo=Tutorial">Ver todo <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="recomendados" id="lista-recomendados"></div>
+        </section>
+
+        <section class="banda-frase">
+            <div class="contenedor">
+                <blockquote id="frase-inicio"></blockquote>
+                <cite id="autor-frase"></cite>
+            </div>
+        </section>
+
+        <section class="banda-naranja seccion" aria-labelledby="titulo-tendencias">
+            <div class="contenedor">
+                <h2 class="titulo-seccion titulo-lineas" id="titulo-tendencias">Tendencias en cosplay</h2>
+                <div class="carrusel">
+                    <button type="button" class="flecha flecha-izquierda" aria-label="Ver anteriores" aria-controls="lista-tendencias"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div class="carrusel-pista" id="lista-tendencias" aria-label="Tendencias"></div>
+                    <button type="button" class="flecha flecha-derecha" aria-label="Ver siguientes" aria-controls="lista-tendencias"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="banner-comunidad">
+            <span class="arte" style="--tono: 300"></span>
+            <div class="contenedor banner-contenido">
+                <div>
+                    <p class="ceja">Comunidad Starlix</p>
+                    <h2>Únete a nuestra comunidad</h2>
+                    <p>Comparte tus creaciones, sigue a otros creadores y forma parte de Starlix.</p>
+                </div>
+                <a class="boton" href="comunidad.html">Registrarse <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie-pagina">
+        <div class="contenedor pie-columnas">
+            <section class="pie-marca">
+                <a class="logo" href="index.html"><img class="logo-icono" src="img/logo.png" alt="">Starlix</a>
+                <p>Tutoriales, plantillas y una comunidad para dar vida a tus personajes favoritos.</p>
+                <address>La Paz, Bolivia<br>Lunes a viernes, de 9:00 a 18:00</address>
+            </section>
+            <section>
+                <h2>Newsletter</h2>
+                <form class="form-newsletter" id="form-newsletter" novalidate>
+                    <p>Recibe cada mes nuevos tutoriales y eventos.</p>
+                    <input type="text" id="newsletter-nombre" placeholder="Nombre" aria-label="Nombre" autocomplete="name" maxlength="40">
+                    <input type="email" id="newsletter-correo" placeholder="Correo electrónico" aria-label="Correo electrónico" autocomplete="email" maxlength="80" required>
+                    <button type="submit" class="boton">Suscribirme</button>
+                </form>
+            </section>
+            <section class="pie-frase">
+                <h2>Frase</h2>
+                <blockquote>“Cada costura es un paso más cerca de convertirte en tu personaje.”</blockquote>
+                <cite>Mika_cos · Comunidad Starlix</cite>
+            </section>
+            <nav aria-label="Enlaces del sitio">
+                <h2>Menú</h2>
+                <div class="pie-menu">
+                    <a href="index.html">Inicio</a>
+                    <a href="explorar.html">Explorar</a>
+                    <a href="explorar.html?tipo=Tutorial">Tutoriales</a>
+                    <a href="explorar.html?tipo=Plantilla">Plantillas</a>
+                    <a href="explorar.html?tipo=Material">Materiales</a>
+                    <a href="explorar.html?tipo=Gu%C3%ADa">Guías</a>
+                    <a href="comunidad.html">Comunidad</a>
+                    <a href="proyecto.html">Mi proyecto</a>
+                    <a href="perfil.html">Mi perfil</a>
+                    <a href="perfil.html#guardados">Guardados</a>
+                </div>
+            </nav>
+        </div>
+        <div class="pie-legal">
+            <div class="contenedor">
+                <span>© 2026 Starlix. Proyecto académico.</span>
+                <span>Hecho para la comunidad cosplay</span>
+            </div>
+        </div>
+    </footer>
+
+    <nav class="barra-inferior solo-movil" aria-label="Navegación rápida">
+        <a href="index.html" data-seccion="inicio"><i class="fa-solid fa-house"></i>Inicio</a>
+        <a href="explorar.html" data-seccion="explorar"><i class="fa-regular fa-compass"></i>Explorar</a>
+        <a href="proyecto.html?nuevo=1" class="boton-crear" aria-label="Crear nuevo proyecto"><i class="fa-solid fa-plus"></i></a>
+        <button type="button" class="btn-notificaciones" aria-expanded="false" aria-controls="panel-notificaciones"><i class="fa-regular fa-bell"></i><span class="insignia oculto"></span>Notificaciones</button>
+        <a href="perfil.html" data-seccion="perfil"><i class="fa-regular fa-user"></i>Perfil</a>
+    </nav>
+
+</body>
+</html>

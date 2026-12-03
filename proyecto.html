@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starlix | Mi proyecto</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital@1&family=Montserrat:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/functions.js"></script>
+</head>
+<body data-pagina="proyecto">
+
+    <header class="navbar">
+        <div>
+            <button type="button" class="icono-nav" id="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-lateral"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <a class="logo" href="index.html"><img class="logo-icono" src="img/logo.png" alt="">Starlix</a>
+        <div class="nav-acciones">
+            <a class="icono-nav" href="explorar.html" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass"></i></a>
+            <div class="nav-notificaciones">
+                <button type="button" class="icono-nav btn-notificaciones" aria-label="Notificaciones" aria-expanded="false" aria-controls="panel-notificaciones"><i class="fa-regular fa-bell"></i><span class="insignia oculto"></span></button>
+            </div>
+            <a class="avatar avatar-usuario" href="perfil.html" aria-label="Mi perfil"><i class="fa-solid fa-user"></i></a>
+        </div>
+    </header>
+
+    <nav class="menu-lateral" id="menu-lateral" aria-label="Menú principal">
+        <div class="menu-encabezado">
+            <a class="logo" href="index.html"><img class="logo-icono" src="img/logo.png" alt="">Starlix</a>
+            <button type="button" class="icono-nav" id="btn-cerrar-menu" aria-label="Cerrar menú"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p class="menu-titulo">Descubre</p>
+        <a href="index.html" data-seccion="inicio"><i class="fa-solid fa-house"></i>Inicio</a>
+        <a href="explorar.html" data-seccion="explorar"><i class="fa-regular fa-compass"></i>Explorar</a>
+        <a href="explorar.html?tipo=Tutorial"><i class="fa-solid fa-play"></i>Tutoriales</a>
+        <a href="explorar.html?tipo=Plantilla"><i class="fa-solid fa-scissors"></i>Plantillas</a>
+        <a href="explorar.html?tipo=Material"><i class="fa-solid fa-cube"></i>Materiales</a>
+        <a href="explorar.html?tipo=Gu%C3%ADa"><i class="fa-solid fa-book-open"></i>Guías</a>
+        <a href="comunidad.html" data-seccion="comunidad"><i class="fa-solid fa-users"></i>Comunidad</a>
+        <p class="menu-titulo">Mi cuenta</p>
+        <a href="proyecto.html" data-seccion="proyecto"><i class="fa-solid fa-list-check"></i>Mi proyecto</a>
+        <a href="perfil.html" data-seccion="perfil"><i class="fa-regular fa-user"></i>Mi perfil</a>
+        <a href="perfil.html#guardados"><i class="fa-regular fa-bookmark"></i>Guardados</a>
+    </nav>
+    <div class="fondo-menu oculto" id="fondo-menu"></div>
+
+    <section class="panel-notificaciones oculto" id="panel-notificaciones" aria-label="Notificaciones">
+        <div class="panel-encabezado">
+            <h2>Notificaciones</h2>
+            <button type="button" class="boton-texto" id="btn-leer-todas">Marcar como leídas</button>
+        </div>
+        <ul id="lista-notificaciones"></ul>
+    </section>
+
+    <main>
+        <section class="cabecera-pagina">
+            <span class="arte" id="arte-cabecera" style="--tono: 195"></span>
+            <div class="contenedor">
+                <p class="ceja">Mi proyecto de cosplay</p>
+                <h1 id="nombre-proyecto">Mi proyecto</h1>
+                <p id="texto-personaje">Personaje: <span id="personaje"></span></p>
+            </div>
+        </section>
+
+        <div class="contenedor">
+            <p id="estado" class="estado oculto" aria-live="polite"></p>
+
+            <div id="contenido-proyecto">
+                <section class="proyecto">
+                    <label class="foto-proyecto" id="foto-proyecto">
+                        <span class="cambiar-foto"><i class="fa-solid fa-camera"></i>Cambiar foto</span>
+                        <input type="file" accept="image/*" id="input-portada" aria-label="Cambiar foto del proyecto">
+                    </label>
+
+                    <div class="proyecto-info">
+                        <div class="progreso">
+                            <span class="etiqueta-seccion">Progreso</span>
+                            <div class="barra" role="progressbar" aria-label="Progreso del proyecto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barra">
+                                <div class="relleno" id="barra-relleno"></div>
+                            </div>
+                            <span id="porcentaje-barra">0%</span>
+                        </div>
+                        <ul class="checklist" id="checklist"></ul>
+                    </div>
+
+                    <aside class="card-progreso">
+                        <h2>Mi progreso</h2>
+                        <div class="anillo">
+                            <svg viewBox="0 0 120 120" aria-hidden="true">
+                                <circle class="anillo-fondo" cx="60" cy="60" r="52"></circle>
+                                <circle class="anillo-valor" id="anillo-valor" cx="60" cy="60" r="52"></circle>
+                            </svg>
+                            <p class="porcentaje-grande" id="porcentaje-card">0%</p>
+                        </div>
+                        <p id="pasos-texto">0 de 5 pasos</p>
+                        <p class="felicitacion oculto" id="felicitacion">¡Proyecto terminado!</p>
+                    </aside>
+                </section>
+
+                <form id="form-editar" class="formulario form-editar oculto">
+                    <label>Nombre del proyecto
+                        <input type="text" id="input-nombre" maxlength="40" required>
+                    </label>
+                    <label>Personaje
+                        <input type="text" id="input-personaje" maxlength="40" required>
+                    </label>
+                    <button type="submit" class="boton">Guardar cambios</button>
+                    <button type="button" class="boton-texto" id="btn-cancelar">Cancelar</button>
+                    <button type="button" class="boton-texto boton-peligro" id="btn-eliminar-proyecto">Eliminar proyecto</button>
+                </form>
+
+                <section class="seccion">
+                    <div class="seccion-encabezado">
+                        <div>
+                            <p class="ceja">Galería</p>
+                            <h2 class="titulo-seccion">Mis avances</h2>
+                        </div>
+                        <button type="button" class="boton boton-borde" id="btn-editar" aria-expanded="false" aria-controls="form-editar">
+                            <i class="fa-solid fa-pencil"></i> Editar proyecto
+                        </button>
+                    </div>
+                    <div class="avances" id="avances"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="pie-pagina">
+        <div class="contenedor pie-columnas">
+            <section class="pie-marca">
+                <a class="logo" href="index.html"><img class="logo-icono" src="img/logo.png" alt="">Starlix</a>
+                <p>Tutoriales, plantillas y una comunidad para dar vida a tus personajes favoritos.</p>
+                <address>La Paz, Bolivia<br>Lunes a viernes, de 9:00 a 18:00</address>
+            </section>
+            <section>
+                <h2>Newsletter</h2>
+                <form class="form-newsletter" id="form-newsletter" novalidate>
+                    <p>Recibe cada mes nuevos tutoriales y eventos.</p>
+                    <input type="text" id="newsletter-nombre" placeholder="Nombre" aria-label="Nombre" autocomplete="name" maxlength="40">
+                    <input type="email" id="newsletter-correo" placeholder="Correo electrónico" aria-label="Correo electrónico" autocomplete="email" maxlength="80" required>
+                    <button type="submit" class="boton">Suscribirme</button>
+                </form>
+            </section>
+            <section class="pie-frase">
+                <h2>Frase</h2>
+                <blockquote>“Cada costura es un paso más cerca de convertirte en tu personaje.”</blockquote>
+                <cite>Mika_cos · Comunidad Starlix</cite>
+            </section>
+            <nav aria-label="Enlaces del sitio">
+                <h2>Menú</h2>
+                <div class="pie-menu">
+                    <a href="index.html">Inicio</a>
+                    <a href="explorar.html">Explorar</a>
+                    <a href="explorar.html?tipo=Tutorial">Tutoriales</a>
+                    <a href="explorar.html?tipo=Plantilla">Plantillas</a>
+                    <a href="explorar.html?tipo=Material">Materiales</a>
+                    <a href="explorar.html?tipo=Gu%C3%ADa">Guías</a>
+                    <a href="comunidad.html">Comunidad</a>
+                    <a href="proyecto.html">Mi proyecto</a>
+                    <a href="perfil.html">Mi perfil</a>
+                    <a href="perfil.html#guardados">Guardados</a>
+                </div>
+            </nav>
+        </div>
+        <div class="pie-legal">
+            <div class="contenedor">
+                <span>© 2026 Starlix. Proyecto académico.</span>
+                <span>Hecho para la comunidad cosplay</span>
+            </div>
+        </div>
+    </footer>
+
+    <nav class="barra-inferior solo-movil" aria-label="Navegación rápida">
+        <a href="index.html" data-seccion="inicio"><i class="fa-solid fa-house"></i>Inicio</a>
+        <a href="explorar.html" data-seccion="explorar"><i class="fa-regular fa-compass"></i>Explorar</a>
+        <a href="proyecto.html?nuevo=1" class="boton-crear" aria-label="Crear nuevo proyecto"><i class="fa-solid fa-plus"></i></a>
+        <button type="button" class="btn-notificaciones" aria-expanded="false" aria-controls="panel-notificaciones"><i class="fa-regular fa-bell"></i><span class="insignia oculto"></span>Notificaciones</button>
+        <a href="perfil.html" data-seccion="perfil"><i class="fa-regular fa-user"></i>Perfil</a>
+    </nav>
+
+</body>
+</html>
