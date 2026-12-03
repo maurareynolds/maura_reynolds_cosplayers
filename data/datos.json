@@ -1,0 +1,639 @@
+{
+  "usuario": {
+    "nombre": "CosplayerAria",
+    "usuario": "cosplayeraria",
+    "bio": "Apasionada por el cosplay, el anime y la creación de personajes.",
+    "ciudad": "La Paz, Bolivia",
+    "desde": "2023",
+    "seguidores": 1200,
+    "seguidos": 297,
+    "intereses": [
+      "Anime",
+      "Videojuegos",
+      "Pelucas",
+      "EVA foam",
+      "Maquillaje"
+    ]
+  },
+  "recursos": [
+    {
+      "id": "peluca-anime",
+      "titulo": "Cómo hacer una peluca",
+      "tipo": "Tutorial",
+      "categoria": "Anime",
+      "tema": "Pelucas",
+      "personaje": "Hatsune Miku",
+      "autor": "Mika_cos",
+      "likes": 12400,
+      "duracion": "15 min",
+      "nivel": "Intermedio",
+      "tendencia": true,
+      "recomendado": true,
+      "descripcion": "Aprende a peinar, cortar y fijar una peluca de fibra sintética para lograr coletas largas con volumen y una forma que aguante todo el evento.",
+      "materiales": [
+        "Peluca base de fibra resistente al calor",
+        "Coletas de clip del mismo color",
+        "Cabeza de unicel y alfileres",
+        "Tijeras de peluquería",
+        "Laca de fijación fuerte"
+      ],
+      "pasos": [
+        "Coloca la peluca en la cabeza de unicel y desenrédala con un peine de dientes anchos.",
+        "Corta el flequillo por capas, poco a poco, y revisa el largo frente al espejo.",
+        "Fija las coletas con los clips, dales forma con calor suave y termina con laca."
+      ],
+      "totalComentarios": 124,
+      "comentarios": [
+        {
+          "autor": "Mika_cos",
+          "texto": "¡Me salvó la convención! El truco de la cabeza de unicel es clave."
+        },
+        {
+          "autor": "RenRen",
+          "texto": "¿Cuánto tiempo aguanta la laca? La mía se cae a las pocas horas."
+        }
+      ],
+      "valoracion": 4.8,
+      "tono": 195,
+      "consejo": "Trabaja la fibra con calor bajo y paciencia: es más fácil subir la temperatura que arreglar una coleta derretida.",
+      "imagen": null
+    },
+    {
+      "id": "armadura-eva",
+      "titulo": "Armadura de EVA foam",
+      "tipo": "Tutorial",
+      "categoria": "Videojuegos",
+      "tema": "Armaduras",
+      "personaje": "Caballero de fantasía",
+      "autor": "cosplayeraria",
+      "likes": 620,
+      "duracion": "2 h",
+      "nivel": "Avanzado",
+      "tendencia": true,
+      "recomendado": false,
+      "descripcion": "Construye hombreras y peto con láminas de EVA foam: corte en bisel, pegado, sellado y pintura con efecto metálico.",
+      "materiales": [
+        "Láminas de EVA foam de 5 mm y 10 mm",
+        "Cúter con cuchillas nuevas",
+        "Pegamento de contacto",
+        "Pistola de calor",
+        "Sellador flexible y pintura acrílica"
+      ],
+      "pasos": [
+        "Traslada la plantilla al foam y corta las piezas con la cuchilla inclinada.",
+        "Calienta cada pieza, dale curvatura y únelas con pegamento de contacto.",
+        "Sella la superficie, pinta la base y agrega desgaste con pincel seco."
+      ],
+      "totalComentarios": 87,
+      "comentarios": [
+        {
+          "autor": "ForjaFoam",
+          "texto": "El sellador flexible hace toda la diferencia, no se cuartea."
+        }
+      ],
+      "valoracion": 4.7,
+      "tono": 25,
+      "consejo": "Corta siempre con cuchilla nueva; un filo gastado deja bordes rasgados que se notan al pintar.",
+      "imagen": null
+    },
+    {
+      "id": "plantilla-falda",
+      "titulo": "Plantilla de falda anime",
+      "tipo": "Plantilla",
+      "categoria": "Anime",
+      "tema": "Costura",
+      "personaje": "Uniforme escolar",
+      "autor": "cosplayeraria",
+      "likes": 314,
+      "duracion": "30 min",
+      "nivel": "Principiante",
+      "tendencia": false,
+      "recomendado": false,
+      "descripcion": "Plantilla imprimible de falda tableada en tres tallas, con indicaciones para marcar los pliegues y la pretina.",
+      "materiales": [
+        "Plantilla impresa en tamaño carta",
+        "Tela gabardina o similar",
+        "Tiza de sastre",
+        "Cinta métrica",
+        "Cierre invisible de 18 cm"
+      ],
+      "pasos": [
+        "Imprime la plantilla a escala real y une las hojas con cinta.",
+        "Marca los pliegues sobre la tela y plánchalos antes de coser.",
+        "Cose la pretina, coloca el cierre y ajusta el largo final."
+      ],
+      "totalComentarios": 41,
+      "comentarios": [],
+      "valoracion": 4.5,
+      "tono": 330,
+      "consejo": "Haz primero una prueba en tela barata para ajustar la cintura antes de cortar la tela final.",
+      "imagen": null
+    },
+    {
+      "id": "maquillaje-cosplay",
+      "titulo": "Guía: Maquillaje cosplay",
+      "tipo": "Guía",
+      "categoria": "Series",
+      "tema": "Maquillaje",
+      "personaje": "Personajes de fantasía",
+      "autor": "cosplayeraria",
+      "likes": 278,
+      "duracion": "40 min",
+      "nivel": "Intermedio",
+      "tendencia": true,
+      "recomendado": false,
+      "descripcion": "Técnicas básicas de contorno, delineado y sellado para que el maquillaje se vea bien en fotos y resista varias horas.",
+      "materiales": [
+        "Base de larga duración",
+        "Paleta de contorno",
+        "Delineador líquido",
+        "Polvo traslúcido",
+        "Spray fijador"
+      ],
+      "pasos": [
+        "Prepara la piel, aplica la base y sella con polvo traslúcido.",
+        "Define el contorno según los rasgos del personaje.",
+        "Termina con el delineado y fija todo con spray."
+      ],
+      "totalComentarios": 58,
+      "comentarios": [
+        {
+          "autor": "LunaMakeup",
+          "texto": "Muy útil para fotos con flash, gracias."
+        }
+      ],
+      "valoracion": 4.6,
+      "tono": 280,
+      "consejo": "Toma una foto con flash antes del evento: así ves cómo se verá el maquillaje en las fotos.",
+      "imagen": null
+    },
+    {
+      "id": "espada-foam",
+      "titulo": "Espada ligera de foam",
+      "tipo": "Tutorial",
+      "categoria": "Videojuegos",
+      "tema": "Props",
+      "personaje": "Espadachín",
+      "autor": "ForjaFoam",
+      "likes": 8700,
+      "duracion": "1 h 30 min",
+      "nivel": "Intermedio",
+      "tendencia": true,
+      "recomendado": false,
+      "descripcion": "Crea una espada segura para convenciones con alma de PVC, capas de foam y acabado pintado.",
+      "materiales": [
+        "Tubo de PVC delgado",
+        "EVA foam de 10 mm",
+        "Pegamento de contacto",
+        "Lija fina",
+        "Pintura acrílica plateada"
+      ],
+      "pasos": [
+        "Corta el perfil de la hoja en dos capas de foam y coloca el PVC al centro.",
+        "Pega las capas, lija los bordes y da forma al filo.",
+        "Sella, pinta y agrega detalles en la empuñadura."
+      ],
+      "totalComentarios": 33,
+      "comentarios": [],
+      "valoracion": 4.9,
+      "tono": 210,
+      "consejo": "Revisa las reglas del evento: muchas convenciones piden props sin puntas rígidas.",
+      "imagen": null
+    },
+    {
+      "id": "capa-medieval",
+      "titulo": "Plantilla de capa medieval",
+      "tipo": "Plantilla",
+      "categoria": "Películas",
+      "tema": "Costura",
+      "personaje": "Hechicero",
+      "autor": "RenRen",
+      "likes": 1120,
+      "duracion": "45 min",
+      "nivel": "Principiante",
+      "tendencia": false,
+      "recomendado": false,
+      "descripcion": "Plantilla de capa circular con capucha, fácil de adaptar al largo que necesites.",
+      "materiales": [
+        "Plantilla impresa",
+        "Tela de terciopelo o paño",
+        "Alfileres",
+        "Hilo del mismo color",
+        "Broche metálico"
+      ],
+      "pasos": [
+        "Dobla la tela en cuatro y traza el círculo con la plantilla.",
+        "Corta la abertura del cuello y cose la capucha.",
+        "Haz el dobladillo y coloca el broche."
+      ],
+      "totalComentarios": 19,
+      "comentarios": [],
+      "valoracion": 4.4,
+      "tono": 300,
+      "consejo": "Un dobladillo con peso hace que la capa caiga mejor y se mueva con elegancia.",
+      "imagen": null
+    },
+    {
+      "id": "pinturas-props",
+      "titulo": "Pinturas acrílicas para props",
+      "tipo": "Material",
+      "categoria": "Videojuegos",
+      "tema": "Props",
+      "personaje": "Props y accesorios",
+      "autor": "ForjaFoam",
+      "likes": 450,
+      "duracion": "10 min",
+      "nivel": "Principiante",
+      "tendencia": false,
+      "recomendado": false,
+      "descripcion": "Qué pinturas, selladores y pinceles conviene usar según el material de tus accesorios.",
+      "materiales": [
+        "Imprimante flexible",
+        "Pintura acrílica",
+        "Pinceles planos y redondos",
+        "Barniz mate o brillante"
+      ],
+      "pasos": [
+        "Identifica el material del prop: foam, resina o plástico.",
+        "Elige el imprimante adecuado y aplica dos capas finas.",
+        "Pinta por capas y protege con barniz."
+      ],
+      "totalComentarios": 12,
+      "comentarios": [],
+      "valoracion": 4.3,
+      "tono": 15,
+      "consejo": "Aplica capas finas y deja secar entre cada una; la pintura gruesa se agrieta al doblarse.",
+      "imagen": null
+    },
+    {
+      "id": "viajar-con-props",
+      "titulo": "Guía: Viajar con tus props",
+      "tipo": "Guía",
+      "categoria": "Anime",
+      "tema": "Props",
+      "personaje": "Accesorios grandes",
+      "autor": "LunaMakeup",
+      "likes": 230,
+      "duracion": "12 min",
+      "nivel": "Principiante",
+      "tendencia": false,
+      "recomendado": false,
+      "descripcion": "Consejos para desarmar, empacar y transportar tus accesorios sin dañarlos.",
+      "materiales": [
+        "Caja o maleta rígida",
+        "Plástico de burbujas",
+        "Bolsas con cierre",
+        "Cinta de embalaje"
+      ],
+      "pasos": [
+        "Diseña tus props para que se puedan desarmar en piezas.",
+        "Envuelve cada pieza y guarda los tornillos en bolsas marcadas.",
+        "Lleva un kit de reparación con pegamento y cinta."
+      ],
+      "totalComentarios": 9,
+      "comentarios": [],
+      "valoracion": 4.2,
+      "tono": 190,
+      "consejo": "Marca cada pieza con cinta de color para armar todo rápido al llegar.",
+      "imagen": null
+    },
+    {
+      "id": "telas-uniformes",
+      "titulo": "Telas para uniformes",
+      "tipo": "Material",
+      "categoria": "Series",
+      "tema": "Costura",
+      "personaje": "Uniformes",
+      "autor": "RenRen",
+      "likes": 310,
+      "duracion": "8 min",
+      "nivel": "Principiante",
+      "tendencia": false,
+      "recomendado": false,
+      "descripcion": "Comparativa de telas para chaquetas, camisas y pantalones de uniforme según su caída y costo.",
+      "materiales": [
+        "Gabardina",
+        "Popelina",
+        "Dril",
+        "Entretela termoadhesiva"
+      ],
+      "pasos": [
+        "Define si la prenda necesita estructura o caída suave.",
+        "Compara muestras de tela con luz natural.",
+        "Compra un poco más de lo necesario para pruebas."
+      ],
+      "totalComentarios": 7,
+      "comentarios": [],
+      "valoracion": 4.3,
+      "tono": 220,
+      "consejo": "Lava la tela antes de cortar para que no encoja después de coser.",
+      "imagen": null
+    },
+    {
+      "id": "corona-termoplastico",
+      "titulo": "Corona con termoplástico",
+      "tipo": "Tutorial",
+      "categoria": "Películas",
+      "tema": "Props",
+      "personaje": "Princesa guerrera",
+      "autor": "Mika_cos",
+      "likes": 11200,
+      "duracion": "1 h",
+      "nivel": "Avanzado",
+      "tendencia": true,
+      "recomendado": false,
+      "descripcion": "Moldea una corona resistente con láminas de termoplástico y dale un acabado dorado.",
+      "materiales": [
+        "Lámina de termoplástico",
+        "Pistola de calor",
+        "Molde cilíndrico",
+        "Pintura dorada"
+      ],
+      "pasos": [
+        "Corta la silueta de la corona con la plantilla.",
+        "Calienta la lámina y dale forma sobre el molde.",
+        "Lija los bordes y pinta con dorado."
+      ],
+      "totalComentarios": 15,
+      "comentarios": [],
+      "valoracion": 4.8,
+      "tono": 40,
+      "consejo": "Usa guantes al moldear el termoplástico: retiene el calor más de lo que parece.",
+      "imagen": null
+    },
+    {
+      "id": "mascara-villano",
+      "titulo": "Plantilla de máscara de villano",
+      "tipo": "Plantilla",
+      "categoria": "Cómics",
+      "tema": "Props",
+      "personaje": "Villano enmascarado",
+      "autor": "ForjaFoam",
+      "likes": 540,
+      "duracion": "50 min",
+      "nivel": "Intermedio",
+      "tendencia": false,
+      "recomendado": false,
+      "descripcion": "Plantilla de máscara en piezas para armar con foam, con espacio para ventilación.",
+      "materiales": [
+        "Plantilla impresa",
+        "EVA foam de 5 mm",
+        "Malla negra para los ojos",
+        "Elástico ancho"
+      ],
+      "pasos": [
+        "Recorta las piezas de la plantilla y trázalas en el foam.",
+        "Une las piezas empezando por el centro de la cara.",
+        "Coloca la malla y el elástico, y prueba el ajuste."
+      ],
+      "totalComentarios": 22,
+      "comentarios": [],
+      "valoracion": 4.5,
+      "tono": 350,
+      "consejo": "Deja pequeñas aberturas de ventilación detrás de la malla para que no se empañe.",
+      "imagen": null
+    },
+    {
+      "id": "fotos-cosplay",
+      "titulo": "Guía: Fotos para tu cosplay",
+      "tipo": "Guía",
+      "categoria": "Originales",
+      "tema": "Fotografía",
+      "personaje": "Cualquier personaje",
+      "autor": "LunaMakeup",
+      "likes": 960,
+      "duracion": "20 min",
+      "nivel": "Principiante",
+      "tendencia": false,
+      "recomendado": false,
+      "descripcion": "Poses, luz y fondos para lucir tu cosplay en fotos, aunque solo tengas un celular.",
+      "materiales": [
+        "Celular o cámara",
+        "Trípode",
+        "Fuente de luz suave",
+        "Fondo neutro"
+      ],
+      "pasos": [
+        "Busca luz suave: cerca de una ventana o al atardecer.",
+        "Practica tres poses que representen al personaje.",
+        "Toma varias fotos y elige las mejores."
+      ],
+      "totalComentarios": 30,
+      "comentarios": [],
+      "valoracion": 4.6,
+      "tono": 260,
+      "consejo": "Dispara desde un poco más abajo de la altura de los ojos para dar presencia al personaje.",
+      "imagen": null
+    }
+  ],
+  "proyectos": [
+    {
+      "id": "mi-primer-cosplay",
+      "titulo": "Mi primer cosplay",
+      "personaje": "Hatsune Miku",
+      "likes": 128,
+      "portada": null,
+      "pasos": [
+        {
+          "texto": "Buscar tutoriales",
+          "completado": true
+        },
+        {
+          "texto": "Descargar plantillas",
+          "completado": true
+        },
+        {
+          "texto": "Preparar materiales",
+          "completado": true
+        },
+        {
+          "texto": "Registrar avances",
+          "completado": false
+        },
+        {
+          "texto": "Compartir mi cosplay",
+          "completado": false
+        }
+      ],
+      "avances": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "tono": 195
+    },
+    {
+      "id": "raiden-shogun",
+      "titulo": "Cosplay de Raiden Shogun",
+      "personaje": "Raiden Shogun",
+      "likes": 842,
+      "portada": null,
+      "pasos": [
+        {
+          "texto": "Buscar tutoriales",
+          "completado": true
+        },
+        {
+          "texto": "Descargar plantillas",
+          "completado": true
+        },
+        {
+          "texto": "Preparar materiales",
+          "completado": true
+        },
+        {
+          "texto": "Registrar avances",
+          "completado": true
+        },
+        {
+          "texto": "Compartir mi cosplay",
+          "completado": true
+        }
+      ],
+      "avances": [
+        null,
+        null,
+        null
+      ],
+      "tono": 265
+    }
+  ],
+  "notificaciones": [
+    {
+      "id": "n1",
+      "texto": "Mika_cos comentó en tu tutorial Armadura de EVA foam.",
+      "tiempo": "hace 5 min",
+      "enlace": "recurso.html?id=armadura-eva"
+    },
+    {
+      "id": "n2",
+      "texto": "A RenRen le gustó tu proyecto Cosplay de Raiden Shogun.",
+      "tiempo": "hace 1 h",
+      "enlace": "proyecto.html?id=raiden-shogun"
+    },
+    {
+      "id": "n3",
+      "texto": "Nuevo evento en la comunidad: Feria Cosplay de Invierno.",
+      "tiempo": "hace 3 h",
+      "enlace": "comunidad.html"
+    },
+    {
+      "id": "n4",
+      "texto": "ForjaFoam empezó a seguirte.",
+      "tiempo": "ayer",
+      "enlace": "comunidad.html"
+    }
+  ],
+  "creadores": [
+    {
+      "id": "mika-cos",
+      "nombre": "Mika_cos",
+      "especialidad": "Pelucas y peinados"
+    },
+    {
+      "id": "renren",
+      "nombre": "RenRen",
+      "especialidad": "Costura y patrones"
+    },
+    {
+      "id": "forjafoam",
+      "nombre": "ForjaFoam",
+      "especialidad": "Armaduras y props"
+    },
+    {
+      "id": "lunamakeup",
+      "nombre": "LunaMakeup",
+      "especialidad": "Maquillaje"
+    }
+  ],
+  "eventos": [
+    {
+      "id": "feria-invierno",
+      "fecha": "2026-12-14",
+      "titulo": "Feria Cosplay de Invierno",
+      "lugar": "Centro Cultural Altiplano"
+    },
+    {
+      "id": "taller-pelucas",
+      "fecha": "2026-12-20",
+      "titulo": "Taller abierto de pelucas",
+      "lugar": "Casa Umbral, San Pedro"
+    },
+    {
+      "id": "concurso-pasarela",
+      "fecha": "2027-01-10",
+      "titulo": "Concurso de pasarela",
+      "lugar": "Teatro Nuna, Achumani"
+    }
+  ],
+  "categoriasComunidad": [
+    "Pelucas",
+    "Maquillaje",
+    "Props",
+    "Costura",
+    "Fotografía",
+    "Eventos"
+  ],
+  "publicaciones": [
+    {
+      "id": "post-coletas",
+      "autor": "Mika_cos",
+      "fecha": "2026-12-02T18:00:00",
+      "categoria": "Pelucas",
+      "texto": "Terminé las coletas de mi Miku. Usé clips dobles para que no se caigan con el peso y quedaron firmes todo el día.",
+      "imagen": null,
+      "likes": 48,
+      "propio": false,
+      "comentarios": [
+        {
+          "autor": "RenRen",
+          "texto": "¡Quedaron perfectas! ¿Cuántos clips usaste en total?"
+        }
+      ]
+    },
+    {
+      "id": "post-espada",
+      "autor": "ForjaFoam",
+      "fecha": "2026-12-01T15:30:00",
+      "categoria": "Props",
+      "texto": "Primera espada con alma de PVC lista para la feria. Pesa menos de 400 g y pasa el control de seguridad.",
+      "imagen": null,
+      "likes": 35,
+      "propio": false,
+      "comentarios": []
+    },
+    {
+      "id": "post-maquillaje",
+      "autor": "LunaMakeup",
+      "fecha": "2026-11-29T11:15:00",
+      "categoria": "Maquillaje",
+      "texto": "Prueba de maquillaje con spray fijador: aguantó seis horas bajo los focos del escenario.",
+      "imagen": null,
+      "likes": 61,
+      "propio": false,
+      "comentarios": []
+    },
+    {
+      "id": "post-capa",
+      "autor": "RenRen",
+      "fecha": "2026-11-27T20:40:00",
+      "categoria": "Costura",
+      "texto": "Subí la plantilla de capa medieval. Si la usan, compartan fotos para ver cómo les quedó.",
+      "imagen": null,
+      "likes": 27,
+      "propio": false,
+      "comentarios": []
+    }
+  ],
+  "frases": [
+    {
+      "texto": "Un buen cosplay no se trata de ser perfecto, sino de dar vida a lo que amas.",
+      "autor": "Comunidad Starlix"
+    },
+    {
+      "texto": "Cada costura es un paso más cerca de convertirte en tu personaje.",
+      "autor": "Mika_cos"
+    }
+  ]
+}
