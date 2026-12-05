@@ -1,3 +1,33 @@
+/* ==========================================================
+   STARLIX · estilos.css
+
+   Índice
+   1. Variables (colores, sombras, fuentes)
+   2. Base
+   3. Contenedor e ilustraciones
+   4. Barra de navegación
+   5. Menú lateral
+   6. Panel de notificaciones
+   7. Barra inferior (móvil)
+   8. Mensajes cortos (.tag)
+   9. Títulos y secciones
+   10. Botones, buscador y formularios
+   11. Tarjetas (estrellas, me gusta, póster)
+   12. Banda naranja y carrusel
+   13. Inicio: héroe
+   14. Inicio: accesos, recomendados y banner
+   15. Pie de página
+   16. Cabecera de páginas interiores y Explorar
+   17. Recurso (ficha, video, pasos, comentarios)
+   18. Proyecto
+   19. Perfil
+   20. Comunidad
+   21. Responsive (1320, 1200, 960 y 768 px)
+   ========================================================== */
+
+/* ==========================================
+   Variables (colores, sombras, fuentes)
+   ========================================== */
 :root {
   --amarillo: #f2c230;
   --naranja: #f2921d;
@@ -22,6 +52,10 @@
   --ancho: 1200px;
   color-scheme: light;
 }
+
+/* ==========================================
+   Base
+   ========================================== */
 
 * { box-sizing: border-box; }
 
@@ -52,6 +86,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (min-width: 769px) {
   .solo-movil { display: none !important; }
 }
+
+/* ==========================================
+   Contenedor e ilustraciones
+   ========================================== */
 
 .contenedor {
   width: min(var(--ancho), 100%);
@@ -98,6 +136,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   height: 100%;
   object-fit: cover;
 }
+
+/* ==========================================
+   Barra de navegación
+   ========================================== */
 
 .navbar {
   position: sticky;
@@ -197,6 +239,10 @@ body.con-hero .navbar.solida { background: var(--morado-oscuro); box-shadow: 0 2
   object-fit: cover;
 }
 
+/* ==========================================
+   Menú lateral
+   ========================================== */
+
 .menu-lateral {
   position: fixed;
   inset: 0 auto 0 0;
@@ -257,6 +303,10 @@ body.con-hero .navbar.solida { background: var(--morado-oscuro); box-shadow: 0 2
   background: rgba(28, 18, 34, .55);
 }
 
+/* ==========================================
+   Panel de notificaciones
+   ========================================== */
+
 .panel-notificaciones {
   position: fixed;
   top: 84px;
@@ -307,6 +357,10 @@ body.con-hero .navbar.solida { background: var(--morado-oscuro); box-shadow: 0 2
 .notificacion.nueva .punto { background: var(--naranja); }
 .notificacion.nueva p { font-weight: 600; }
 .notificacion small { color: var(--texto-3); }
+
+/* ==========================================
+   Barra inferior (móvil)
+   ========================================== */
 
 .barra-inferior {
   position: fixed;
@@ -363,6 +417,10 @@ body.con-hero .navbar.solida { background: var(--morado-oscuro); box-shadow: 0 2
 
 .barra-inferior .boton-crear i { font-size: 24px; }
 
+/* ==========================================
+   Mensajes cortos (.tag)
+   ========================================== */
+
 .tag {
   position: absolute;
   top: -40px;
@@ -384,6 +442,10 @@ body.con-hero .navbar.solida { background: var(--morado-oscuro); box-shadow: 0 2
   from { opacity: 0; transform: translate(-50%, 20px); }
   to { opacity: 1; transform: translate(-50%, 0); }
 }
+
+/* ==========================================
+   Títulos y secciones
+   ========================================== */
 
 .ceja {
   font-family: var(--titulos);
@@ -442,6 +504,10 @@ body.con-hero .navbar.solida { background: var(--morado-oscuro); box-shadow: 0 2
 }
 
 .ver-todo:hover { gap: 12px; }
+
+/* ==========================================
+   Botones, buscador y formularios
+   ========================================== */
 
 .boton {
   display: inline-flex;
@@ -579,6 +645,10 @@ body.con-hero .navbar.solida { background: var(--morado-oscuro); box-shadow: 0 2
 .formulario .campo-ancho { flex: 1 1 100%; }
 .formulario .campo-ancho textarea { width: 100%; resize: vertical; }
 
+/* ==========================================
+   Tarjetas (estrellas, me gusta, póster)
+   ========================================== */
+
 .estrellas { display: inline-flex; gap: 3px; color: var(--borde); font-size: 15px; letter-spacing: 0; }
 .estrellas .llena { color: var(--naranja); }
 .estrellas-texto { margin-left: 8px; font-weight: 700; font-size: 14px; }
@@ -659,6 +729,10 @@ body.con-hero .navbar.solida { background: var(--morado-oscuro); box-shadow: 0 2
 .tarjeta-autor .avatar { width: 18px; height: 18px; font-size: 13px; }
 .autor-nombre { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* ==========================================
+   Banda naranja y carrusel
+   ========================================== */
+
 .banda-naranja {
   background: linear-gradient(120deg, var(--morado), var(--morado-oscuro));
   color: #fff;
@@ -736,6 +810,10 @@ body.con-hero .navbar.solida { background: var(--morado-oscuro); box-shadow: 0 2
 .flecha-izquierda { left: -70px; }
 .flecha-derecha { right: -70px; }
 
+/* ==========================================
+   Inicio: héroe
+   ========================================== */
+
 .hero {
   position: relative;
   min-height: 640px;
@@ -801,6 +879,10 @@ body.con-hero .navbar.solida { background: var(--morado-oscuro); box-shadow: 0 2
 
 .hero-datos { display: flex; gap: 28px; font-size: 13px; color: rgba(255, 255, 255, .75); }
 .hero-datos strong { display: block; font-family: var(--titulos); font-size: 22px; color: #fff; }
+
+/* ==========================================
+   Inicio: accesos, recomendados y banner
+   ========================================== */
 
 .accesos-envoltura { position: relative; z-index: 2; margin-top: -58px; }
 
@@ -922,6 +1004,10 @@ body.con-hero .navbar.solida { background: var(--morado-oscuro); box-shadow: 0 2
 .banner-contenido h2 { margin-top: 10px; font-family: var(--titulos); font-size: 32px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .banner-contenido p { margin-top: 10px; max-width: 560px; color: rgba(255, 255, 255, .8); }
 
+/* ==========================================
+   Pie de página
+   ========================================== */
+
 .pie-pagina { padding-top: 64px; background: var(--papel); border-top: 1px solid var(--borde); }
 
 .pie-columnas {
@@ -977,6 +1063,10 @@ body.con-hero .navbar.solida { background: var(--morado-oscuro); box-shadow: 0 2
 
 .pie-legal { background: var(--morado); color: rgba(255, 255, 255, .9); font-size: 12px; }
 .pie-legal .contenedor { display: flex; justify-content: space-between; gap: 16px; padding-block: 14px; }
+
+/* ==========================================
+   Cabecera de páginas interiores y Explorar
+   ========================================== */
 
 .cabecera-pagina {
   position: relative;
@@ -1068,6 +1158,10 @@ body.con-hero .navbar.solida { background: var(--morado-oscuro); box-shadow: 0 2
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 36px 28px;
 }
+
+/* ==========================================
+   Recurso (ficha, video, pasos, comentarios)
+   ========================================== */
 
 .banner-ficha { position: relative; height: 460px; isolation: isolate; }
 .banner-ficha > .arte, .banner-ficha > .imagen-real { position: absolute; inset: 0; z-index: -2; }
@@ -1310,6 +1404,10 @@ body.con-hero .navbar.solida { background: var(--morado-oscuro); box-shadow: 0 2
 .lista-comentarios strong { font-size: 14px; }
 .lista-comentarios p { color: var(--texto-2); overflow-wrap: anywhere; }
 
+/* ==========================================
+   Proyecto
+   ========================================== */
+
 .proyecto {
   display: grid;
   grid-template-columns: 380px minmax(0, 1fr) 300px;
@@ -1486,6 +1584,10 @@ body.con-hero .navbar.solida { background: var(--morado-oscuro); box-shadow: 0 2
 .agregar-avance:focus-within { outline: 3px solid var(--naranja); outline-offset: 3px; }
 .agregar-avance input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 
+/* ==========================================
+   Perfil
+   ========================================== */
+
 .portada { position: relative; height: 300px; isolation: isolate; }
 .portada > .arte { position: absolute; inset: 0; z-index: -1; }
 
@@ -1644,6 +1746,10 @@ body.con-hero .navbar.solida { background: var(--morado-oscuro); box-shadow: 0 2
 .sobre-mi dt { font-family: var(--titulos); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
 .sobre-mi dd { color: var(--texto-2); }
 .lista-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ==========================================
+   Comunidad
+   ========================================== */
 
 .comunidad {
   display: grid;
@@ -1839,6 +1945,10 @@ body.con-hero .navbar.solida { background: var(--morado-oscuro); box-shadow: 0 2
 
 .fecha-evento strong { font-family: var(--titulos); font-size: 22px; }
 .fecha-evento span { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+
+/* ==========================================
+   Responsive (1320, 1200, 960 y 768 px)
+   ========================================== */
 
 @media (max-width: 1320px) {
   .flecha-izquierda { left: -10px; }
