@@ -23,12 +23,10 @@
       "categoria": "Anime",
       "tema": "Pelucas",
       "personaje": "Hatsune Miku",
-      "autor": "Mika_cos",
+      "autor": "mau.zef",
       "likes": 12400,
       "duracion": "15 min",
       "nivel": "Intermedio",
-      "tendencia": true,
-      "recomendado": true,
       "descripcion": "Aprende a peinar, cortar y fijar una peluca de fibra sintética para lograr coletas largas con volumen y una forma que aguante todo el evento.",
       "materiales": [
         "Peluca base de fibra resistente al calor",
@@ -45,7 +43,7 @@
       "totalComentarios": 124,
       "comentarios": [
         {
-          "autor": "Mika_cos",
+          "autor": "mau.zef",
           "texto": "¡Me salvó la convención! El truco de la cabeza de unicel es clave."
         },
         {
@@ -54,8 +52,6 @@
         }
       ],
       "valoracion": 4.8,
-      "tono": 195,
-      "consejo": "Trabaja la fibra con calor bajo y paciencia: es más fácil subir la temperatura que arreglar una coleta derretida.",
       "imagen": null
     },
     {
@@ -69,8 +65,6 @@
       "likes": 620,
       "duracion": "2 h",
       "nivel": "Avanzado",
-      "tendencia": true,
-      "recomendado": false,
       "descripcion": "Construye hombreras y peto con láminas de EVA foam: corte en bisel, pegado, sellado y pintura con efecto metálico.",
       "materiales": [
         "Láminas de EVA foam de 5 mm y 10 mm",
@@ -92,8 +86,6 @@
         }
       ],
       "valoracion": 4.7,
-      "tono": 25,
-      "consejo": "Corta siempre con cuchilla nueva; un filo gastado deja bordes rasgados que se notan al pintar.",
       "imagen": null
     },
     {
@@ -107,8 +99,6 @@
       "likes": 314,
       "duracion": "30 min",
       "nivel": "Principiante",
-      "tendencia": false,
-      "recomendado": false,
       "descripcion": "Plantilla imprimible de falda tableada en tres tallas, con indicaciones para marcar los pliegues y la pretina.",
       "materiales": [
         "Plantilla impresa en tamaño carta",
@@ -125,8 +115,6 @@
       "totalComentarios": 41,
       "comentarios": [],
       "valoracion": 4.5,
-      "tono": 330,
-      "consejo": "Haz primero una prueba en tela barata para ajustar la cintura antes de cortar la tela final.",
       "imagen": null
     },
     {
@@ -140,8 +128,6 @@
       "likes": 278,
       "duracion": "40 min",
       "nivel": "Intermedio",
-      "tendencia": true,
-      "recomendado": false,
       "descripcion": "Técnicas básicas de contorno, delineado y sellado para que el maquillaje se vea bien en fotos y resista varias horas.",
       "materiales": [
         "Base de larga duración",
@@ -163,8 +149,6 @@
         }
       ],
       "valoracion": 4.6,
-      "tono": 280,
-      "consejo": "Toma una foto con flash antes del evento: así ves cómo se verá el maquillaje en las fotos.",
       "imagen": null
     },
     {
@@ -178,8 +162,6 @@
       "likes": 8700,
       "duracion": "1 h 30 min",
       "nivel": "Intermedio",
-      "tendencia": true,
-      "recomendado": false,
       "descripcion": "Crea una espada segura para convenciones con alma de PVC, capas de foam y acabado pintado.",
       "materiales": [
         "Tubo de PVC delgado",
@@ -196,8 +178,6 @@
       "totalComentarios": 33,
       "comentarios": [],
       "valoracion": 4.9,
-      "tono": 210,
-      "consejo": "Revisa las reglas del evento: muchas convenciones piden props sin puntas rígidas.",
       "imagen": null
     },
     {
@@ -211,8 +191,6 @@
       "likes": 1120,
       "duracion": "45 min",
       "nivel": "Principiante",
-      "tendencia": false,
-      "recomendado": false,
       "descripcion": "Plantilla de capa circular con capucha, fácil de adaptar al largo que necesites.",
       "materiales": [
         "Plantilla impresa",
@@ -229,8 +207,6 @@
       "totalComentarios": 19,
       "comentarios": [],
       "valoracion": 4.4,
-      "tono": 300,
-      "consejo": "Un dobladillo con peso hace que la capa caiga mejor y se mueva con elegancia.",
       "imagen": null
     },
     {
@@ -244,8 +220,6 @@
       "likes": 450,
       "duracion": "10 min",
       "nivel": "Principiante",
-      "tendencia": false,
-      "recomendado": false,
       "descripcion": "Qué pinturas, selladores y pinceles conviene usar según el material de tus accesorios.",
       "materiales": [
         "Imprimante flexible",
@@ -261,8 +235,6 @@
       "totalComentarios": 12,
       "comentarios": [],
       "valoracion": 4.3,
-      "tono": 15,
-      "consejo": "Aplica capas finas y deja secar entre cada una; la pintura gruesa se agrieta al doblarse.",
       "imagen": null
     },
     {
@@ -276,8 +248,6 @@
       "likes": 230,
       "duracion": "12 min",
       "nivel": "Principiante",
-      "tendencia": false,
-      "recomendado": false,
       "descripcion": "Consejos para desarmar, empacar y transportar tus accesorios sin dañarlos.",
       "materiales": [
         "Caja o maleta rígida",
@@ -293,8 +263,6 @@
       "totalComentarios": 9,
       "comentarios": [],
       "valoracion": 4.2,
-      "tono": 190,
-      "consejo": "Marca cada pieza con cinta de color para armar todo rápido al llegar.",
       "imagen": null
     },
     {
@@ -308,8 +276,6 @@
       "likes": 310,
       "duracion": "8 min",
       "nivel": "Principiante",
-      "tendencia": false,
-      "recomendado": false,
       "descripcion": "Comparativa de telas para chaquetas, camisas y pantalones de uniforme según su caída y costo.",
       "materiales": [
         "Gabardina",
@@ -325,8 +291,6 @@
       "totalComentarios": 7,
       "comentarios": [],
       "valoracion": 4.3,
-      "tono": 220,
-      "consejo": "Lava la tela antes de cortar para que no encoja después de coser.",
       "imagen": null
     },
     {
@@ -336,12 +300,10 @@
       "categoria": "Películas",
       "tema": "Props",
       "personaje": "Princesa guerrera",
-      "autor": "Mika_cos",
+      "autor": "mau.zef",
       "likes": 11200,
       "duracion": "1 h",
       "nivel": "Avanzado",
-      "tendencia": true,
-      "recomendado": false,
       "descripcion": "Moldea una corona resistente con láminas de termoplástico y dale un acabado dorado.",
       "materiales": [
         "Lámina de termoplástico",
@@ -357,8 +319,6 @@
       "totalComentarios": 15,
       "comentarios": [],
       "valoracion": 4.8,
-      "tono": 40,
-      "consejo": "Usa guantes al moldear el termoplástico: retiene el calor más de lo que parece.",
       "imagen": null
     },
     {
@@ -372,8 +332,6 @@
       "likes": 540,
       "duracion": "50 min",
       "nivel": "Intermedio",
-      "tendencia": false,
-      "recomendado": false,
       "descripcion": "Plantilla de máscara en piezas para armar con foam, con espacio para ventilación.",
       "materiales": [
         "Plantilla impresa",
@@ -389,8 +347,6 @@
       "totalComentarios": 22,
       "comentarios": [],
       "valoracion": 4.5,
-      "tono": 350,
-      "consejo": "Deja pequeñas aberturas de ventilación detrás de la malla para que no se empañe.",
       "imagen": null
     },
     {
@@ -404,8 +360,6 @@
       "likes": 960,
       "duracion": "20 min",
       "nivel": "Principiante",
-      "tendencia": false,
-      "recomendado": false,
       "descripcion": "Poses, luz y fondos para lucir tu cosplay en fotos, aunque solo tengas un celular.",
       "materiales": [
         "Celular o cámara",
@@ -421,8 +375,6 @@
       "totalComentarios": 30,
       "comentarios": [],
       "valoracion": 4.6,
-      "tono": 260,
-      "consejo": "Dispara desde un poco más abajo de la altura de los ojos para dar presencia al personaje.",
       "imagen": null
     }
   ],
@@ -460,8 +412,7 @@
         null,
         null,
         null
-      ],
-      "tono": 195
+      ]
     },
     {
       "id": "raiden-shogun",
@@ -495,40 +446,13 @@
         null,
         null,
         null
-      ],
-      "tono": 265
-    }
-  ],
-  "notificaciones": [
-    {
-      "id": "n1",
-      "texto": "Mika_cos comentó en tu tutorial Armadura de EVA foam.",
-      "tiempo": "hace 5 min",
-      "enlace": "recurso.html?id=armadura-eva"
-    },
-    {
-      "id": "n2",
-      "texto": "A RenRen le gustó tu proyecto Cosplay de Raiden Shogun.",
-      "tiempo": "hace 1 h",
-      "enlace": "proyecto.html?id=raiden-shogun"
-    },
-    {
-      "id": "n3",
-      "texto": "Nuevo evento en la comunidad: Feria Cosplay de Invierno.",
-      "tiempo": "hace 3 h",
-      "enlace": "comunidad.html"
-    },
-    {
-      "id": "n4",
-      "texto": "ForjaFoam empezó a seguirte.",
-      "tiempo": "ayer",
-      "enlace": "comunidad.html"
+      ]
     }
   ],
   "creadores": [
     {
-      "id": "mika-cos",
-      "nombre": "Mika_cos",
+      "id": "mau-zef",
+      "nombre": "mau.zef",
       "especialidad": "Pelucas y peinados"
     },
     {
@@ -578,7 +502,7 @@
   "publicaciones": [
     {
       "id": "post-coletas",
-      "autor": "Mika_cos",
+      "autor": "mau.zef",
       "fecha": "2026-12-02T18:00:00",
       "categoria": "Pelucas",
       "texto": "Terminé las coletas de mi Miku. Usé clips dobles para que no se caigan con el peso y quedaron firmes todo el día.",
@@ -624,16 +548,6 @@
       "likes": 27,
       "propio": false,
       "comentarios": []
-    }
-  ],
-  "frases": [
-    {
-      "texto": "Un buen cosplay no se trata de ser perfecto, sino de dar vida a lo que amas.",
-      "autor": "Comunidad Starlix"
-    },
-    {
-      "texto": "Cada costura es un paso más cerca de convertirte en tu personaje.",
-      "autor": "Mika_cos"
     }
   ]
 }

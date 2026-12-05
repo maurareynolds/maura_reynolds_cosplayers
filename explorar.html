@@ -21,9 +21,6 @@
         <a class="logo" href="index.html"><img class="logo-icono" src="img/logo.png" alt="">Starlix</a>
         <div class="nav-acciones">
             <a class="icono-nav" href="explorar.html" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass"></i></a>
-            <div class="nav-notificaciones">
-                <button type="button" class="icono-nav btn-notificaciones" aria-label="Notificaciones" aria-expanded="false" aria-controls="panel-notificaciones"><i class="fa-regular fa-bell"></i><span class="insignia oculto"></span></button>
-            </div>
             <a class="avatar avatar-usuario" href="perfil.html" aria-label="Mi perfil"><i class="fa-solid fa-user"></i></a>
         </div>
     </header>
@@ -48,17 +45,9 @@
     </nav>
     <div class="fondo-menu oculto" id="fondo-menu"></div>
 
-    <section class="panel-notificaciones oculto" id="panel-notificaciones" aria-label="Notificaciones">
-        <div class="panel-encabezado">
-            <h2>Notificaciones</h2>
-            <button type="button" class="boton-texto" id="btn-leer-todas">Marcar como leídas</button>
-        </div>
-        <ul id="lista-notificaciones"></ul>
-    </section>
-
     <main>
         <section class="cabecera-pagina">
-            <span class="arte" style="--tono: 20"></span>
+            <img class="imagen-real" src="img/fondo.png" alt="">
             <div class="contenedor">
                 <p class="ceja">Biblioteca Starlix</p>
                 <h1>Explorar</h1>
@@ -131,56 +120,10 @@
         </div>
     </main>
 
-    <footer class="pie-pagina">
-        <div class="contenedor pie-columnas">
-            <section class="pie-marca">
-                <a class="logo" href="index.html"><img class="logo-icono" src="img/logo.png" alt="">Starlix</a>
-                <p>Tutoriales, plantillas y una comunidad para dar vida a tus personajes favoritos.</p>
-                <address>La Paz, Bolivia<br>Lunes a viernes, de 9:00 a 18:00</address>
-            </section>
-            <section>
-                <h2>Newsletter</h2>
-                <form class="form-newsletter" id="form-newsletter" novalidate>
-                    <p>Recibe cada mes nuevos tutoriales y eventos.</p>
-                    <input type="text" id="newsletter-nombre" placeholder="Nombre" aria-label="Nombre" autocomplete="name" maxlength="40">
-                    <input type="email" id="newsletter-correo" placeholder="Correo electrónico" aria-label="Correo electrónico" autocomplete="email" maxlength="80" required>
-                    <button type="submit" class="boton">Suscribirme</button>
-                </form>
-            </section>
-            <section class="pie-frase">
-                <h2>Frase</h2>
-                <blockquote>“Cada costura es un paso más cerca de convertirte en tu personaje.”</blockquote>
-                <cite>Mika_cos · Comunidad Starlix</cite>
-            </section>
-            <nav aria-label="Enlaces del sitio">
-                <h2>Menú</h2>
-                <div class="pie-menu">
-                    <a href="index.html">Inicio</a>
-                    <a href="explorar.html">Explorar</a>
-                    <a href="explorar.html?tipo=Tutorial">Tutoriales</a>
-                    <a href="explorar.html?tipo=Plantilla">Plantillas</a>
-                    <a href="explorar.html?tipo=Material">Materiales</a>
-                    <a href="explorar.html?tipo=Gu%C3%ADa">Guías</a>
-                    <a href="comunidad.html">Comunidad</a>
-                    <a href="proyecto.html">Mi proyecto</a>
-                    <a href="perfil.html">Mi perfil</a>
-                    <a href="perfil.html#guardados">Guardados</a>
-                </div>
-            </nav>
-        </div>
-        <div class="pie-legal">
-            <div class="contenedor">
-                <span>© 2026 Starlix. Proyecto académico.</span>
-                <span>Hecho para la comunidad cosplay</span>
-            </div>
-        </div>
-    </footer>
-
     <nav class="barra-inferior solo-movil" aria-label="Navegación rápida">
         <a href="index.html" data-seccion="inicio"><i class="fa-solid fa-house"></i>Inicio</a>
         <a href="explorar.html" data-seccion="explorar"><i class="fa-regular fa-compass"></i>Explorar</a>
         <a href="proyecto.html?nuevo=1" class="boton-crear" aria-label="Crear nuevo proyecto"><i class="fa-solid fa-plus"></i></a>
-        <button type="button" class="btn-notificaciones" aria-expanded="false" aria-controls="panel-notificaciones"><i class="fa-regular fa-bell"></i><span class="insignia oculto"></span>Notificaciones</button>
         <a href="perfil.html" data-seccion="perfil"><i class="fa-regular fa-user"></i>Perfil</a>
     </nav>
 
