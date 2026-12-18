@@ -1,1627 +1,942 @@
-/* =========================================================
-   STARLIX · functions.js
-
-   Índice
-   1. Configuración
-   2. Ayudantes (atajos, localStorage, textos, imágenes)
-   3. Clases: Publicacion, Recurso, Proyecto, Post
-   4. Datos (cargar y guardar)
-   5. Partes comunes a todas las páginas
-   6. Página: Inicio
-   7. Página: Explorar
-   8. Página: Recurso
-   9. Página: Proyecto
-   10. Página: Perfil
-   11. Página: Comunidad
-   12. Arranque
-   ========================================================= */
+/* Variables */
+const pagina = document.body.dataset.pagina;
+const navbar = document.querySelector('.navbar');
+const IMAGEN_BASE = 'img/fondo.png';
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
 
-/* ---------- 1. Configuración ---------- */
-
-// Cada <body> dice qué página es: <body data-pagina="inicio">
-let pagina = "";
-
-// Todas las publicaciones creadas, para encontrarlas por su id
-const registro = new Map();
-
-// Pasos con los que empieza un proyecto nuevo
-const PASOS_BASE = ["Buscar tutoriales", "Descargar plantillas", "Preparar materiales", "Registrar avances", "Compartir mi cosplay"];
-
-
-/* ---------- 2. Ayudantes ---------- */
-
-// Atajos para buscar elementos
-const $ = (selector, dentro = document) => dentro.querySelector(selector);
-const $$ = (selector, dentro = document) => dentro.querySelectorAll(selector);
-
-// Muestra u oculta un elemento y, si se indica, actualiza el botón que lo controla
-function mostrar(elemento, visible, boton) {
-    elemento.classList.toggle("oculto", !visible);
-    if (boton) {
-        boton.setAttribute("aria-expanded", visible);
-    }
-}
-
-function estaOculto(elemento) {
-    return elemento.classList.contains("oculto");
-}
-
-// Icono relleno (activo) o de contorno (inactivo) de Font Awesome
-function estiloIcono(activo) {
-    return activo ? "fa-solid" : "fa-regular";
-}
-
-// --- localStorage: todo se guarda con el prefijo "starlix-" ---
-
-function leer(clave, valorInicial) {
+/* Ayudantes */
+const leer = (clave, valorInicial) => {
     try {
         const guardado = localStorage.getItem(`starlix-${clave}`);
         return guardado ? JSON.parse(guardado) : valorInicial;
     } catch (error) {
         return valorInicial;
     }
-}
+};
 
-// Devuelve false si no se pudo guardar (por ejemplo, si no hay espacio)
-function escribir(clave, valor) {
+const guardar = (clave, valor) => {
     try {
         localStorage.setItem(`starlix-${clave}`, JSON.stringify(valor));
         return true;
     } catch (error) {
+        mostrarAviso('No hay espacio para guardar');
         return false;
     }
-}
+};
 
-// Listas de ids guardadas: "guardados", "megusta", "siguiendo"...
-function estaEnLista(clave, id) {
-    return leer(clave, []).includes(id);
-}
+const estaEnLista = (clave, id) => leer(clave, []).includes(id);
 
-// Agrega el id si no está, o lo quita si ya estaba. Devuelve si quedó dentro.
-function alternarEnLista(clave, id) {
+const alternarEnLista = (clave, id) => {
     const lista = leer(clave, []);
-    const nueva = lista.includes(id) ? lista.filter((elemento) => elemento !== id) : [...lista, id];
-    escribir(clave, nueva);
-    return nueva.includes(id);
-}
+    const estaba = lista.includes(id);
+    guardar(clave, estaba ? lista.filter((otro) => otro !== id) : [...lista, id]);
+    return !estaba;
+};
 
-// --- Textos ---
+// Evita que el texto escrito se lea como HTML
+const escapar = (texto) => String(texto)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
 
-// "Peluca Azul" -> "peluca azul" (sin mayúsculas ni tildes, para buscar)
-function normalizar(texto) {
-    return texto.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-}
+const sinTildes = (texto) => texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-// Evita que un texto escrito por el usuario se interprete como HTML
-function escapar(texto) {
-    const reemplazos = { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" };
-    return String(texto).replace(/[&<>"']/g, (caracter) => reemplazos[caracter]);
-}
+const plural = (cantidad, singular, varios) => `${cantidad} ${cantidad === 1 ? singular : varios}`;
 
-// plural(1, "resultado", "resultados") -> "1 resultado"
-function plural(cantidad, singular, varios) {
-    return `${cantidad} ${cantidad === 1 ? singular : varios}`;
-}
+const formatearNumero = (numero) => numero >= 1000 ? `${(numero / 1000).toFixed(1).replace('.0', '')}k` : String(numero);
 
-// 1500 -> "1.5k"
-function formatearNumero(numero) {
-    return numero >= 1000 ? `${(numero / 1000).toFixed(1).replace(".0", "")}k` : String(numero);
-}
+const sumarPrecios = (materiales) => materiales.reduce((suma, material) => suma + material.precio, 0);
 
-// Fecha -> "hace 5 min", "ayer", "hace 3 días"...
-function tiempoRelativo(fecha) {
+const tiempoRelativo = (fecha) => {
     const minutos = Math.round((Date.now() - new Date(fecha)) / 60000);
-    if (minutos < 1) return "ahora";
+    if (minutos < 1) return 'ahora';
     if (minutos < 60) return `hace ${minutos} min`;
 
     const horas = Math.round(minutos / 60);
     if (horas < 24) return `hace ${horas} h`;
 
     const dias = Math.round(horas / 24);
-    return dias === 1 ? "ayer" : `hace ${dias} días`;
-}
+    return dias === 1 ? 'ayer' : `hace ${dias} días`;
+};
 
-// "proyecto" -> "proyecto-lx3k9a" (id único)
-function generarId(texto) {
-    const base = normalizar(texto).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    return `${base}-${Date.now().toString(36)}`;
-}
+let temporizadorAviso;
+const mostrarAviso = (texto) => {
+    let aviso = document.querySelector('.aviso');
+    if (!aviso) {
+        aviso = document.createElement('p');
+        aviso.className = 'aviso';
+        aviso.setAttribute('role', 'status');
+        document.body.appendChild(aviso);
+    }
+    aviso.textContent = texto;
+    aviso.hidden = false;
+    clearTimeout(temporizadorAviso);
+    temporizadorAviso = setTimeout(() => { aviso.hidden = true; }, 2500);
+};
 
-// --- Pequeños trozos de HTML ---
+// Si la foto no carga, muestra fondo.png
+const imagenHTML = (src, alt = '') =>
+    `<img src="${src || IMAGEN_BASE}" alt="${escapar(alt)}" loading="lazy" onerror="this.onerror=null; this.src='${IMAGEN_BASE}'">`;
 
-function generarEstrellas(valor) {
-    const llenas = Math.round(valor);
-    const estrellas = [1, 2, 3, 4, 5]
-        .map((numero) => `<span class="${numero <= llenas ? "llena" : ""}">★</span>`)
-        .join("");
+const contenidoAvatar = (foto) => foto ? `<img src="${foto}" alt="">` : '<i class="fa-solid fa-user"></i>';
+const avatarHTML = (foto) => `<span class="avatar">${contenidoAvatar(foto)}</span>`;
+
+const estrellasHTML = (valor) => {
+    let estrellas = '';
+    for (let numero = 1; numero <= 5; numero++) {
+        estrellas += `<span class="${numero <= Math.round(valor) ? 'llena' : ''}">★</span>`;
+    }
     return `<span class="estrellas" role="img" aria-label="Valoración ${valor} de 5">${estrellas}</span>`;
-}
+};
 
-// Imagen del recurso; si no tiene, se usa la imagen de estrellas
-const IMAGEN_BASE = "img/fondo.png";
+// Achica la foto para que quepa en localStorage
+const leerImagen = (elemento, ladoMaximo, alCargar) => {
+    elemento.addEventListener('change', (evento) => {
+        const campo = evento.target;
+        const archivo = campo.files && campo.files[0];
+        campo.value = '';
+        if (!archivo || !archivo.type.startsWith('image/')) return;
 
-function generarArte(imagen, descripcion = "") {
-    return `<img class="imagen-real" src="${imagen || IMAGEN_BASE}" alt="${escapar(descripcion)}">`;
-}
-
-// --- Mensajes cortos ("tags") que aparecen sobre un elemento ---
-
-const temporizadoresTag = new WeakMap();
-
-function mostrarTag(contenedor, texto) {
-    const anterior = contenedor.querySelector(":scope > .tag");
-    if (anterior) anterior.remove();
-    clearTimeout(temporizadoresTag.get(contenedor));
-
-    if (getComputedStyle(contenedor).position === "static") {
-        contenedor.style.position = "relative";
-    }
-
-    const tag = document.createElement("span");
-    tag.className = "tag";
-    tag.setAttribute("role", "status");
-    tag.textContent = texto;
-    contenedor.appendChild(tag);
-
-    temporizadoresTag.set(contenedor, setTimeout(() => tag.remove(), 2500));
-}
-
-// Botones de borrar que piden un segundo toque.
-// Devuelve true en el primer toque (cambia el texto) y false en el segundo.
-function pideConfirmacion(boton, textoConfirmar) {
-    if (boton.dataset.confirmar === "si") {
-        return false;
-    }
-    boton.dataset.confirmar = "si";
-    boton.textContent = textoConfirmar;
-    return true;
-}
-
-// --- Imágenes ---
-
-// Achica una foto para que entre en localStorage. Devuelve un texto "data:image/jpeg...".
-function reducirImagen(archivo, ladoMaximo = 440, calidad = 0.8) {
-    return new Promise((resolver, rechazar) => {
-        if (!archivo.type.startsWith("image/")) {
-            rechazar(new Error("El archivo no es una imagen"));
-            return;
-        }
-        const lector = new FileReader();
-        lector.onerror = rechazar;
-        lector.onload = () => {
-            const imagen = new Image();
-            imagen.onerror = rechazar;
-            imagen.onload = () => {
-                const escala = Math.min(1, ladoMaximo / Math.max(imagen.width, imagen.height));
-                const lienzo = document.createElement("canvas");
-                lienzo.width = Math.round(imagen.width * escala);
-                lienzo.height = Math.round(imagen.height * escala);
-                lienzo.getContext("2d").drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
-                resolver(lienzo.toDataURL("image/jpeg", calidad));
-            };
-            imagen.src = lector.result;
+        const imagen = new Image();
+        imagen.onload = () => {
+            const escala = Math.min(1, ladoMaximo / Math.max(imagen.width, imagen.height));
+            const lienzo = document.createElement('canvas');
+            lienzo.width = Math.round(imagen.width * escala);
+            lienzo.height = Math.round(imagen.height * escala);
+            lienzo.getContext('2d').drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
+            URL.revokeObjectURL(imagen.src);
+            alCargar(lienzo.toDataURL('image/jpeg', 0.8));
         };
-        lector.readAsDataURL(archivo);
+        imagen.src = URL.createObjectURL(archivo);
     });
-}
+};
 
-// Cuando el usuario elige una foto en <input type="file">, la achica y llama a alCargar(imagen)
-function alElegirImagen({ campo, ladoMaximo, calidad, alCargar }) {
-    campo.addEventListener("change", async () => {
-        const archivo = campo.files[0];
-        campo.value = "";
-        if (!archivo) return;
+const crearChips = (contenedor, nombres, alElegir) => {
+    contenedor.innerHTML = nombres
+        .map((nombre, indice) => `<button type="button" class="chip" data-valor="${escapar(nombre)}" aria-pressed="${indice === 0}">${escapar(nombre)}</button>`)
+        .join('');
 
-        let imagen;
-        try {
-            imagen = await reducirImagen(archivo, ladoMaximo, calidad);
-        } catch (error) {
-            mostrarTag(campo.closest("label"), "Elige un archivo de imagen");
-            return;
-        }
-        alCargar(imagen);
+    contenedor.addEventListener('click', (evento) => {
+        const chip = evento.target.closest('.chip');
+        if (!chip) return;
+        contenedor.querySelectorAll('.chip').forEach((otro) => otro.setAttribute('aria-pressed', otro === chip));
+        alElegir(chip.dataset.valor);
     });
-}
-
-
-/* ---------- 3. Clases ---------- */
-
-// Clase base: cualquier cosa que se muestra como tarjeta y puede recibir "me gusta"
-class Publicacion {
-    constructor(datos) {
-        this.id = datos.id;
-        this.titulo = datos.titulo;
-        this.likes = datos.likes || 0;
-        this.autor = datos.autor || "";
-        this.imagen = datos.imagen || null;
-        registro.set(this.id, this);
-    }
-
-    // Lo que cambia en cada clase hija
-    get enlace() { return "index.html"; }
-    get etiqueta() { return "Publicación"; }
-    get subtitulo() { return this.etiqueta; }
-    get imagenPrincipal() { return this.imagen; }
-
-    get leGusta() {
-        return estaEnLista("megusta", this.id);
-    }
-
-    get totalLikes() {
-        return this.likes + (this.leGusta ? 1 : 0);
-    }
-
-    generarImagen() {
-        return generarArte(this.imagenPrincipal);
-    }
-
-    generarEstrellas() {
-        return "";
-    }
-
-    generarBotonLike() {
-        return `
-            <button type="button" class="boton-like" data-like="${escapar(this.id)}" aria-pressed="${this.leGusta}" aria-label="Me gusta: ${escapar(this.titulo)}">
-                <i class="${estiloIcono(this.leGusta)} fa-heart"></i><span>${formatearNumero(this.totalLikes)}</span>
-            </button>
-        `;
-    }
-
-    generarBotonGuardar() {
-        const guardado = estaEnLista("guardados", this.id);
-        return `
-            <button type="button" class="boton-icono boton-guardar-mini" data-guardar="${escapar(this.id)}" aria-pressed="${guardado}" aria-label="Guardar ${escapar(this.titulo)}">
-                <i class="${estiloIcono(guardado)} fa-bookmark"></i>
-            </button>
-        `;
-    }
-
-    // Imagen con etiqueta, igual en las dos tarjetas
-    generarCabeceraTarjeta() {
-        return `
-            <a class="poster-imagen" href="${this.enlace}" tabindex="-1" aria-hidden="true">
-                ${this.generarImagen()}
-                <span class="poster-etiqueta">${escapar(this.etiqueta)}</span>
-            </a>
-        `;
-    }
-
-    // Tarjeta tipo póster (Explorar, carruseles)
-    generarTarjeta() {
-        const tarjeta = document.createElement("article");
-        tarjeta.className = "poster";
-        tarjeta.innerHTML = `
-            ${this.generarCabeceraTarjeta()}
-            ${this.generarBotonLike()}
-            <div class="poster-info">
-                ${this.generarEstrellas()}
-                <h3><a href="${this.enlace}">${escapar(this.titulo)}</a></h3>
-                <p>${escapar(this.subtitulo)}</p>
-                <div class="tarjeta-autor"><span class="avatar"><i class="fa-solid fa-user"></i></span><span class="autor-nombre">${escapar(this.autor)}</span></div>
-            </div>
-        `;
-        return tarjeta;
-    }
-
-    // Tarjeta de las pestañas del perfil
-    generarTarjetaPerfil() {
-        const tarjeta = document.createElement("article");
-        tarjeta.className = "tarjeta-perfil";
-        tarjeta.innerHTML = `
-            ${this.generarCabeceraTarjeta()}
-            ${this.generarBotonGuardar()}
-            <div class="poster-info">
-                <h3><a href="${this.enlace}">${escapar(this.titulo)}</a></h3>
-                <div class="tarjeta-perfil-pie">
-                    ${this.generarBotonLike()}
-                    <button type="button" class="boton-icono" data-opciones="${escapar(this.id)}" aria-label="Más opciones" aria-expanded="false">
-                        <i class="fa-solid fa-ellipsis"></i>
-                    </button>
-                </div>
-            </div>
-        `;
-        return tarjeta;
-    }
-}
-
-// Tutorial, plantilla, material o guía
-class Recurso extends Publicacion {
-    constructor(datos) {
-        super(datos);
-        this.tipo = datos.tipo;
-        this.categoria = datos.categoria;
-        this.tema = datos.tema;
-        this.personaje = datos.personaje;
-        this.duracion = datos.duracion;
-        this.nivel = datos.nivel;
-        this.valoracion = datos.valoracion;
-        this.descripcion = datos.descripcion;
-        this.materiales = datos.materiales;
-        this.pasos = datos.pasos;
-        this.totalComentarios = datos.totalComentarios;
-        this.comentarios = datos.comentarios;
-    }
-
-    get enlace() { return `recurso.html?id=${encodeURIComponent(this.id)}`; }
-    get etiqueta() { return this.tipo; }
-    get subtitulo() { return `${this.categoria} · ${this.nivel}`; }
-
-    // ¿Aparece la búsqueda (ya normalizada) en alguno de sus datos?
-    coincideCon(busqueda) {
-        const texto = normalizar(`${this.titulo} ${this.personaje} ${this.tipo} ${this.categoria} ${this.tema} ${this.autor}`);
-        return texto.includes(busqueda);
-    }
-
-    generarEstrellas() {
-        return generarEstrellas(this.valoracion);
-    }
-
-    // Tarjeta grande de "Recomendados" en el inicio
-    generarRecomendado() {
-        const tarjeta = document.createElement("article");
-        tarjeta.className = "recomendado";
-        tarjeta.innerHTML = `
-            <a class="recomendado-imagen" href="${this.enlace}" tabindex="-1" aria-hidden="true">${this.generarImagen()}</a>
-            <div class="recomendado-info">
-                <span class="etiqueta">${escapar(this.tema)}</span>
-                <h3><a href="${this.enlace}">${escapar(this.titulo)}</a></h3>
-                ${this.generarEstrellas()}
-                <p>${escapar(this.descripcion)}</p>
-                <div class="datos">
-                    <span><i class="fa-regular fa-clock"></i>${escapar(this.duracion)}</span>
-                    <span>•</span>
-                    <span>Nivel: ${escapar(this.nivel)}</span>
-                </div>
-                ${this.generarBotonGuardar()}
-            </div>
-        `;
-        return tarjeta;
-    }
-}
-
-// Proyecto de cosplay del usuario, con pasos y fotos de avance
-class Proyecto extends Publicacion {
-    constructor(datos) {
-        super(datos);
-        this.personaje = datos.personaje;
-        this.portada = datos.portada;
-        this.pasos = datos.pasos;
-        this.avances = datos.avances;
-    }
-
-    get enlace() { return `proyecto.html?id=${encodeURIComponent(this.id)}`; }
-    get etiqueta() { return "Proyecto"; }
-    get subtitulo() { return `${this.personaje} · ${this.porcentaje}%`; }
-    get imagenPrincipal() { return this.portada; }
-
-    get completados() {
-        return this.pasos.filter((paso) => paso.completado).length;
-    }
-
-    get porcentaje() {
-        return this.pasos.length === 0 ? 0 : Math.round((this.completados / this.pasos.length) * 100);
-    }
-
-    // Objeto simple para guardar en localStorage
-    aDatos() {
-        const { id, titulo, personaje, likes, portada, pasos, avances } = this;
-        return { id, titulo, personaje, likes, portada, pasos, avances };
-    }
-}
-
-// Publicación del muro de la comunidad
-class Post extends Publicacion {
-    constructor(datos) {
-        super({
-            id: datos.id,
-            titulo: `Publicación de ${datos.autor}`,
-            likes: datos.likes,
-            autor: datos.autor,
-            imagen: datos.imagen
-        });
-        this.fecha = datos.fecha;
-        this.categoria = datos.categoria;
-        this.texto = datos.texto;
-        this.propio = datos.propio;
-        this.comentarios = datos.comentarios;
-    }
-
-    get enlace() { return `comunidad.html#${this.id}`; }
-
-    aDatos() {
-        const { id, autor, fecha, categoria, texto, imagen, likes, propio, comentarios } = this;
-        return { id, autor, fecha, categoria, texto, imagen, likes, propio, comentarios };
-    }
-
-    textoComentarios() {
-        return plural(this.comentarios.length, "comentario", "comentarios");
-    }
-
-    generarComentarios() {
-        return this.comentarios
-            .map((comentario) => `<li><strong>${escapar(comentario.autor)}</strong>${escapar(comentario.texto)}</li>`)
-            .join("");
-    }
-
-    generarHTML() {
-        const opciones = this.propio ? `
-            <div class="post-opciones">
-                <button type="button" class="boton-icono" data-opciones-post aria-label="Más opciones" aria-expanded="false"><i class="fa-solid fa-ellipsis"></i></button>
-            </div>
-        ` : "";
-
-        const post = document.createElement("article");
-        post.className = "caja post";
-        post.id = this.id;
-        post.innerHTML = `
-            <header class="post-cabecera">
-                <span class="avatar ${this.propio ? "avatar-usuario" : ""}"><i class="fa-solid fa-user"></i></span>
-                <div>
-                    <strong>${escapar(this.autor)}</strong>
-                    <small>${tiempoRelativo(this.fecha)} · <span class="post-categoria">${escapar(this.categoria)}</span></small>
-                </div>
-                ${opciones}
-            </header>
-            <p class="post-texto">${escapar(this.texto)}</p>
-            <div class="post-imagen">${generarArte(this.imagen, `Foto publicada por ${this.autor}`)}</div>
-            <div class="post-acciones">
-                ${this.generarBotonLike()}
-                <button type="button" data-comentar aria-expanded="false"><i class="fa-regular fa-comment"></i><span>${this.textoComentarios()}</span></button>
-            </div>
-            <section class="post-comentarios oculto">
-                <ul>${this.generarComentarios()}</ul>
-                <form>
-                    <input type="text" maxlength="300" placeholder="Escribe un comentario..." aria-label="Escribe un comentario" required>
-                    <button type="submit" class="boton">Enviar</button>
-                </form>
-            </section>
-        `;
-        return post;
-    }
-}
-
-
-/* ---------- 4. Datos ---------- */
-
-async function cargarDatos() {
-    const respuesta = await fetch("data/datos.json");
-    if (!respuesta.ok) {
-        throw new Error(`No se pudieron cargar los datos (${respuesta.status})`);
-    }
-    return respuesta.json();
-}
-
-// Datos del JSON + cambios que el usuario hizo en su perfil
-function obtenerUsuario(datos) {
-    return { ...datos.usuario, ...leer("usuario", {}) };
-}
-
-// Proyectos y posts: si hay copia en localStorage se usa esa; si no, los del JSON
-function cargarProyectos(datos) {
-    return leer("proyectos", datos.proyectos).map((datosProyecto) => new Proyecto(datosProyecto));
-}
-
-function guardarProyectos(proyectos) {
-    return escribir("proyectos", proyectos.map((proyecto) => proyecto.aDatos()));
-}
-
-function cargarPosts(datos) {
-    return leer("publicaciones", datos.publicaciones).map((datosPost) => new Post(datosPost));
-}
-
-function guardarPosts(posts) {
-    return escribir("publicaciones", posts.map((post) => post.aDatos()));
-}
-
-
-/* ---------- 5. Partes comunes a todas las páginas ---------- */
-
-// Pone la foto del usuario en todos los avatares marcados con .avatar-usuario
-function pintarAvatares(usuario) {
-    $$(".avatar-usuario").forEach((avatar) => {
-        const anterior = $("img", avatar);
-        if (anterior) anterior.remove();
-
-        if (usuario.avatar) {
-            const foto = document.createElement("img");
-            foto.src = usuario.avatar;
-            foto.alt = "";
-            avatar.appendChild(foto);
-        }
-    });
-}
-
-// Carrusel horizontal con flechas
-function iniciarCarrusel(pista) {
-    const carrusel = pista.closest(".carrusel");
-    const anterior = $(".flecha-izquierda", carrusel);
-    const siguiente = $(".flecha-derecha", carrusel);
-
-    function actualizarFlechas() {
-        anterior.disabled = pista.scrollLeft <= 4;
-        siguiente.disabled = pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 4;
-    }
-
-    anterior.addEventListener("click", () => pista.scrollBy({ left: -pista.clientWidth * 0.8 }));
-    siguiente.addEventListener("click", () => pista.scrollBy({ left: pista.clientWidth * 0.8 }));
-    pista.addEventListener("scroll", actualizarFlechas, { passive: true });
-    window.addEventListener("resize", actualizarFlechas);
-    actualizarFlechas();
-}
-
-// Botones de "me gusta" y "guardar" de cualquier tarjeta, en cualquier página.
-// Al tocar uno se actualizan todos los botones de la misma publicación.
-function iniciarBotonesGlobales() {
-    document.addEventListener("click", (evento) => {
-        const botonLike = evento.target.closest("[data-like]");
-        if (botonLike) {
-            const publicacion = registro.get(botonLike.dataset.like);
-            alternarEnLista("megusta", publicacion.id);
-
-            $$(`[data-like="${CSS.escape(publicacion.id)}"]`).forEach((boton) => {
-                boton.setAttribute("aria-pressed", publicacion.leGusta);
-                $("i", boton).className = `${estiloIcono(publicacion.leGusta)} fa-heart`;
-                $("span", boton).textContent = formatearNumero(publicacion.totalLikes);
-            });
-            return;
-        }
-
-        const botonGuardar = evento.target.closest("[data-guardar]");
-        if (botonGuardar) {
-            const id = botonGuardar.dataset.guardar;
-            const guardado = alternarEnLista("guardados", id);
-
-            $$(`[data-guardar="${CSS.escape(id)}"]`).forEach((boton) => {
-                boton.setAttribute("aria-pressed", guardado);
-                $("i", boton).className = `${estiloIcono(guardado)} fa-bookmark`;
-            });
-            mostrarTag(botonGuardar, guardado ? "Guardado" : "Quitado de guardados");
-        }
-    });
-}
-
-// En las páginas con imagen grande arriba, la barra se vuelve sólida al bajar
-function iniciarCabecera() {
-    if (!document.body.classList.contains("con-hero")) return;
-
-    const barra = $(".navbar");
-    const revisar = () => barra.classList.toggle("solida", scrollY > 40);
-    window.addEventListener("scroll", revisar, { passive: true });
-    revisar();
-}
-
-// Menú lateral (hamburguesa)
-function iniciarMenu() {
-    const menu = $("#menu-lateral");
-    const fondo = $("#fondo-menu");
-    const botonAbrir = $("#btn-menu");
-    const botonCerrar = $("#btn-cerrar-menu");
-
-    function mostrarMenu(visible) {
-        menu.classList.toggle("abierto", visible);
-        mostrar(fondo, visible);
-        botonAbrir.setAttribute("aria-expanded", visible);
-
-        // Mover el foco para que se pueda usar con teclado
-        if (visible) {
-            botonCerrar.focus();
-        } else if (menu.contains(document.activeElement)) {
-            botonAbrir.focus();
-        }
-    }
-
-    botonAbrir.addEventListener("click", () => mostrarMenu(true));
-    botonCerrar.addEventListener("click", () => mostrarMenu(false));
-    fondo.addEventListener("click", () => mostrarMenu(false));
-    menu.addEventListener("click", (evento) => {
-        if (evento.target.closest("a")) mostrarMenu(false);
-    });
-    document.addEventListener("keydown", (evento) => {
-        if (evento.key === "Escape" && menu.classList.contains("abierto")) mostrarMenu(false);
-    });
-
-    // Resaltar la página actual en el menú
-    $$(`[data-seccion="${pagina}"]`).forEach((enlace) => enlace.setAttribute("aria-current", "page"));
-}
-
-
-/* ---------- 6. Página: Inicio ---------- */
-
-function iniciarInicio({ datos, recursos }) {
-    // Recomendados: los 2 tutoriales mejor valorados
-    const recomendados = $("#lista-recomendados");
-    recursos
-        .filter((recurso) => recurso.tipo === "Tutorial")
-        .sort((a, b) => b.valoracion - a.valoracion)
-        .slice(0, 2)
-        .forEach((recurso) => recomendados.appendChild(recurso.generarRecomendado()));
-
-    // Tendencias: los 10 recursos con más "me gusta"
-    const tendencias = $("#lista-tendencias");
-    [...recursos]
-        .sort((a, b) => b.likes - a.likes)
-        .slice(0, 10)
-        .forEach((recurso) => tendencias.appendChild(recurso.generarTarjeta()));
-    iniciarCarrusel(tendencias);
-}
-
-
-/* ---------- 7. Página: Explorar ---------- */
-
-function iniciarExplorar({ recursos }) {
-    const formulario = $("#form-busqueda");
-    const buscador = $("#buscador");
-    const botonFiltros = $("#btn-filtros");
-    const panelFiltros = $("#panel-filtros");
-    const filtroTipo = $("#filtro-tipo");
-    const filtroNivel = $("#filtro-nivel");
-    const filtroOrden = $("#filtro-orden");
-    const chips = $("#chips");
-    const chipsExtra = $("#chips-extra");
-    const botonMas = $("#btn-mas-filtros");
-    const estado = $("#estado");
-    const resultados = $("#resultados");
-    let categoria = "Todos";
-
-    function mostrarChipsExtra(visible) {
-        mostrar(chipsExtra, visible, botonMas);
-        $("span", botonMas).textContent = visible ? "Menos filtros" : "Más filtros";
-    }
-
-    function marcarCategoria(nueva) {
-        categoria = nueva;
-        $$(".chip", chips).forEach((chip) => {
-            const activo = chip.dataset.categoria === categoria;
-            chip.classList.toggle("activo", activo);
-            chip.setAttribute("aria-pressed", activo);
+};
+
+
+/* Me gusta y guardar */
+const botonLike = (id, likes) => {
+    const activo = estaEnLista('megusta', id);
+    return `
+        <button type="button" class="boton-like" data-like="${id}" data-likes="${likes}" aria-pressed="${activo}" aria-label="Me gusta">
+            <i class="${activo ? 'fa-solid' : 'fa-regular'} fa-heart"></i><span>${formatearNumero(likes + (activo ? 1 : 0))}</span>
+        </button>`;
+};
+
+document.addEventListener('click', (evento) => {
+    const like = evento.target.closest('[data-like]');
+    if (like) {
+        const activo = alternarEnLista('megusta', like.dataset.like);
+        // Actualiza todos los botones con el mismo id
+        document.querySelectorAll(`[data-like="${like.dataset.like}"]`).forEach((boton) => {
+            boton.setAttribute('aria-pressed', activo);
+            boton.querySelector('i').className = `${activo ? 'fa-solid' : 'fa-regular'} fa-heart`;
+            boton.querySelector('span').textContent = formatearNumero(Number(boton.dataset.likes) + (activo ? 1 : 0));
         });
     }
 
-    function ordenar(lista) {
-        const formas = {
-            populares: (a, b) => b.totalLikes - a.totalLikes,
-            valorados: (a, b) => b.valoracion - a.valoracion,
-            alfabetico: (a, b) => a.titulo.localeCompare(b.titulo, "es")
-        };
-        const comparar = formas[filtroOrden.value];
-        return comparar ? [...lista].sort(comparar) : lista;
+    const botonGuardar = evento.target.closest('[data-guardar]');
+    if (botonGuardar) {
+        const activo = alternarEnLista('guardados', botonGuardar.dataset.guardar);
+        botonGuardar.setAttribute('aria-pressed', activo);
+        botonGuardar.querySelector('i').className = `${activo ? 'fa-solid' : 'fa-regular'} fa-bookmark`;
+        mostrarAviso(activo ? 'Guardado' : 'Quitado de guardados');
     }
+});
 
-    function cumpleFiltros(recurso, busqueda) {
-        return (categoria === "Todos" || recurso.categoria === categoria)
-            && (filtroTipo.value === "" || recurso.tipo === filtroTipo.value)
-            && (filtroNivel.value === "" || recurso.nivel === filtroNivel.value)
-            && recurso.coincideCon(busqueda);
+
+/* Cabecera */
+const revisarBarra = () => navbar.classList.toggle('solida', window.scrollY > 40);
+window.addEventListener('scroll', revisarBarra);
+revisarBarra();
+
+const botonVolver = document.querySelector('.boton-volver');
+if (botonVolver) {
+    botonVolver.addEventListener('click', (evento) => {
+        // Vuelve atrás solo si venimos de Starlix
+        if (document.referrer.startsWith(location.origin) && history.length > 1) {
+            evento.preventDefault();
+            history.back();
+        }
+    });
+}
+
+
+/* Tarjetas de tutoriales */
+const enlaceTutorial = (tutorial) => `tutorial.html?id=${encodeURIComponent(tutorial.id)}`;
+
+const subtituloTutorial = (tutorial) => `${tutorial.pieza || tutorial.tema} · ${tutorial.categoria}`;
+
+const buscarTutorial = (tutoriales) => {
+    const id = new URLSearchParams(location.search).get('id');
+    return tutoriales.find((tutorial) => tutorial.id === id) || tutoriales[0];
+};
+
+const tarjetaTutorial = (tutorial) => `
+    <article class="tarjeta">
+        <a class="foto tarjeta-imagen" href="${enlaceTutorial(tutorial)}">
+            ${imagenHTML(tutorial.imagen, tutorial.titulo)}
+            <span class="tarjeta-etiqueta">${escapar(tutorial.tipo)}</span>
+        </a>
+        ${botonLike(tutorial.id, tutorial.likes)}
+        <div class="tarjeta-info">
+            ${estrellasHTML(tutorial.valoracion)}
+            <h3><a href="${enlaceTutorial(tutorial)}">${escapar(tutorial.personaje)}</a></h3>
+            <p>${escapar(subtituloTutorial(tutorial))}</p>
+        </div>
+    </article>`;
+
+const mostrarPlantilla = (tutorial) => {
+    const boton = document.querySelector('#btn-plantilla');
+    if (tutorial.plantilla) {
+        boton.href = tutorial.plantilla;
+        boton.hidden = false;
     }
+};
 
-    function mostrarResultados() {
-        const busqueda = normalizar(buscador.value.trim());
-        const filtrados = ordenar(recursos.filter((recurso) => cumpleFiltros(recurso, busqueda)));
 
-        resultados.innerHTML = "";
-        filtrados.forEach((recurso) => resultados.appendChild(recurso.generarTarjeta()));
+/* Publicaciones */
+// Junta los posts guardados con los del JSON
+const cargarPosts = (datos) => {
+    const guardados = leer('publicaciones', []);
+    const ids = guardados.map((post) => post.id);
+    const nuevos = datos.publicaciones.filter((post) => !ids.includes(post.id));
 
-        estado.textContent = filtrados.length === 0
-            ? "No encontramos recursos con esos filtros. Prueba con otra palabra o limpia los filtros."
-            : plural(filtrados.length, "resultado", "resultados");
-    }
+    return [...guardados, ...nuevos]
+        .map((post) => {
+            const original = datos.publicaciones.find((otro) => otro.id === post.id) || {};
+            return { ...post, imagen: post.imagen || original.imagen, origen: post.origen || original.origen };
+        })
+        .sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+};
 
-    // Filtros que llegan en la dirección: explorar.html?q=...&tipo=...&categoria=...
-    const parametros = new URLSearchParams(location.search);
-    buscador.value = parametros.get("q") || "";
-    filtroTipo.value = parametros.get("tipo") || "";
-    if (filtroTipo.value !== "") {
-        mostrar(panelFiltros, true, botonFiltros);
-    }
-    const categoriaInicial = parametros.get("categoria");
-    const selectorCategoria = `[data-categoria="${CSS.escape(categoriaInicial || "")}"]`;
-    if (categoriaInicial && $(selectorCategoria, chips)) {
-        marcarCategoria(categoriaInicial);
-        if ($(selectorCategoria, chipsExtra)) mostrarChipsExtra(true);
-    }
+const guardarPosts = (posts) => guardar('publicaciones', posts);
 
-    // Eventos
-    botonFiltros.addEventListener("click", () => mostrar(panelFiltros, estaOculto(panelFiltros), botonFiltros));
-    botonMas.addEventListener("click", () => mostrarChipsExtra(estaOculto(chipsExtra)));
+const comentariosHTML = (comentarios) => comentarios
+    .map((comentario) => `<li><strong>${escapar(comentario.autor)}</strong>${escapar(comentario.texto)}</li>`)
+    .join('');
 
-    chips.addEventListener("click", (evento) => {
-        const chip = evento.target.closest(".chip");
-        if (chip) {
-            marcarCategoria(chip.dataset.categoria);
-            mostrarResultados();
+const postHTML = (post, usuario) => `
+    <article class="caja post" id="${post.id}">
+        <header class="post-cabecera">
+            ${avatarHTML(post.propio ? usuario.avatar : null)}
+            <div>
+                <strong>${escapar(post.autor)}</strong>
+                <small>${tiempoRelativo(post.fecha)} · <span class="post-categoria">${escapar(post.categoria)}</span></small>
+            </div>
+            ${post.propio ? '<button type="button" class="boton-icono" data-eliminar aria-label="Eliminar publicación"><i class="fa-solid fa-trash"></i></button>' : ''}
+        </header>
+        <p class="post-texto">${escapar(post.texto)}</p>
+        ${post.imagen ? `<div class="foto post-imagen">${imagenHTML(post.imagen, `Foto publicada por ${post.autor}`)}</div>` : ''}
+        <div class="post-acciones">
+            ${botonLike(post.id, post.likes)}
+            <button type="button" data-comentar aria-expanded="false">
+                <i class="fa-regular fa-comment"></i><span>${plural(post.comentarios.length, 'comentario', 'comentarios')}</span>
+            </button>
+        </div>
+        <div class="post-comentarios" hidden>
+            <ul>${comentariosHTML(post.comentarios)}</ul>
+            <form>
+                <input type="text" maxlength="300" placeholder="Escribe un comentario..." aria-label="Escribe un comentario" required>
+                <button type="submit" class="boton">Enviar</button>
+            </form>
+        </div>
+    </article>`;
+
+const iniciarAccionesPosts = (lista, posts, usuario, repintar) => {
+    lista.addEventListener('click', (evento) => {
+        const articulo = evento.target.closest('.post');
+        if (!articulo) return;
+
+        const botonComentar = evento.target.closest('[data-comentar]');
+        if (botonComentar) {
+            const seccion = articulo.querySelector('.post-comentarios');
+            seccion.hidden = !seccion.hidden;
+            botonComentar.setAttribute('aria-expanded', !seccion.hidden);
+            if (!seccion.hidden) seccion.querySelector('input').focus();
+        }
+
+        if (evento.target.closest('[data-eliminar]') && confirm('¿Seguro que quieres eliminar esta publicación?')) {
+            const post = posts.find((otro) => otro.id === articulo.id);
+            posts.splice(posts.indexOf(post), 1);
+            guardarPosts(posts);
+            repintar();
         }
     });
 
-    formulario.addEventListener("submit", (evento) => {
+    lista.addEventListener('submit', (evento) => {
         evento.preventDefault();
+        const articulo = evento.target.closest('.post');
+        const post = posts.find((otro) => otro.id === articulo.id);
+        const campo = evento.target.querySelector('input');
+        const texto = campo.value.trim();
+        if (texto === '') return;
+
+        post.comentarios.push({ autor: usuario.nombre, texto });
+        if (!guardarPosts(posts)) {
+            post.comentarios.pop();
+            return;
+        }
+        campo.value = '';
+        articulo.querySelector('.post-comentarios ul').innerHTML = comentariosHTML(post.comentarios);
+        articulo.querySelector('[data-comentar] span').textContent = plural(post.comentarios.length, 'comentario', 'comentarios');
+    });
+};
+
+
+/* Creadores y eventos */
+const iniciarCreadores = (creadores) => {
+    const lista = document.querySelector('#lista-creadores');
+
+    const pintar = () => {
+        lista.innerHTML = creadores
+            .map((creador) => {
+                const sigue = estaEnLista('siguiendo', creador.id);
+                return `
+                    <li class="creador">
+                        ${avatarHTML()}
+                        <div><strong>${escapar(creador.nombre)}</strong><small>${escapar(creador.especialidad)}</small></div>
+                        <button type="button" class="boton-seguir" data-seguir="${creador.id}" aria-pressed="${sigue}">${sigue ? 'Siguiendo' : 'Seguir'}</button>
+                    </li>`;
+            })
+            .join('');
+    };
+
+    lista.addEventListener('click', (evento) => {
+        const boton = evento.target.closest('[data-seguir]');
+        if (boton) {
+            alternarEnLista('siguiendo', boton.dataset.seguir);
+            pintar();
+        }
+    });
+
+    pintar();
+};
+
+const iniciarEventos = (eventos) => {
+    const lista = document.querySelector('#lista-eventos');
+    const hoy = new Date().toISOString().slice(0, 10);
+    const proximos = eventos
+        .filter((evento) => evento.fecha >= hoy)
+        .sort((a, b) => a.fecha.localeCompare(b.fecha));
+
+    const pintar = () => {
+        if (proximos.length === 0) {
+            lista.innerHTML = '<li class="vacio">Por ahora no hay eventos disponibles.</li>';
+            return;
+        }
+        lista.innerHTML = proximos
+            .map((evento) => {
+                const [, mes, dia] = evento.fecha.split('-').map(Number);
+                const voy = estaEnLista('asistire', evento.id);
+                return `
+                    <li class="evento">
+                        <span class="fecha-evento"><strong>${dia}</strong><span>${MESES[mes - 1]}</span></span>
+                        <div>
+                            <strong>${escapar(evento.titulo)}</strong>
+                            <small>${escapar(evento.lugar)}</small>
+                            <button type="button" class="boton-seguir" data-asistir="${evento.id}" aria-pressed="${voy}">${voy ? 'Asistiré' : 'Me interesa'}</button>
+                        </div>
+                    </li>`;
+            })
+            .join('');
+    };
+
+    lista.addEventListener('click', (evento) => {
+        const boton = evento.target.closest('[data-asistir]');
+        if (boton) {
+            alternarEnLista('asistire', boton.dataset.asistir);
+            pintar();
+        }
+    });
+
+    pintar();
+};
+
+
+/* Inicio */
+const iniciarInicio = (datos, usuario) => {
+    const feed = document.querySelector('#feed');
+    const botonVerMas = document.querySelector('#btn-ver-mas');
+    const posts = cargarPosts(datos);
+    let categoria = 'Todas';
+    let origen = 'Todo';
+    let cantidad = 6;
+
+    const pintarFeed = () => {
+        const visibles = posts.filter((post) =>
+            (categoria === 'Todas' || post.categoria === categoria) && (origen === 'Todo' || post.origen === origen));
+
+        feed.innerHTML = visibles.length === 0
+            ? '<p class="vacio">Todavía no hay publicaciones con estos filtros. <a href="perfil.html">¡Sé la primera persona en publicar!</a></p>'
+            : visibles.slice(0, cantidad).map((post) => postHTML(post, usuario)).join('');
+        botonVerMas.hidden = cantidad >= visibles.length;
+    };
+
+    crearChips(document.querySelector('#categorias'), ['Todas', ...datos.categoriasComunidad], (valor) => {
+        categoria = valor;
+        cantidad = 6;
+        pintarFeed();
+    });
+
+    crearChips(document.querySelector('#chips-origen'), ['Todo', ...datos.origenesComunidad], (valor) => {
+        origen = valor;
+        cantidad = 6;
+        pintarFeed();
+    });
+
+    botonVerMas.addEventListener('click', () => {
+        cantidad += 3;
+        pintarFeed();
+    });
+
+    iniciarAccionesPosts(feed, posts, usuario, pintarFeed);
+    pintarFeed();
+    iniciarCreadores(datos.creadores);
+    iniciarEventos(datos.eventos);
+};
+
+
+/* Tutoriales */
+const iniciarTutoriales = (datos) => {
+    const principales = datos.tutoriales.filter((tutorial) => tutorial.principal !== false);
+    const buscador = document.querySelector('#buscador');
+    const resultados = document.querySelector('#resultados');
+    const estado = document.querySelector('#estado');
+    let categoria = 'Todos';
+    let pieza = 'Todas';
+
+    const mostrarResultados = () => {
+        const busqueda = sinTildes(buscador.value.trim());
+        const filtrados = principales.filter((tutorial) => {
+            const texto = sinTildes(`${tutorial.titulo} ${tutorial.personaje} ${tutorial.pieza} ${tutorial.categoria} ${tutorial.tema} ${tutorial.autor}`);
+            return (categoria === 'Todos' || tutorial.categoria === categoria)
+                && (pieza === 'Todas' || tutorial.pieza === pieza)
+                && texto.includes(busqueda);
+        });
+
+        resultados.innerHTML = filtrados.map(tarjetaTutorial).join('');
+        estado.textContent = filtrados.length === 0
+            ? 'No encontramos tutoriales con esa búsqueda. Prueba con otra palabra o elige otro filtro.'
+            : plural(filtrados.length, 'tutorial', 'tutoriales');
+    };
+
+    crearChips(document.querySelector('#chips-categoria'), ['Todos', 'Anime', 'Videojuegos', 'Series', 'Películas'], (valor) => {
+        categoria = valor;
         mostrarResultados();
     });
 
-    buscador.addEventListener("input", mostrarResultados);
-    [filtroTipo, filtroNivel, filtroOrden].forEach((filtro) => filtro.addEventListener("change", mostrarResultados));
-
-    $("#btn-limpiar").addEventListener("click", () => {
-        buscador.value = "";
-        filtroTipo.value = "";
-        filtroNivel.value = "";
-        filtroOrden.value = "relevancia";
-        marcarCategoria("Todos");
+    const piezas = [...new Set(principales.map((tutorial) => tutorial.pieza))].sort();
+    crearChips(document.querySelector('#chips-pieza'), ['Todas', ...piezas], (valor) => {
+        pieza = valor;
         mostrarResultados();
     });
+
+    buscador.addEventListener('input', mostrarResultados);
+
+    document.querySelector('#lista-populares').innerHTML = [...principales]
+        .sort((a, b) => b.likes - a.likes)
+        .slice(0, 5)
+        .map((tutorial, indice) => `
+            <li>
+                <span class="ranking-numero">${indice + 1}</span>
+                <a href="${enlaceTutorial(tutorial)}">
+                    <strong>${escapar(tutorial.personaje)}</strong>
+                    <small>${escapar(subtituloTutorial(tutorial))} · ${formatearNumero(tutorial.likes)} me gusta</small>
+                </a>
+            </li>`)
+        .join('');
 
     mostrarResultados();
-}
+};
 
 
-/* ---------- 8. Página: Recurso ---------- */
+/* Tutorial */
+const iniciarTutorial = (datos, usuario) => {
+    const tutorial = buscarTutorial(datos.tutoriales);
 
-function iniciarRecurso({ recursos, usuario }) {
-    const id = new URLSearchParams(location.search).get("id");
-    const recurso = recursos.find((r) => r.id === id) || recursos[0];
+    // Datos principales
+    document.title = `Starlix | ${tutorial.titulo}`;
+    document.querySelector('#titulo').textContent = tutorial.titulo;
+    document.querySelector('#subtitulo').textContent = `${tutorial.tipo} · ${subtituloTutorial(tutorial)}`;
+    document.querySelector('#valoracion').innerHTML = `${estrellasHTML(tutorial.valoracion)} ${tutorial.valoracion.toFixed(1)}`;
+    document.querySelector('#ficha-poster').innerHTML = imagenHTML(tutorial.imagen, tutorial.titulo);
+    document.querySelector('#autor').textContent = tutorial.autor;
+    document.querySelector('#personaje').textContent = tutorial.personaje;
+    document.querySelector('#categoria').textContent = subtituloTutorial(tutorial);
+    document.querySelector('#btn-empezar').href = `elaboracion.html?id=${encodeURIComponent(tutorial.id)}`;
+    mostrarPlantilla(tutorial);
 
-    pintarFicha(recurso);
-    pintarRelacionados(recurso, recursos);
-    iniciarComentariosRecurso(recurso, usuario);
+    const botonGuardar = document.querySelector('#btn-guardar');
+    const guardado = estaEnLista('guardados', tutorial.id);
+    botonGuardar.dataset.guardar = tutorial.id;
+    botonGuardar.setAttribute('aria-pressed', guardado);
+    botonGuardar.querySelector('i').className = `${guardado ? 'fa-solid' : 'fa-regular'} fa-bookmark`;
 
-    // Mostrar la ficha (antes se veía el mensaje "Cargando...")
-    $("#estado").remove();
-    $("#ficha").classList.remove("oculto");
+    // Materiales y pasos
+    document.querySelector('#materiales').innerHTML = tutorial.materiales
+        .map((material) => `
+            <li>
+                <i class="fa-solid fa-check"></i>
+                <span>${escapar(material.nombre)}</span>
+                <strong>${material.precio === 0 ? 'Ya lo tienes' : `Bs ${material.precio}`}</strong>
+            </li>`)
+        .join('');
+    document.querySelector('#total-materiales').textContent = `Bs ${sumarPrecios(tutorial.materiales)}`;
 
-    // "Leer más" solo hace falta si la descripción no entra completa
-    const descripcion = $("#descripcion");
-    if (descripcion.scrollHeight <= descripcion.clientHeight + 2) {
-        $("#btn-leer-mas").classList.add("oculto");
-    }
-}
-
-function pintarFicha(recurso) {
-    document.title = `Starlix | ${recurso.titulo}`;
-
-    $("#banner-ficha").innerHTML = recurso.generarImagen();
-    $("#ficha-poster").innerHTML = recurso.generarImagen();
-    $("#titulo").textContent = recurso.titulo;
-    $("#tipo").textContent = `(${recurso.tipo})`;
-    $("#generos").innerHTML = [recurso.categoria, recurso.tema, recurso.nivel]
-        .map((genero) => `<span>${escapar(genero)}</span>`)
-        .join("");
-    $("#valoracion").innerHTML = `${recurso.generarEstrellas()}<span class="estrellas-texto">${recurso.valoracion.toFixed(1)}</span>`;
-
-    // Botón Guardar: lo maneja el código común de "guardar"
-    const botonGuardar = $("#btn-guardar");
-    const guardado = estaEnLista("guardados", recurso.id);
-    botonGuardar.dataset.guardar = recurso.id;
-    botonGuardar.setAttribute("aria-pressed", guardado);
-    $("i", botonGuardar).className = `${estiloIcono(guardado)} fa-bookmark`;
-
-    $("#dato-tipo").textContent = recurso.tipo;
-    $("#duracion").textContent = recurso.duracion;
-    $("#nivel").textContent = recurso.nivel;
-    $("#autor").textContent = recurso.autor;
-    $("#personaje").textContent = recurso.personaje;
-    $("#categoria").textContent = `${recurso.categoria} · ${recurso.tema}`;
-
-    $("#materiales").innerHTML = recurso.materiales
-        .map((material) => `<li><i class="fa-solid fa-check"></i>${escapar(material)}</li>`)
-        .join("");
-
-    $("#pasos").innerHTML = recurso.pasos
+    document.querySelector('#pasos').innerHTML = tutorial.pasos
         .map((paso, indice) => `<li><span class="numero">${indice + 1}</span><p>${escapar(paso)}</p></li>`)
-        .join("");
+        .join('');
 
-    // Descripción con botón "Leer más / Leer menos"
-    const descripcion = $("#descripcion");
-    const botonLeerMas = $("#btn-leer-mas");
-    descripcion.textContent = recurso.descripcion;
-    botonLeerMas.addEventListener("click", () => {
-        const recortada = descripcion.classList.toggle("recortada");
-        botonLeerMas.textContent = recortada ? "Leer más" : "Leer menos";
-        botonLeerMas.setAttribute("aria-expanded", !recortada);
+    const botonesPanel = document.querySelectorAll('[data-panel]');
+    botonesPanel.forEach((boton) => {
+        boton.addEventListener('click', () => {
+            const abrir = boton.getAttribute('aria-expanded') !== 'true';
+            botonesPanel.forEach((otro) => {
+                const activo = abrir && otro === boton;
+                otro.setAttribute('aria-expanded', activo);
+                document.querySelector(`#${otro.dataset.panel}`).hidden = !activo;
+            });
+        });
     });
-}
 
-// Primero los recursos parecidos (misma categoría, tipo o tema), después el resto
-function pintarRelacionados(recurso, recursos) {
-    const masLikes = (a, b) => b.likes - a.likes;
-    const otros = recursos.filter((r) => r !== recurso);
-    const esParecido = (r) => r.categoria === recurso.categoria || r.tipo === recurso.tipo || r.tema === recurso.tema;
+    // Comentarios
+    const clave = `comentarios-${tutorial.id}`;
+    const formulario = document.querySelector('#form-comentario');
+    const campo = document.querySelector('#input-comentario');
 
-    const parecidos = otros.filter(esParecido).sort(masLikes);
-    const resto = otros.filter((r) => !esParecido(r)).sort(masLikes);
-
-    const lista = $("#lista-relacionados");
-    [...parecidos, ...resto]
-        .slice(0, 10)
-        .forEach((r) => lista.appendChild(r.generarTarjeta()));
-    iniciarCarrusel(lista);
-}
-
-// Comentarios: los del JSON + los que escribe el usuario (guardados en localStorage)
-function iniciarComentariosRecurso(recurso, usuario) {
-    const clave = `comentarios-${recurso.id}`;
-    const formulario = $("#form-comentario");
-    const campo = $("#input-comentario");
-    const lista = $("#lista-comentarios");
-
-    function pintarComentarios() {
-        const propios = leer(clave, []);
-        const cantidad = recurso.totalComentarios + propios.length;
-        $("#total-comentarios").textContent = cantidad;
-        $("#dato-comentarios").textContent = cantidad;
-
-        // Los propios van primero, del más nuevo al más viejo
-        lista.innerHTML = [...propios].reverse().concat(recurso.comentarios)
+    const pintarComentarios = () => {
+        const todos = [...leer(clave, [])].reverse().concat(tutorial.comentarios);
+        document.querySelector('#total-comentarios').textContent = todos.length;
+        document.querySelector('#lista-comentarios').innerHTML = todos
             .map((comentario) => `
                 <li>
-                    <span class="avatar ${comentario.propio ? "avatar-usuario" : ""}"><i class="fa-solid fa-user"></i></span>
+                    ${avatarHTML(comentario.propio ? usuario.avatar : null)}
                     <div><strong>${escapar(comentario.autor)}</strong><p>${escapar(comentario.texto)}</p></div>
-                </li>
-            `)
-            .join("");
-        pintarAvatares(usuario);
-    }
+                </li>`)
+            .join('');
+    };
 
-    formulario.addEventListener("submit", (evento) => {
+    formulario.addEventListener('submit', (evento) => {
         evento.preventDefault();
         const texto = campo.value.trim();
-        if (texto === "") return;
+        if (texto === '') return;
 
         const propios = leer(clave, []);
         propios.push({ autor: usuario.nombre, texto, propio: true });
-        if (!escribir(clave, propios)) {
-            mostrarTag(formulario, "No se pudo guardar el comentario");
-            return;
+        if (guardar(clave, propios)) {
+            campo.value = '';
+            pintarComentarios();
         }
-        campo.value = "";
-        pintarComentarios();
     });
 
     pintarComentarios();
-}
+
+    // Relacionados
+    const pista = document.querySelector('#relacionados');
+    const relacionados = datos.tutoriales.filter((otro) => otro !== tutorial && otro.grupo === tutorial.grupo);
+    pista.innerHTML = relacionados.map(tarjetaTutorial).join('');
+    pista.closest('section').hidden = relacionados.length === 0;
+
+    document.querySelector('#flecha-izquierda').addEventListener('click', () => pista.scrollBy({ left: -pista.clientWidth * 0.8 }));
+    document.querySelector('#flecha-derecha').addEventListener('click', () => pista.scrollBy({ left: pista.clientWidth * 0.8 }));
+};
 
 
-/* ---------- 9. Página: Proyecto ---------- */
+/* Elaboración */
+const iniciarElaboracion = (datos) => {
+    const tutorial = buscarTutorial(datos.tutoriales);
+    const clave = `elaboracion-${tutorial.id}`;
+    const costoTotal = sumarPrecios(tutorial.materiales);
 
-function iniciarProyecto({ datos }) {
-    const proyectos = cargarProyectos(datos);
-    const esNuevo = new URLSearchParams(location.search).has("nuevo");
-    const proyecto = esNuevo ? crearProyecto(proyectos) : buscarProyecto(proyectos);
-
-    if (!proyecto) {
-        mostrarSinProyectos();
-        return;
-    }
-
-    // Guarda todos los proyectos; si falla, avisa junto al elemento indicado
-    function guardar(lugarDelAviso) {
-        const exito = guardarProyectos(proyectos);
-        if (!exito) mostrarTag(lugarDelAviso, "No hay espacio para guardar");
-        return exito;
-    }
-
-    pintarDatosProyecto(proyecto);
-    iniciarChecklist(proyecto, guardar);
-    iniciarPortada(proyecto, guardar);
-    iniciarAvances(proyecto, guardar);
-    iniciarEdicionProyecto(proyecto, proyectos, guardar, esNuevo);
-}
-
-// proyecto.html?nuevo=1 -> crea un proyecto vacío y cambia la dirección a su id
-function crearProyecto(proyectos) {
-    const proyecto = new Proyecto({
-        id: generarId("proyecto"),
-        titulo: "Nuevo proyecto",
-        personaje: "Sin definir",
-        likes: 0,
+    const estado = {
+        pasos: tutorial.pasos.map(() => false),
+        materiales: tutorial.materiales.map(() => false),
+        presupuesto: costoTotal,
         portada: null,
-        pasos: PASOS_BASE.map((texto) => ({ texto, completado: false })),
-        avances: []
-    });
-    proyectos.unshift(proyecto);
-    guardarProyectos(proyectos);
-    history.replaceState(null, "", `proyecto.html?id=${proyecto.id}`);
-    return proyecto;
-}
+        avances: [],
+        ...leer(clave, {}) // lo guardado reemplaza estos valores
+    };
+    if (estado.pasos.length !== tutorial.pasos.length) estado.pasos = tutorial.pasos.map(() => false);
+    if (estado.materiales.length !== tutorial.materiales.length) estado.materiales = tutorial.materiales.map(() => false);
 
-// proyecto.html?id=... -> ese proyecto (o el primero si no existe)
-function buscarProyecto(proyectos) {
-    const id = new URLSearchParams(location.search).get("id");
-    return proyectos.find((p) => p.id === id) || proyectos[0];
-}
+    const guardarEstado = () => guardar(clave, estado);
 
-function mostrarSinProyectos() {
-    const estado = $("#estado");
-    $("#contenido-proyecto").classList.add("oculto");
-    $("#nombre-proyecto").textContent = "Sin proyectos";
-    $("#texto-personaje").textContent = "Crea tu primer proyecto para empezar a registrar tu progreso.";
-    estado.classList.remove("oculto");
-    estado.innerHTML = `<span class="vacio">Todavía no tienes proyectos. <a href="proyecto.html?nuevo=1">Crea tu primer proyecto</a>.</span>`;
-}
+    // Textos de la portada
+    const personaje = tutorial.personaje.replace(/\s*\(.*\)$/, '');
+    document.title = `Starlix | Elaborando ${tutorial.titulo}`;
+    document.querySelector('#elab-ceja').textContent = `Estoy elaborando la indumentaria de ${personaje}`;
+    document.querySelector('#elab-titulo').textContent = tutorial.titulo;
+    document.querySelector('#elab-personaje').textContent = `Personaje: ${tutorial.personaje} · Pieza: ${tutorial.pieza || tutorial.tema}`;
+    document.querySelector('#btn-ver-tutorial').href = enlaceTutorial(tutorial);
+    mostrarPlantilla(tutorial);
 
-// Nombre, personaje y foto principal
-function pintarDatosProyecto(proyecto) {
-    const fotoProyecto = $("#foto-proyecto");
+    // Foto del proyecto
+    const foto = document.querySelector('#foto-proyecto');
+    const pintarFoto = () => {
+        const anterior = foto.querySelector('img');
+        if (anterior) anterior.remove();
+        foto.insertAdjacentHTML('afterbegin', imagenHTML(estado.portada || tutorial.imagen, tutorial.titulo));
+    };
 
-    document.title = `Starlix | ${proyecto.titulo}`;
-    $("#nombre-proyecto").textContent = proyecto.titulo;
-    $("#personaje").textContent = proyecto.personaje;
-
-    const anterior = $(".arte, .imagen-real", fotoProyecto);
-    if (anterior) anterior.remove();
-    fotoProyecto.insertAdjacentHTML("afterbegin", generarArte(proyecto.portada, `Foto de ${proyecto.titulo}`));
-}
-
-// Lista de pasos con casillas + barra, anillo y porcentaje de avance
-function iniciarChecklist(proyecto, guardar) {
-    const checklist = $("#checklist");
-    const barra = $("#barra");
-    const anillo = $("#anillo-valor");
-    const circunferencia = 2 * Math.PI * 52; // el círculo del SVG tiene radio 52
-
-    anillo.style.strokeDasharray = circunferencia;
-
-    function pintarProgreso() {
-        const porcentaje = proyecto.porcentaje;
-        $("#barra-relleno").style.width = `${porcentaje}%`;
-        barra.setAttribute("aria-valuenow", porcentaje);
-        $("#porcentaje-barra").textContent = `${porcentaje}%`;
-        $("#porcentaje-card").textContent = `${porcentaje}%`;
-        anillo.style.strokeDashoffset = circunferencia * (1 - porcentaje / 100);
-        $("#pasos-texto").textContent = `${proyecto.completados} de ${proyecto.pasos.length} pasos completados`;
-        mostrar($("#felicitacion"), porcentaje === 100);
-    }
-
-    proyecto.pasos.forEach((paso) => {
-        const item = document.createElement("li");
-        item.innerHTML = `<label class="paso"><input type="checkbox" ${paso.completado ? "checked" : ""}><span>${escapar(paso.texto)}</span></label>`;
-
-        const casilla = $("input", item);
-        casilla.addEventListener("change", () => {
-            paso.completado = casilla.checked;
-            guardar(checklist);
-            pintarProgreso();
-        });
-        checklist.appendChild(item);
-    });
-
-    pintarProgreso();
-}
-
-// Cambiar la foto principal del proyecto
-function iniciarPortada(proyecto, guardar) {
-    alElegirImagen({
-        campo: $("#input-portada"),
-        ladoMaximo: 700,
-        alCargar: (imagen) => {
-            const anterior = proyecto.portada;
-            proyecto.portada = imagen;
-            if (!guardar($("#foto-proyecto"))) {
-                proyecto.portada = anterior; // no se pudo guardar: volver atrás
-                return;
-            }
-            pintarDatosProyecto(proyecto);
+    leerImagen(document.querySelector('#input-foto'), 700, (imagen) => {
+        const anterior = estado.portada;
+        estado.portada = imagen;
+        if (guardarEstado()) {
+            pintarFoto();
+        } else {
+            estado.portada = anterior;
         }
     });
-}
+    pintarFoto();
 
-// Galería de fotos de avance
-function iniciarAvances(proyecto, guardar) {
-    const avances = $("#avances");
-
-    function pintarAvances() {
-        avances.innerHTML = "";
-
-        proyecto.avances.forEach((imagen, indice) => {
-            const tarjeta = document.createElement("div");
-            tarjeta.className = "avance";
-            tarjeta.innerHTML = generarArte(imagen, `Avance ${indice + 1} de ${proyecto.titulo}`);
-
-            // Solo las fotos reales se pueden eliminar
-            if (imagen) {
-                tarjeta.insertAdjacentHTML("beforeend", `<button type="button" class="boton-eliminar" aria-label="Eliminar avance ${indice + 1}"><i class="fa-solid fa-xmark"></i></button>`);
-                $("button", tarjeta).addEventListener("click", () => {
-                    proyecto.avances.splice(indice, 1);
-                    guardar(avances);
-                    pintarAvances();
-                });
-            }
-            avances.appendChild(tarjeta);
+    const crearCasilla = (lista, indice, contenido, alCambiar) => {
+        const item = document.createElement('li');
+        item.innerHTML = `<label class="paso"><input type="checkbox" ${lista[indice] ? 'checked' : ''}>${contenido}</label>`;
+        item.querySelector('input').addEventListener('change', (evento) => {
+            lista[indice] = evento.target.checked;
+            guardarEstado();
+            alCambiar();
         });
+        return item;
+    };
 
-        // Último cuadro: botón para agregar una foto
-        const agregar = document.createElement("label");
-        agregar.className = "agregar-avance";
-        agregar.innerHTML = `
-            <i class="fa-solid fa-plus"></i>Agregar avance
-            <input type="file" accept="image/*" aria-label="Agregar avance">
-        `;
-        alElegirImagen({
-            campo: $("input", agregar),
-            alCargar: (imagen) => {
-                proyecto.avances.push(imagen);
-                if (!guardar(agregar)) {
-                    proyecto.avances.pop();
-                    return;
-                }
-                pintarAvances();
-            }
-        });
-        avances.appendChild(agregar);
-    }
+    // Pasos y progreso
+    const anillo = document.querySelector('#anillo');
+    const pintarProgreso = () => {
+        const hechos = estado.pasos.filter(Boolean).length;
+        const porcentaje = Math.round((hechos / estado.pasos.length) * 100);
+        document.querySelector('#barra-pasos').style.width = `${porcentaje}%`;
+        document.querySelector('#porcentaje-barra').textContent = `${porcentaje}%`;
+        document.querySelector('#porcentaje-anillo').textContent = `${porcentaje}%`;
+        anillo.style.setProperty('--porcentaje', porcentaje);
+        document.querySelector('#pasos-texto').textContent = `${hechos} de ${estado.pasos.length} pasos completados`;
+        document.querySelector('#felicitacion').hidden = porcentaje !== 100;
+    };
+
+    const checklist = document.querySelector('#checklist');
+    tutorial.pasos.forEach((paso, indice) => {
+        checklist.appendChild(crearCasilla(estado.pasos, indice,
+            `<span><strong>Paso ${indice + 1}.</strong> ${escapar(paso)}</span>`, pintarProgreso));
+    });
+    pintarProgreso();
+
+    // Materiales y presupuesto
+    const campoPresupuesto = document.querySelector('#input-presupuesto');
+    const barraPresupuesto = document.querySelector('#barra-presupuesto');
+
+    const pintarPresupuesto = () => {
+        const gastado = tutorial.materiales.reduce((suma, material, indice) => suma + (estado.materiales[indice] ? material.precio : 0), 0);
+        const restante = estado.presupuesto - gastado;
+        let porcentaje = gastado > 0 ? 100 : 0;
+        if (estado.presupuesto > 0) porcentaje = Math.min(100, Math.round((gastado / estado.presupuesto) * 100));
+
+        document.querySelector('#input-gastado').value = gastado;
+        barraPresupuesto.style.width = `${porcentaje}%`;
+        barraPresupuesto.classList.toggle('excedido', restante < 0);
+        document.querySelector('#presupuesto-texto').textContent = restante >= 0
+            ? `Te quedan Bs ${restante} de Bs ${estado.presupuesto}. Costo estimado de esta pieza: Bs ${costoTotal}.`
+            : `Te pasaste Bs ${-restante} del presupuesto.`;
+    };
+
+    const listaMateriales = document.querySelector('#materiales');
+    tutorial.materiales.forEach((material, indice) => {
+        const precio = material.precio === 0 ? '<em>Ya lo tienes</em>' : `<strong>Bs ${material.precio}</strong>`;
+        listaMateriales.appendChild(crearCasilla(estado.materiales, indice,
+            `<span>${escapar(material.nombre)}</span>${precio}`, pintarPresupuesto));
+    });
+
+    campoPresupuesto.value = estado.presupuesto;
+    campoPresupuesto.addEventListener('input', () => {
+        estado.presupuesto = Number(campoPresupuesto.value) || 0;
+        guardarEstado();
+        pintarPresupuesto();
+    });
+    pintarPresupuesto();
+
+    // Galería de avances
+    const avances = document.querySelector('#avances');
+    const pintarAvances = () => {
+        avances.innerHTML = estado.avances
+            .map((imagen, indice) => `
+                <div class="foto avance">
+                    ${imagenHTML(imagen, `Avance ${indice + 1}`)}
+                    <button type="button" class="boton-eliminar" data-indice="${indice}" aria-label="Eliminar avance ${indice + 1}"><i class="fa-solid fa-xmark"></i></button>
+                </div>`)
+            .join('') + `
+            <label class="agregar-avance">
+                <i class="fa-solid fa-plus"></i>Agregar avance
+                <input class="input-archivo" type="file" accept="image/*" aria-label="Agregar avance">
+            </label>`;
+    };
+
+    avances.addEventListener('click', (evento) => {
+        const boton = evento.target.closest('[data-indice]');
+        if (boton) {
+            estado.avances.splice(Number(boton.dataset.indice), 1);
+            guardarEstado();
+            pintarAvances();
+        }
+    });
+
+    leerImagen(avances, 440, (imagen) => {
+        estado.avances.push(imagen);
+        if (guardarEstado()) {
+            pintarAvances();
+        } else {
+            estado.avances.pop();
+        }
+    });
 
     pintarAvances();
-}
-
-// Formulario para cambiar nombre y personaje, y botón para eliminar el proyecto
-function iniciarEdicionProyecto(proyecto, proyectos, guardar, esNuevo) {
-    const botonEditar = $("#btn-editar");
-    const formulario = $("#form-editar");
-    const campoNombre = $("#input-nombre");
-    const campoPersonaje = $("#input-personaje");
-    const botonEliminar = $("#btn-eliminar-proyecto");
-
-    function mostrarFormulario(visible) {
-        mostrar(formulario, visible, botonEditar);
-
-        // Reiniciar el botón de eliminar
-        delete botonEliminar.dataset.confirmar;
-        botonEliminar.textContent = "Eliminar proyecto";
-
-        if (visible) {
-            campoNombre.value = proyecto.titulo;
-            campoPersonaje.value = proyecto.personaje;
-            campoNombre.focus();
-            campoNombre.select();
-        }
-    }
-
-    botonEditar.addEventListener("click", () => mostrarFormulario(estaOculto(formulario)));
-    $("#btn-cancelar").addEventListener("click", () => mostrarFormulario(false));
-
-    formulario.addEventListener("submit", (evento) => {
-        evento.preventDefault();
-        proyecto.titulo = campoNombre.value.trim() || proyecto.titulo;
-        proyecto.personaje = campoPersonaje.value.trim() || proyecto.personaje;
-        if (guardar(formulario)) {
-            pintarDatosProyecto(proyecto);
-            mostrarFormulario(false);
-            mostrarTag(botonEditar, "Cambios guardados");
-        }
-    });
-
-    botonEliminar.addEventListener("click", () => {
-        if (pideConfirmacion(botonEliminar, "¿Seguro? Toca otra vez para eliminar")) return;
-
-        proyectos.splice(proyectos.indexOf(proyecto), 1);
-        guardarProyectos(proyectos);
-        location.href = "perfil.html";
-    });
-
-    // Un proyecto recién creado abre el formulario para ponerle nombre
-    if (esNuevo) mostrarFormulario(true);
-}
+};
 
 
-/* ---------- 10. Página: Perfil ---------- */
+/* Perfil */
+const iniciarPerfil = (datos, usuario) => {
+    const posts = cargarPosts(datos);
+    const misPosts = () => posts.filter((post) => post.propio);
 
-function iniciarPerfil({ datos, recursos, usuario }) {
-    const proyectos = cargarProyectos(datos);
-    const propios = recursos.filter((recurso) => recurso.autor === datos.usuario.usuario);
-    const panel = $("#panel-perfil");
-    const pestanas = [...$$("[data-pestana]")];
-    let pestanaActual = "proyectos";
+    // Cabecera del perfil
+    const pintarCabecera = () => {
+        document.querySelector('#perfil-nombre').textContent = usuario.nombre;
+        document.querySelector('#perfil-usuario').textContent = `@${usuario.usuario}`;
+        document.querySelector('#perfil-bio').textContent = usuario.bio;
+        document.querySelector('#avatar-perfil').innerHTML = contenidoAvatar(usuario.avatar);
+        document.querySelector('#total-publicaciones').textContent = misPosts().length;
+        document.querySelector('#total-seguidores').textContent = formatearNumero(usuario.seguidores);
+        document.querySelector('#total-seguidos').textContent = usuario.seguidos + leer('siguiendo', []).length;
+    };
 
-    // --- Cabecera ---
-
-    function pintarCabecera() {
-        $("#perfil-nombre").textContent = usuario.nombre;
-        $("#perfil-usuario").textContent = `@${usuario.usuario}`;
-        $("#perfil-bio").textContent = usuario.bio;
-        $("#total-publicaciones").textContent = proyectos.length + propios.length;
-        $("#total-seguidores").textContent = formatearNumero(usuario.seguidores);
-        $("#total-seguidos").textContent = usuario.seguidos + leer("siguiendo", []).length;
-        pintarAvatares(usuario);
-    }
-
-    iniciarEdicionPerfil(usuario, () => {
+    // Mis publicaciones
+    const listaPosts = document.querySelector('#mis-posts');
+    const pintarMisPosts = () => {
+        listaPosts.innerHTML = misPosts().map((post) => postHTML(post, usuario)).join('');
+        document.querySelector('#sin-publicaciones').hidden = misPosts().length > 0;
         pintarCabecera();
-        if (pestanaActual === "sobre") pintarPanel();
+    };
+    iniciarAccionesPosts(listaPosts, posts, usuario, pintarMisPosts);
+
+    // Editar perfil
+    const formPerfil = document.querySelector('#form-perfil');
+    const botonEditar = document.querySelector('#btn-editar');
+    const campoNombre = document.querySelector('#input-nombre');
+    const campoUsuario = document.querySelector('#input-usuario');
+    const campoBio = document.querySelector('#input-bio');
+
+    const guardarUsuario = () => guardar('usuario', {
+        nombre: usuario.nombre,
+        usuario: usuario.usuario,
+        bio: usuario.bio,
+        avatar: usuario.avatar || null
     });
 
-    // --- Pestañas ---
-
-    function generarGrilla(publicaciones) {
-        const grilla = document.createElement("div");
-        grilla.className = "grilla-perfil";
-        publicaciones.forEach((publicacion) => grilla.appendChild(publicacion.generarTarjetaPerfil()));
-        return grilla;
-    }
-
-    function pintarGrillaOVacio(lista, mensaje) {
-        if (lista.length === 0) {
-            panel.innerHTML = `<p class="vacio">${mensaje} <a href="explorar.html">Explorar recursos</a></p>`;
-        } else {
-            panel.appendChild(generarGrilla(lista));
-        }
-    }
-
-    function pintarSobreMi() {
-        const terminados = proyectos.filter((p) => p.porcentaje === 100).length;
-        panel.innerHTML = `
-            <div class="sobre-mi">
-                <p>“${escapar(usuario.bio || "Sin biografía todavía.")}”</p>
-                <dl>
-                    <dt>Ciudad</dt><dd>${escapar(usuario.ciudad)}</dd>
-                    <dt>En Starlix desde</dt><dd>${escapar(usuario.desde)}</dd>
-                    <dt>Proyectos</dt><dd>${proyectos.length} (${plural(terminados, "terminado", "terminados")})</dd>
-                </dl>
-                <div class="lista-chips">${usuario.intereses.map((interes) => `<span class="etiqueta">${escapar(interes)}</span>`).join("")}</div>
-            </div>
-        `;
-    }
-
-    function pintarPanel() {
-        const todas = [...proyectos, ...recursos];
-        panel.innerHTML = "";
-        panel.setAttribute("aria-labelledby", `tab-${pestanaActual}`);
-
-        if (pestanaActual === "proyectos") {
-            panel.appendChild(generarGrilla([...proyectos, ...propios]));
-            panel.insertAdjacentHTML("beforeend", `
-                <a class="boton boton-crear-proyecto" href="proyecto.html?nuevo=1"><i class="fa-solid fa-plus"></i>Crear nuevo proyecto</a>
-            `);
-        } else if (pestanaActual === "guardados") {
-            const guardados = leer("guardados", []);
-            pintarGrillaOVacio(todas.filter((p) => guardados.includes(p.id)), "Todavía no guardaste nada.");
-        } else if (pestanaActual === "megusta") {
-            pintarGrillaOVacio(todas.filter((p) => p.leGusta), "Todavía no te gusta ninguna publicación.");
-        } else {
-            pintarSobreMi();
-        }
-    }
-
-    function existePestana(nombre) {
-        return pestanas.some((pestana) => pestana.dataset.pestana === nombre);
-    }
-
-    function cambiarPestana(nueva) {
-        pestanaActual = nueva;
-        pestanas.forEach((pestana) => pestana.setAttribute("aria-selected", pestana.dataset.pestana === nueva));
-        pintarPanel();
-    }
-
-    pestanas.forEach((pestana) => {
-        pestana.addEventListener("click", () => {
-            cambiarPestana(pestana.dataset.pestana);
-            history.replaceState(null, "", `#${pestana.dataset.pestana}`);
-        });
-    });
-
-    // perfil.html#guardados abre directamente esa pestaña
-    window.addEventListener("hashchange", () => {
-        const pestana = location.hash.slice(1);
-        if (existePestana(pestana)) cambiarPestana(pestana);
-    });
-
-    // --- Menú "..." de cada tarjeta ---
-
-    function cerrarMenus() {
-        $$(".menu-opciones", panel).forEach((menu) => menu.remove());
-        $$("[data-opciones]", panel).forEach((boton) => boton.setAttribute("aria-expanded", "false"));
-    }
-
-    function abrirMenu(botonOpciones) {
-        const publicacion = registro.get(botonOpciones.dataset.opciones);
-        const esProyecto = publicacion instanceof Proyecto;
-
-        const menu = document.createElement("div");
-        menu.className = "menu-opciones";
-        menu.innerHTML = `
-            <a href="${publicacion.enlace}">Abrir</a>
-            ${esProyecto ? `<button type="button" class="boton-peligro" data-eliminar>Eliminar proyecto</button>` : ""}
-        `;
-        botonOpciones.setAttribute("aria-expanded", "true");
-        botonOpciones.parentElement.appendChild(menu);
-
-        if (esProyecto) {
-            const botonEliminar = $("[data-eliminar]", menu);
-            botonEliminar.addEventListener("click", (evento) => {
-                evento.stopPropagation();
-                if (pideConfirmacion(botonEliminar, "¿Seguro? Toca otra vez")) return;
-
-                proyectos.splice(proyectos.indexOf(publicacion), 1);
-                guardarProyectos(proyectos);
-                pintarCabecera();
-                pintarPanel();
-            });
-        }
-    }
-
-    panel.addEventListener("click", (evento) => {
-        const botonOpciones = evento.target.closest("[data-opciones]");
-        if (botonOpciones) {
-            const estabaAbierto = botonOpciones.getAttribute("aria-expanded") === "true";
-            cerrarMenus();
-            if (!estabaAbierto) abrirMenu(botonOpciones);
-            return;
-        }
-        if (!evento.target.closest(".menu-opciones")) cerrarMenus();
-    });
-
-    document.addEventListener("click", (evento) => {
-        if (!panel.contains(evento.target)) cerrarMenus();
-    });
-
-    // --- Arranque ---
-    const inicial = location.hash.slice(1);
-    pintarCabecera();
-    cambiarPestana(existePestana(inicial) ? inicial : "proyectos");
-}
-
-// Formulario para editar nombre, usuario y bio, y cambiar la foto de perfil
-function iniciarEdicionPerfil(usuario, alGuardar) {
-    const formulario = $("#form-perfil");
-    const botonEditar = $("#btn-editar-perfil");
-    const campoNombre = $("#input-nombre-perfil");
-    const campoUsuario = $("#input-usuario");
-    const campoBio = $("#input-bio");
-    const campoAvatar = $("#input-avatar");
-
-    function guardarUsuario() {
-        return escribir("usuario", {
-            nombre: usuario.nombre,
-            usuario: usuario.usuario,
-            bio: usuario.bio,
-            avatar: usuario.avatar || null
-        });
-    }
-
-    function mostrarFormulario(visible) {
-        mostrar(formulario, visible, botonEditar);
-        if (visible) {
+    const abrirFormulario = (abrir) => {
+        formPerfil.hidden = !abrir;
+        botonEditar.setAttribute('aria-expanded', abrir);
+        if (abrir) {
             campoNombre.value = usuario.nombre;
             campoUsuario.value = usuario.usuario;
             campoBio.value = usuario.bio;
             campoNombre.focus();
         }
-    }
+    };
 
-    botonEditar.addEventListener("click", () => mostrarFormulario(estaOculto(formulario)));
-    $("#btn-cancelar-perfil").addEventListener("click", () => mostrarFormulario(false));
+    botonEditar.addEventListener('click', () => abrirFormulario(formPerfil.hidden));
+    document.querySelector('#btn-cancelar').addEventListener('click', () => abrirFormulario(false));
 
-    formulario.addEventListener("submit", (evento) => {
+    formPerfil.addEventListener('submit', (evento) => {
         evento.preventDefault();
         usuario.nombre = campoNombre.value.trim() || usuario.nombre;
-        usuario.usuario = campoUsuario.value.trim().replace(/^@/, "") || usuario.usuario;
+        usuario.usuario = campoUsuario.value.trim().replace(/^@/, '') || usuario.usuario;
         usuario.bio = campoBio.value.trim();
-
-        if (!guardarUsuario()) {
-            mostrarTag(botonEditar, "No se pudo guardar");
-            return;
-        }
-        mostrarFormulario(false);
-        mostrarTag(botonEditar, "Perfil actualizado");
-        alGuardar();
-    });
-
-    alElegirImagen({
-        campo: campoAvatar,
-        ladoMaximo: 240,
-        alCargar: (imagen) => {
-            const anterior = usuario.avatar;
-            usuario.avatar = imagen;
-            if (!guardarUsuario()) {
-                usuario.avatar = anterior;
-                mostrarTag(campoAvatar.closest("label"), "No hay espacio para la foto");
-                return;
-            }
-            pintarAvatares(usuario);
+        if (guardarUsuario()) {
+            abrirFormulario(false);
+            pintarCabecera();
+            mostrarAviso('Perfil actualizado');
         }
     });
-}
 
+    leerImagen(document.querySelector('#input-avatar'), 240, (imagen) => {
+        const anterior = usuario.avatar;
+        usuario.avatar = imagen;
+        if (guardarUsuario()) {
+            pintarMisPosts();
+        } else {
+            usuario.avatar = anterior;
+        }
+    });
 
-/* ---------- 11. Página: Comunidad ---------- */
-
-function iniciarComunidad({ datos, usuario }) {
-    iniciarMuro(datos, usuario);
-    iniciarCreadores(datos.creadores);
-    iniciarEventos(datos.eventos);
-
-    // comunidad.html#post-id resalta esa publicación
-    const destacado = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
-    if (destacado && destacado.classList.contains("post")) {
-        destacado.classList.add("resaltado");
-        destacado.scrollIntoView({ block: "center" });
-    }
-}
-
-// Publicaciones: filtro por categoría, crear, comentar y eliminar
-function iniciarMuro(datos, usuario) {
-    const posts = cargarPosts(datos);
-    const categorias = $("#categorias");
-    const lista = $("#lista-posts");
-    const formulario = $("#form-post");
-    const campoTexto = $("#texto-post");
-    const selectorCategoria = $("#categoria-post");
-    const vistaPrevia = $("#vista-previa");
-    const imagenPrevia = $("#img-previa");
-    const botonPublicar = $("#btn-publicar");
-    let categoria = "Todas";
+    // Nueva publicación
+    const formPost = document.querySelector('#form-post');
+    const botonNueva = document.querySelector('#btn-nueva');
+    const campoTexto = document.querySelector('#texto-post');
+    const selectCategoria = document.querySelector('#categoria-post');
+    const selectOrigen = document.querySelector('#origen-post');
+    const vistaPrevia = document.querySelector('#vista-previa');
     let fotoPendiente = null;
 
-    // --- Categorías ---
+    const opciones = (nombres) => nombres.map((nombre) => `<option>${escapar(nombre)}</option>`).join('');
+    selectCategoria.innerHTML = opciones(datos.categoriasComunidad);
+    selectOrigen.innerHTML = opciones(datos.origenesComunidad);
 
-    categorias.innerHTML = ["Todas", ...datos.categoriasComunidad]
-        .map((nombre) => `<button type="button" data-categoria="${escapar(nombre)}" aria-pressed="false"><i class="fa-solid fa-hashtag"></i>${escapar(nombre)}</button>`)
-        .join("");
-
-    selectorCategoria.innerHTML = datos.categoriasComunidad
-        .map((nombre) => `<option value="${escapar(nombre)}">${escapar(nombre)}</option>`)
-        .join("");
-
-    function marcarCategoria(nueva) {
-        categoria = nueva;
-        $$("button", categorias).forEach((boton) => {
-            const activo = boton.dataset.categoria === categoria;
-            boton.classList.toggle("activo", activo);
-            boton.setAttribute("aria-pressed", activo);
-        });
-    }
-
-    function pintarPosts() {
-        const visibles = posts.filter((post) => categoria === "Todas" || post.categoria === categoria);
-        lista.innerHTML = "";
-        visibles.forEach((post) => lista.appendChild(post.generarHTML()));
-        $("#estado-feed").textContent = visibles.length === 0
-            ? "Todavía no hay publicaciones en esta categoría. ¡Sé la primera persona en publicar!"
-            : "";
-        pintarAvatares(usuario);
-    }
-
-    categorias.addEventListener("click", (evento) => {
-        const boton = evento.target.closest("[data-categoria]");
-        if (boton) {
-            marcarCategoria(boton.dataset.categoria);
-            pintarPosts();
-        }
-    });
-
-    // --- Crear publicación ---
-
-    function quitarFoto() {
+    const quitarFoto = () => {
         fotoPendiente = null;
-        imagenPrevia.src = "data:,";
-        vistaPrevia.classList.add("oculto");
-    }
+        vistaPrevia.hidden = true;
+    };
 
-    alElegirImagen({
-        campo: $("#foto-post"),
-        ladoMaximo: 900,
-        calidad: 0.75,
-        alCargar: (imagen) => {
-            fotoPendiente = imagen;
-            imagenPrevia.src = imagen;
-            vistaPrevia.classList.remove("oculto");
-        }
+    botonNueva.addEventListener('click', () => {
+        formPost.hidden = !formPost.hidden;
+        botonNueva.setAttribute('aria-expanded', !formPost.hidden);
+        if (!formPost.hidden) campoTexto.focus();
     });
 
-    $("#btn-quitar-foto").addEventListener("click", quitarFoto);
+    leerImagen(document.querySelector('#foto-post'), 900, (imagen) => {
+        fotoPendiente = imagen;
+        document.querySelector('#img-previa').src = imagen;
+        vistaPrevia.hidden = false;
+    });
 
-    formulario.addEventListener("submit", (evento) => {
+    document.querySelector('#btn-quitar-foto').addEventListener('click', quitarFoto);
+
+    formPost.addEventListener('submit', (evento) => {
         evento.preventDefault();
         const texto = campoTexto.value.trim();
-        if (texto === "") {
+        if (texto === '') {
             campoTexto.focus();
             return;
         }
 
-        const post = new Post({
-            id: generarId("post"),
+        posts.unshift({
+            id: `post-${Date.now()}`,
             autor: usuario.nombre,
             fecha: new Date().toISOString(),
-            categoria: selectorCategoria.value,
+            categoria: selectCategoria.value,
+            origen: selectOrigen.value,
             texto,
             imagen: fotoPendiente,
             likes: 0,
             propio: true,
             comentarios: []
         });
-
-        posts.unshift(post);
         if (!guardarPosts(posts)) {
             posts.shift();
-            mostrarTag(botonPublicar, "No hay espacio para publicar");
             return;
         }
 
-        campoTexto.value = "";
+        campoTexto.value = '';
         quitarFoto();
-        // Si estaba filtrando otra categoría, volver a "Todas" para que se vea el post nuevo
-        if (categoria !== "Todas" && categoria !== post.categoria) {
-            marcarCategoria("Todas");
-        }
-        pintarPosts();
-        mostrarTag(botonPublicar, "¡Publicado!");
+        formPost.hidden = true;
+        botonNueva.setAttribute('aria-expanded', false);
+        pintarMisPosts();
+        mostrarAviso('¡Publicado!');
     });
 
-    // --- Botones dentro de cada publicación ---
+    // Pestañas
+    const pestanas = document.querySelectorAll('[data-pestana]');
+    const panelPublicaciones = document.querySelector('#panel-publicaciones');
+    const panelTutoriales = document.querySelector('#panel-tutoriales');
 
-    function alternarComentarios(articulo, boton) {
-        const seccion = $(".post-comentarios", articulo);
-        const visible = estaOculto(seccion);
-        mostrar(seccion, visible, boton);
-        if (visible) $("input", seccion).focus();
-    }
+    const cambiarPestana = (nombre) => {
+        pestanas.forEach((pestana) => pestana.setAttribute('aria-selected', pestana.dataset.pestana === nombre));
+        panelPublicaciones.hidden = nombre !== 'publicaciones';
+        panelTutoriales.hidden = nombre === 'publicaciones';
+        if (nombre === 'publicaciones') return;
 
-    function alternarMenuPost(boton) {
-        const contenedor = boton.parentElement;
-        const existente = $(".menu-opciones", contenedor);
-        if (existente) {
-            existente.remove();
-            boton.setAttribute("aria-expanded", "false");
-            return;
-        }
-        const menu = document.createElement("div");
-        menu.className = "menu-opciones";
-        menu.innerHTML = `<button type="button" class="boton-peligro" data-eliminar-post>Eliminar publicación</button>`;
-        contenedor.appendChild(menu);
-        boton.setAttribute("aria-expanded", "true");
-    }
+        const ids = leer(nombre, []); // la lista se llama igual que la pestaña
+        const tutoriales = datos.tutoriales.filter((tutorial) => ids.includes(tutorial.id));
+        const mensaje = nombre === 'guardados' ? 'Todavía no guardaste nada.' : 'Todavía no te gusta ningún tutorial.';
 
-    function eliminarPost(post, boton) {
-        if (pideConfirmacion(boton, "¿Seguro? Toca otra vez")) return;
-        posts.splice(posts.indexOf(post), 1);
-        guardarPosts(posts);
-        pintarPosts();
-    }
+        panelTutoriales.innerHTML = tutoriales.length === 0
+            ? `<p class="vacio">${mensaje} <a href="tutoriales.html">Ver tutoriales</a></p>`
+            : `<div class="grilla">${tutoriales.map(tarjetaTutorial).join('')}</div>`;
+    };
 
-    lista.addEventListener("click", (evento) => {
-        const articulo = evento.target.closest(".post");
-        if (!articulo) return;
-
-        const post = registro.get(articulo.id);
-        const boton = (selector) => evento.target.closest(selector);
-
-        if (boton("[data-comentar]")) {
-            alternarComentarios(articulo, boton("[data-comentar]"));
-        } else if (boton("[data-opciones-post]")) {
-            alternarMenuPost(boton("[data-opciones-post]"));
-        } else if (boton("[data-eliminar-post]")) {
-            eliminarPost(post, boton("[data-eliminar-post]"));
-        }
+    pestanas.forEach((pestana) => {
+        pestana.addEventListener('click', () => cambiarPestana(pestana.dataset.pestana));
     });
 
-    // Enviar un comentario
-    lista.addEventListener("submit", (evento) => {
-        evento.preventDefault();
-        const articulo = evento.target.closest(".post");
-        const post = registro.get(articulo.id);
-        const campo = $("input", evento.target);
-        const texto = campo.value.trim();
-        if (texto === "") return;
-
-        post.comentarios.push({ autor: usuario.nombre, texto });
-        if (!guardarPosts(posts)) {
-            post.comentarios.pop();
-            mostrarTag(evento.target, "No se pudo guardar el comentario");
-            return;
-        }
-        campo.value = "";
-        $(".post-comentarios ul", articulo).innerHTML = post.generarComentarios();
-        $("[data-comentar] span", articulo).textContent = post.textoComentarios();
-    });
-
-    // --- Arranque ---
-    marcarCategoria("Todas");
-    pintarPosts();
-}
-
-// Creadores destacados con botón "Seguir"
-function iniciarCreadores(creadores) {
-    const lista = $("#lista-creadores");
-
-    function pintarCreadores() {
-        const siguiendo = leer("siguiendo", []);
-        lista.innerHTML = creadores
-            .map((creador) => {
-                const sigue = siguiendo.includes(creador.id);
-                return `
-                    <li class="creador">
-                        <span class="avatar"><i class="fa-solid fa-user"></i></span>
-                        <div><strong>${escapar(creador.nombre)}</strong><small>${escapar(creador.especialidad)}</small></div>
-                        <button type="button" class="boton-seguir" data-seguir="${escapar(creador.id)}" aria-pressed="${sigue}" aria-label="${sigue ? "Dejar de seguir" : "Seguir"} a ${escapar(creador.nombre)}">${sigue ? "Siguiendo" : "Seguir"}</button>
-                    </li>
-                `;
-            })
-            .join("");
-    }
-
-    lista.addEventListener("click", (evento) => {
-        const boton = evento.target.closest("[data-seguir]");
-        if (boton) {
-            alternarEnLista("siguiendo", boton.dataset.seguir);
-            pintarCreadores();
-        }
-    });
-
-    pintarCreadores();
-}
-
-// Próximos eventos con botón "Me interesa"
-function iniciarEventos(eventos) {
-    const lista = $("#lista-eventos");
-
-    function pintarEventos() {
-        const asistire = leer("asistire", []);
-        lista.innerHTML = eventos
-            .map((evento) => {
-                const fecha = new Date(`${evento.fecha}T12:00:00`);
-                const mes = fecha.toLocaleDateString("es", { month: "short" }).replace(".", "");
-                const va = asistire.includes(evento.id);
-                return `
-                    <li class="evento">
-                        <span class="fecha-evento"><strong>${fecha.getDate()}</strong><span>${mes}</span></span>
-                        <div>
-                            <strong>${escapar(evento.titulo)}</strong>
-                            <small>${escapar(evento.lugar)}</small>
-                            <button type="button" class="boton-seguir" data-asistir="${escapar(evento.id)}" aria-pressed="${va}">${va ? "Asistiré" : "Me interesa"}</button>
-                        </div>
-                    </li>
-                `;
-            })
-            .join("");
-    }
-
-    lista.addEventListener("click", (evento) => {
-        const boton = evento.target.closest("[data-asistir]");
-        if (boton) {
-            alternarEnLista("asistire", boton.dataset.asistir);
-            pintarEventos();
-        }
-    });
-
-    pintarEventos();
-}
-
-
-/* ---------- 12. Arranque ---------- */
-
-// Qué función prepara cada página
-const PAGINAS = {
-    inicio: iniciarInicio,
-    explorar: iniciarExplorar,
-    recurso: iniciarRecurso,
-    proyecto: iniciarProyecto,
-    perfil: iniciarPerfil,
-    comunidad: iniciarComunidad
+    pintarMisPosts();
+    const inicial = location.hash.slice(1);
+    cambiarPestana(inicial === 'guardados' || inicial === 'megusta' ? inicial : 'publicaciones');
 };
 
-document.addEventListener("DOMContentLoaded", async () => {
-    pagina = document.body.dataset.pagina;
 
-    // Lo que no depende del JSON
-    iniciarMenu();
-    iniciarCabecera();
+/* Tiendas */
+const tiendaHTML = (tienda) => {
+    const enLinea = tienda.tipo === 'En línea';
+    const ubicacion = enLinea
+        ? tienda.zona
+        : [tienda.calle, `Zona ${tienda.zona}, La Paz`].filter(Boolean).join(' · ');
 
-    let datos;
-    try {
-        datos = await cargarDatos();
-    } catch (error) {
+    return `
+        <article class="caja tienda">
+            <header class="tienda-cabecera">
+                <span class="tienda-icono"><i class="fa-solid ${enLinea ? 'fa-mobile-screen' : 'fa-store'}"></i></span>
+                <div>
+                    <h3>${escapar(tienda.nombre)}</h3>
+                    <p class="tienda-zona"><i class="fa-solid ${enLinea ? 'fa-globe' : 'fa-location-dot'}"></i>${escapar(ubicacion)}</p>
+                    <p class="tienda-tipo">${escapar(tienda.tipo)}</p>
+                </div>
+            </header>
+
+            <p class="tienda-etiqueta">Qué puedes encontrar</p>
+            <ul class="tienda-productos">
+                ${tienda.vende.map((cosa) => `<li><i class="fa-solid fa-check"></i>${escapar(cosa)}</li>`).join('')}
+            </ul>
+
+            <p class="tienda-etiqueta">Precios estimados</p>
+            <ul class="tienda-precios">
+                ${tienda.precios.map((precio) => `<li><span>${escapar(precio.producto)}</span><strong>Bs ${escapar(precio.precio)}</strong></li>`).join('')}
+            </ul>
+            <p class="nota">Precios aproximados, pueden variar.</p>
+        </article>`;
+};
+
+const iniciarTiendas = (datos) => {
+    const lista = document.querySelector('#lista-tiendas');
+
+    const pintar = (categoria) => {
+        lista.innerHTML = datos.tiendas
+            .filter((tienda) => categoria === 'Todas' || tienda.categorias.includes(categoria))
+            .map(tiendaHTML)
+            .join('');
+    };
+
+    crearChips(document.querySelector('#chips-tiendas'), ['Todas', ...datos.categoriasTiendas], pintar);
+    pintar('Todas');
+};
+
+
+/* Arranque */
+fetch('data/datos.json')
+    .then((respuesta) => respuesta.json())
+    .then((datos) => {
+        const usuario = { ...datos.usuario, ...leer('usuario', {}) };
+
+        if (pagina === 'inicio') iniciarInicio(datos, usuario);
+        if (pagina === 'tutoriales') iniciarTutoriales(datos);
+        if (pagina === 'tutorial') iniciarTutorial(datos, usuario);
+        if (pagina === 'elaboracion') iniciarElaboracion(datos);
+        if (pagina === 'perfil') iniciarPerfil(datos, usuario);
+        if (pagina === 'tiendas') iniciarTiendas(datos);
+        if (pagina === 'eventos') iniciarEventos(datos.eventos);
+    })
+    .catch((error) => {
         console.error(error);
-        $("main").innerHTML = `<div class="contenedor seccion"><p class="vacio">No se pudieron cargar los datos. Abre el sitio con Live Server para que funcione.</p></div>`;
-        return;
-    }
-
-    const usuario = obtenerUsuario(datos);
-    const recursos = datos.recursos.map((datosRecurso) => new Recurso(datosRecurso));
-
-    iniciarBotonesGlobales();
-
-    const iniciarPagina = PAGINAS[pagina];
-    if (iniciarPagina) {
-        iniciarPagina({ datos, recursos, usuario });
-    }
-
-    pintarAvatares(usuario);
-});
+        document.querySelector('.portada').insertAdjacentHTML('afterend',
+            '<div class="contenedor seccion"><p class="vacio">No se pudieron cargar los datos. Abre el sitio con Live Server para que funcione.</p></div>');
+    });

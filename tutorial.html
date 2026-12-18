@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starlix | Tutorial</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/functions.js" defer></script>
+</head>
+
+<body data-pagina="tutorial">
+
+    <!-- Cabecera -->
+    <header class="navbar">
+        <a class="boton-volver" href="tutoriales.html" aria-label="Volver atrás"><i class="fa-solid fa-arrow-left"></i></a>
+        <a class="logo" href="index.html"><img src="img/logo.png" alt="">Starlix</a>
+    </header>
+
+    <!-- Contenido principal -->
+    <main>
+
+        <div class="portada portada-sola">
+            <img class="portada-imagen" src="img/portada.png" alt="">
+        </div>
+
+        <article class="contenedor">
+
+            <!-- Título y guardar -->
+            <header class="ficha-cabecera">
+                <div>
+                    <h1 id="titulo">Cargando tutorial...</h1>
+                    <p class="ficha-subtitulo" id="subtitulo"></p>
+                    <p class="ficha-valoracion" id="valoracion"></p>
+                </div>
+                <button type="button" class="boton-guardar" id="btn-guardar" aria-pressed="false">
+                    Guardar <i class="fa-regular fa-bookmark"></i>
+                </button>
+            </header>
+
+            <div class="ficha-cuerpo">
+
+                <!-- Imagen del tutorial -->
+                <div class="foto ficha-poster" id="ficha-poster"></div>
+
+                <!-- Datos y botones -->
+                <div class="ficha-detalles">
+                    <dl>
+                        <dt>Autor</dt>
+                        <dd id="autor"></dd>
+                        <dt>Personaje</dt>
+                        <dd id="personaje"></dd>
+                        <dt>Categoría</dt>
+                        <dd id="categoria"></dd>
+                    </dl>
+                    <div class="ficha-botones">
+                        <a class="boton boton-borde" id="btn-plantilla" download hidden><i class="fa-solid fa-download"></i> Descargar plantilla</a>
+                        <a class="boton" id="btn-empezar" href="elaboracion.html"><i class="fa-solid fa-play"></i> Empezar proyecto</a>
+                    </div>
+                </div>
+
+                <!-- Materiales, pasos y comentarios -->
+                <div class="ficha-secciones">
+
+                    <nav class="pestanas-ficha" aria-label="Secciones del tutorial">
+                        <button type="button" data-panel="panel-materiales" aria-expanded="false"><i class="fa-solid fa-toolbox"></i>Materiales</button>
+                        <button type="button" data-panel="panel-pasos" aria-expanded="false"><i class="fa-solid fa-list-ol"></i>Paso a paso</button>
+                        <button type="button" data-panel="panel-comentarios" aria-expanded="false"><i class="fa-regular fa-comment"></i>Comentarios</button>
+                    </nav>
+
+                    <section class="panel-ficha" id="panel-materiales" hidden>
+                        <h2 class="titulo-seccion">Materiales</h2>
+                        <ul class="lista-materiales" id="materiales"></ul>
+                        <p class="total-materiales"><span>Total estimado</span><strong id="total-materiales"></strong></p>
+                        <p class="nota">Precios aproximados en La Paz, pueden variar.</p>
+                        <a class="enlace" href="tiendas.html"><i class="fa-solid fa-store"></i> ¿Dónde conseguir estos materiales?</a>
+                    </section>
+
+                    <section class="panel-ficha" id="panel-pasos" hidden>
+                        <h2 class="titulo-seccion">Paso a paso</h2>
+                        <ol class="lista-pasos" id="pasos"></ol>
+                    </section>
+
+                    <section class="panel-ficha" id="panel-comentarios" hidden>
+                        <h2 class="titulo-seccion">Comentarios (<span id="total-comentarios">0</span>)</h2>
+                        <form class="form-comentario" id="form-comentario">
+                            <input type="text" id="input-comentario" placeholder="Escribe un comentario..." aria-label="Escribe un comentario" maxlength="300" required>
+                            <button type="submit" class="boton" aria-label="Enviar comentario"><i class="fa-regular fa-paper-plane"></i></button>
+                        </form>
+                        <ul class="lista-comentarios" id="lista-comentarios"></ul>
+                    </section>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- Tutoriales relacionados -->
+        <section class="banda seccion">
+            <div class="contenedor">
+                <h2 class="titulo-seccion">Recursos relacionados</h2>
+                <div class="carrusel">
+                    <button type="button" class="flecha flecha-izquierda" id="flecha-izquierda" aria-label="Ver anteriores"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div class="carrusel-pista" id="relacionados"></div>
+                    <button type="button" class="flecha flecha-derecha" id="flecha-derecha" aria-label="Ver siguientes"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+
+</html>

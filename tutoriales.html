@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starlix | Tutoriales</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/functions.js" defer></script>
+</head>
+
+<body data-pagina="tutoriales">
+
+    <!-- Cabecera -->
+    <header class="navbar">
+        <a class="boton-volver" href="index.html" aria-label="Volver atrás"><i class="fa-solid fa-arrow-left"></i></a>
+        <a class="logo" href="index.html"><img src="img/logo.png" alt="">Starlix</a>
+    </header>
+
+    <!-- Contenido principal -->
+    <main>
+
+        <!-- Portada -->
+        <section class="portada">
+            <img class="portada-imagen" src="img/portada.png" alt="">
+            <div class="contenedor contenedor-ancho">
+                <p class="ceja">Biblioteca Starlix</p>
+                <h1>Tutoriales</h1>
+                <p>Aprende paso a paso a hacer tus cosplays con lo que tienes a mano.</p>
+            </div>
+        </section>
+
+        <div class="contenedor contenedor-ancho">
+
+            <!-- Buscador y filtros -->
+            <div class="buscador-panel">
+                <label class="buscador">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="buscador" placeholder="Buscar por personaje, tema o autor..." aria-label="Buscar tutoriales">
+                </label>
+                <div class="chips" id="chips-categoria" role="group" aria-label="Filtrar por categoría"></div>
+            </div>
+
+            <!-- Resultados -->
+            <div class="seccion tutoriales-layout">
+
+                <div>
+                    <p class="estado" id="estado" aria-live="polite">Cargando tutoriales...</p>
+                    <div class="grilla" id="resultados"></div>
+                </div>
+
+                <aside class="tutoriales-lateral">
+                    <section class="caja">
+                        <h2>Busca por pieza</h2>
+                        <div class="chips" id="chips-pieza" role="group" aria-label="Filtrar por pieza"></div>
+                    </section>
+                    <section class="caja">
+                        <h2>Más populares</h2>
+                        <ol class="ranking" id="lista-populares"></ol>
+                    </section>
+                </aside>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

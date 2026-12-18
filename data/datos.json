@@ -2,459 +2,479 @@
   "usuario": {
     "nombre": "CosplayerAria",
     "usuario": "cosplayeraria",
-    "bio": "Apasionada por el cosplay, el anime y la creación de personajes.",
-    "ciudad": "La Paz, Bolivia",
-    "desde": "2023",
-    "seguidores": 1200,
-    "seguidos": 297,
-    "intereses": [
-      "Anime",
-      "Videojuegos",
-      "Pelucas",
-      "EVA foam",
-      "Maquillaje"
-    ]
+    "bio": "Estudiante en La Paz. Hago cosplay con poco presupuesto y mucha creatividad.",
+    "seguidores": 48,
+    "seguidos": 30
   },
-  "recursos": [
+  "tutoriales": [
     {
-      "id": "peluca-anime",
-      "titulo": "Cómo hacer una peluca",
+      "id": "uniforme-legion",
+      "grupo": "eren",
+      "titulo": "Uniforme de la Legión de Reconocimiento",
+      "tipo": "Tutorial",
+      "categoria": "Anime",
+      "tema": "Costura",
+      "personaje": "Eren Jaeger (Shingeki no Kyojin)",
+      "pieza": "Traje",
+      "autor": "RenRen",
+      "likes": 3100,
+      "materiales": [
+        { "nombre": "Chaqueta de jean o gabardina color café (segunda mano)", "precio": 35 },
+        { "nombre": "Pantalón blanco ajustado", "precio": 30 },
+        { "nombre": "Cinta de lona de 2,5 cm (5 m)", "precio": 15 },
+        { "nombre": "Hebillas metálicas (10 unidades)", "precio": 12 },
+        { "nombre": "Parche impreso de las alas (3 unidades)", "precio": 15 },
+        { "nombre": "Hilo resistente café y blanco", "precio": 5 }
+      ],
+      "pasos": [
+        "Marca con tiza la cintura en la chaqueta, justo arriba del ombligo.",
+        "Corta dejando 2 cm extra, dóblalos hacia adentro y cose el borde.",
+        "Mide muslos, cintura y pecho, y suma 10 cm a cada medida.",
+        "Corta las tiras de lona y quema las puntas para que no se deshilachen.",
+        "Pasa cada tira por su hebilla, cósela y ajusta el largo sobre el pantalón.",
+        "Cose o pega los parches de las alas en la espalda y los hombros."
+      ],
+      "comentarios": [],
+      "valoracion": 4.7,
+      "imagen": "img/imagenes%20tutoriales/eren%20traje.jpg"
+    },
+    {
+      "id": "maquillaje-jinx",
+      "grupo": "jinx",
+      "titulo": "Maquillaje y tatuajes de Jinx",
+      "tipo": "Tutorial",
+      "categoria": "Series",
+      "tema": "Maquillaje",
+      "personaje": "Jinx (Arcane)",
+      "pieza": "Maquillaje",
+      "autor": "LunaMakeup",
+      "likes": 5400,
+      "materiales": [
+        { "nombre": "Delineador líquido azul", "precio": 25 },
+        { "nombre": "Paleta de sombras rosadas y moradas", "precio": 35 },
+        { "nombre": "Base clara de larga duración", "precio": 40 },
+        { "nombre": "Spray fijador", "precio": 30 },
+        { "nombre": "Pincel delineador fino", "precio": 10 }
+      ],
+      "pasos": [
+        "Limpia e hidrata la cara, el cuello y el brazo.",
+        "Aplica una base un tono más clara que tu piel con esponja húmeda.",
+        "Marca ojeras suaves con sombra morada y un poco de rosado en el párpado.",
+        "Dibuja las nubes del tatuaje con lápiz, del cuello hacia el brazo.",
+        "Repásalas con delineador azul y rellena solo algunas.",
+        "Sella con dos capas de spray fijador."
+      ],
+      "comentarios": [],
+      "valoracion": 4.9,
+      "imagen": "img/imagenes%20tutoriales/jinx%20maquillaje.jpg"
+    },
+    {
+      "id": "mascara-spiderman",
+      "grupo": "spiderman",
+      "titulo": "Máscara de Spider-Man con lentes",
+      "tipo": "Tutorial",
+      "categoria": "Películas",
+      "tema": "Costura",
+      "personaje": "Spider-Man (Marvel)",
+      "pieza": "Máscara",
+      "autor": "RenRen",
+      "likes": 4700,
+      "materiales": [
+        { "nombre": "Tela elástica roja (1/2 m)", "precio": 15 },
+        { "nombre": "Plástico de carpeta transparente", "precio": 5 },
+        { "nombre": "Tul negro o malla", "precio": 5 },
+        { "nombre": "Pintura textil negra", "precio": 15 },
+        { "nombre": "Plástico film y cinta de embalaje", "precio": 8 }
+      ],
+      "pasos": [
+        "Cubre tu cabeza con plástico film y varias capas de cinta.",
+        "Marca el centro y los ojos, y corta por detrás para sacar el molde.",
+        "Pasa el molde a la tela con 1 cm de margen y cose con zigzag.",
+        "Marca los lentes y pinta las telarañas con pintura textil negra.",
+        "Recorta los lentes en plástico, cúbrelos con malla y pégalos por dentro.",
+        "Corta la tela de los ojos dejando 5 mm de borde y dóblala hacia adentro."
+      ],
+      "comentarios": [],
+      "valoracion": 4.6,
+      "imagen": "img/imagenes%20tutoriales/mascara%20spiderman.jpg"
+    },
+    {
+      "id": "peluca-clove",
+      "grupo": "clove",
+      "titulo": "Peluca corta de Clove",
+      "tipo": "Tutorial",
+      "categoria": "Videojuegos",
+      "tema": "Pelucas",
+      "personaje": "Clove (Valorant)",
+      "pieza": "Peluca",
+      "autor": "mau.zef",
+      "likes": 3600,
+      "materiales": [
+        { "nombre": "Peluca corta de fibra resistente al calor", "precio": 150 },
+        { "nombre": "Tinta para fibra sintética o marcadores de alcohol", "precio": 30 },
+        { "nombre": "Tijeras de peluquería", "precio": 25 },
+        { "nombre": "Cabeza de unicel y alfileres", "precio": 25 },
+        { "nombre": "Laca y cera para peinar", "precio": 30 }
+      ],
+      "pasos": [
+        "Coloca la peluca en la cabeza de unicel y desenrédala.",
+        "Marca con clips las capas que vas a cortar.",
+        "Corta poco a poco, con la tijera en vertical.",
+        "Tiñe las puntas mechón por mechón con la tinta.",
+        "Deja secar y quita el exceso con papel absorbente.",
+        "Da forma con cera y fija con laca."
+      ],
+      "comentarios": [],
+      "valoracion": 4.7,
+      "imagen": "img/imagenes%20tutoriales/peluca%20clove.jpg"
+    },
+    {
+      "likes": 90,
+      "comentarios": [],
+      "valoracion": 4.5,
+      "imagen": "img/imagenes%20tutoriales/escudo%20y%20espada%20link.jpg",
+      "id": "accesorios-carton",
+      "plantilla": "plantillas/accesorios-carton.pdf",
+      "grupo": "link",
+      "titulo": "Accesorios con cartón y foami",
+      "tipo": "Tutorial",
+      "categoria": "Videojuegos",
+      "tema": "Props",
+      "personaje": "Link (The Legend of Zelda)",
+      "pieza": "Escudo y accesorios",
+      "autor": "ForjaFoam",
+      "materiales": [
+        { "nombre": "Cartón", "precio": 0 },
+        { "nombre": "Foami (2 pliegos)", "precio": 8 },
+        { "nombre": "Tijeras", "precio": 0 },
+        { "nombre": "Pegamento o silicona", "precio": 5 },
+        { "nombre": "Pintura acrílica", "precio": 5 }
+      ],
+      "pasos": [
+        "Descarga e imprime la plantilla del escudo y los accesorios.",
+        "Pásala al cartón y recorta; usa dos capas en piezas grandes.",
+        "Une las piezas con silicona y refuerza por dentro.",
+        "Forra con foami para que quede liso.",
+        "Agrega bordes y símbolos con tiras de foami.",
+        "Pinta los detalles y deja secar."
+      ]
+    },
+    {
+      "id": "eren-peluca",
+      "grupo": "eren",
+      "principal": false,
+      "titulo": "Peluca de Eren con media cola",
       "tipo": "Tutorial",
       "categoria": "Anime",
       "tema": "Pelucas",
-      "personaje": "Hatsune Miku",
-      "autor": "mau.zef",
-      "likes": 12400,
-      "duracion": "15 min",
-      "nivel": "Intermedio",
-      "descripcion": "Aprende a peinar, cortar y fijar una peluca de fibra sintética para lograr coletas largas con volumen y una forma que aguante todo el evento.",
+      "personaje": "Eren Jaeger (Shingeki no Kyojin)",
+      "pieza": "Peluca",
+      "autor": "RenRen",
+      "likes": 1250,
       "materiales": [
-        "Peluca base de fibra resistente al calor",
-        "Coletas de clip del mismo color",
-        "Cabeza de unicel y alfileres",
-        "Tijeras de peluquería",
-        "Laca de fijación fuerte"
+        { "nombre": "Peluca castaña oscura media melena", "precio": 120 },
+        { "nombre": "Liga elástica café", "precio": 2 },
+        { "nombre": "Tijeras de peluquería", "precio": 25 },
+        { "nombre": "Cabeza de unicel y alfileres", "precio": 25 },
+        { "nombre": "Laca de fijación media", "precio": 20 }
       ],
       "pasos": [
-        "Coloca la peluca en la cabeza de unicel y desenrédala con un peine de dientes anchos.",
-        "Corta el flequillo por capas, poco a poco, y revisa el largo frente al espejo.",
-        "Fija las coletas con los clips, dales forma con calor suave y termina con laca."
+        "Coloca la peluca en la cabeza de unicel y desenrédala.",
+        "Recorta el largo hasta los hombros.",
+        "Corta mechones alrededor de la cara.",
+        "Recoge la parte de arriba en una media cola.",
+        "Saca algunos mechones para que se vea despeinada.",
+        "Fija con laca suave."
       ],
-      "totalComentarios": 124,
-      "comentarios": [
-        {
-          "autor": "mau.zef",
-          "texto": "¡Me salvó la convención! El truco de la cabeza de unicel es clave."
-        },
-        {
-          "autor": "RenRen",
-          "texto": "¿Cuánto tiempo aguanta la laca? La mía se cae a las pocas horas."
-        }
+      "comentarios": [],
+      "valoracion": 4.6,
+      "imagen": null
+    },
+    {
+      "id": "eren-equipo",
+      "plantilla": "plantillas/eren-equipo.pdf",
+      "grupo": "eren",
+      "principal": false,
+      "titulo": "Equipo de maniobras tridimensionales",
+      "tipo": "Tutorial",
+      "categoria": "Anime",
+      "tema": "Props",
+      "personaje": "Eren Jaeger (Shingeki no Kyojin)",
+      "pieza": "Equipo de maniobras",
+      "autor": "ForjaFoam",
+      "likes": 2300,
+      "materiales": [
+        { "nombre": "Cartón grueso", "precio": 0 },
+        { "nombre": "EVA foam de 5 mm (2 pliegos)", "precio": 30 },
+        { "nombre": "Tubos de PVC delgados (1 m)", "precio": 10 },
+        { "nombre": "Pegamento de contacto", "precio": 20 },
+        { "nombre": "Pintura en aerosol plateada y gris", "precio": 50 },
+        { "nombre": "Cinta de lona negra (2 m)", "precio": 8 }
       ],
+      "pasos": [
+        "Descarga e imprime la plantilla y revisa la escala.",
+        "Arma las cajas con cartón y fórralas con foam.",
+        "Une los tubos de PVC a una base de foam.",
+        "Agrega tornillos, bordes y gatillos con tiras de foam.",
+        "Sella y pinta de plateado y gris.",
+        "Cuelga las cajas del cinturón con cinta de lona."
+      ],
+      "comentarios": [],
       "valoracion": 4.8,
       "imagen": null
     },
     {
-      "id": "armadura-eva",
-      "titulo": "Armadura de EVA foam",
+      "id": "jinx-peluca",
+      "grupo": "jinx",
+      "principal": false,
+      "titulo": "Peluca de Jinx con trenzas largas",
       "tipo": "Tutorial",
-      "categoria": "Videojuegos",
-      "tema": "Armaduras",
-      "personaje": "Caballero de fantasía",
-      "autor": "cosplayeraria",
-      "likes": 620,
-      "duracion": "2 h",
-      "nivel": "Avanzado",
-      "descripcion": "Construye hombreras y peto con láminas de EVA foam: corte en bisel, pegado, sellado y pintura con efecto metálico.",
+      "categoria": "Series",
+      "tema": "Pelucas",
+      "personaje": "Jinx (Arcane)",
+      "pieza": "Peluca",
+      "autor": "mau.zef",
+      "likes": 3900,
       "materiales": [
-        "Láminas de EVA foam de 5 mm y 10 mm",
-        "Cúter con cuchillas nuevas",
-        "Pegamento de contacto",
-        "Pistola de calor",
-        "Sellador flexible y pintura acrílica"
+        { "nombre": "Peluca corta azul con flequillo", "precio": 110 },
+        { "nombre": "Extensiones de fibra azul (2 paquetes)", "precio": 80 },
+        { "nombre": "Hilo y aguja curva", "precio": 5 },
+        { "nombre": "Ligas pequeñas azules", "precio": 3 },
+        { "nombre": "Laca", "precio": 20 }
       ],
       "pasos": [
-        "Traslada la plantilla al foam y corta las piezas con la cuchilla inclinada.",
-        "Calienta cada pieza, dale curvatura y únelas con pegamento de contacto.",
-        "Sella la superficie, pinta la base y agrega desgaste con pincel seco."
+        "Corta el flequillo a la altura de las cejas.",
+        "Separa las extensiones en dos grupos.",
+        "Cose cada grupo detrás de las orejas.",
+        "Trenza cada grupo bien apretado.",
+        "Ata las puntas con ligas.",
+        "Fija el flequillo con laca."
       ],
-      "totalComentarios": 87,
-      "comentarios": [
-        {
-          "autor": "ForjaFoam",
-          "texto": "El sellador flexible hace toda la diferencia, no se cuartea."
-        }
+      "comentarios": [],
+      "valoracion": 4.8,
+      "imagen": null
+    },
+    {
+      "id": "jinx-zapper",
+      "plantilla": "plantillas/jinx-zapper.pdf",
+      "grupo": "jinx",
+      "principal": false,
+      "titulo": "Pistola Zapper de Jinx",
+      "tipo": "Tutorial",
+      "categoria": "Series",
+      "tema": "Props",
+      "personaje": "Jinx (Arcane)",
+      "pieza": "Arma",
+      "autor": "ForjaFoam",
+      "likes": 3100,
+      "materiales": [
+        { "nombre": "EVA foam de 10 mm (1 pliego)", "precio": 25 },
+        { "nombre": "Botella plástica pequeña", "precio": 0 },
+        { "nombre": "Tubo de PVC delgado", "precio": 8 },
+        { "nombre": "Pegamento de contacto", "precio": 20 },
+        { "nombre": "Pintura acrílica rosada, azul y gris", "precio": 30 }
       ],
+      "pasos": [
+        "Descarga e imprime la plantilla de la pistola.",
+        "Corta dos capas de foam con el PVC en medio.",
+        "Pega la botella como cilindro de energía.",
+        "Agrega gatillo, tornillos y vendas en el mango.",
+        "Pinta la base gris y los detalles rosados y azules.",
+        "Dibuja caritas con marcador."
+      ],
+      "comentarios": [],
       "valoracion": 4.7,
       "imagen": null
     },
     {
-      "id": "plantilla-falda",
-      "titulo": "Plantilla de falda anime",
-      "tipo": "Plantilla",
-      "categoria": "Anime",
-      "tema": "Costura",
-      "personaje": "Uniforme escolar",
-      "autor": "cosplayeraria",
-      "likes": 314,
-      "duracion": "30 min",
-      "nivel": "Principiante",
-      "descripcion": "Plantilla imprimible de falda tableada en tres tallas, con indicaciones para marcar los pliegues y la pretina.",
-      "materiales": [
-        "Plantilla impresa en tamaño carta",
-        "Tela gabardina o similar",
-        "Tiza de sastre",
-        "Cinta métrica",
-        "Cierre invisible de 18 cm"
-      ],
-      "pasos": [
-        "Imprime la plantilla a escala real y une las hojas con cinta.",
-        "Marca los pliegues sobre la tela y plánchalos antes de coser.",
-        "Cose la pretina, coloca el cierre y ajusta el largo final."
-      ],
-      "totalComentarios": 41,
-      "comentarios": [],
-      "valoracion": 4.5,
-      "imagen": null
-    },
-    {
-      "id": "maquillaje-cosplay",
-      "titulo": "Guía: Maquillaje cosplay",
-      "tipo": "Guía",
-      "categoria": "Series",
-      "tema": "Maquillaje",
-      "personaje": "Personajes de fantasía",
-      "autor": "cosplayeraria",
-      "likes": 278,
-      "duracion": "40 min",
-      "nivel": "Intermedio",
-      "descripcion": "Técnicas básicas de contorno, delineado y sellado para que el maquillaje se vea bien en fotos y resista varias horas.",
-      "materiales": [
-        "Base de larga duración",
-        "Paleta de contorno",
-        "Delineador líquido",
-        "Polvo traslúcido",
-        "Spray fijador"
-      ],
-      "pasos": [
-        "Prepara la piel, aplica la base y sella con polvo traslúcido.",
-        "Define el contorno según los rasgos del personaje.",
-        "Termina con el delineado y fija todo con spray."
-      ],
-      "totalComentarios": 58,
-      "comentarios": [
-        {
-          "autor": "LunaMakeup",
-          "texto": "Muy útil para fotos con flash, gracias."
-        }
-      ],
-      "valoracion": 4.6,
-      "imagen": null
-    },
-    {
-      "id": "espada-foam",
-      "titulo": "Espada ligera de foam",
-      "tipo": "Tutorial",
-      "categoria": "Videojuegos",
-      "tema": "Props",
-      "personaje": "Espadachín",
-      "autor": "ForjaFoam",
-      "likes": 8700,
-      "duracion": "1 h 30 min",
-      "nivel": "Intermedio",
-      "descripcion": "Crea una espada segura para convenciones con alma de PVC, capas de foam y acabado pintado.",
-      "materiales": [
-        "Tubo de PVC delgado",
-        "EVA foam de 10 mm",
-        "Pegamento de contacto",
-        "Lija fina",
-        "Pintura acrílica plateada"
-      ],
-      "pasos": [
-        "Corta el perfil de la hoja en dos capas de foam y coloca el PVC al centro.",
-        "Pega las capas, lija los bordes y da forma al filo.",
-        "Sella, pinta y agrega detalles en la empuñadura."
-      ],
-      "totalComentarios": 33,
-      "comentarios": [],
-      "valoracion": 4.9,
-      "imagen": null
-    },
-    {
-      "id": "capa-medieval",
-      "titulo": "Plantilla de capa medieval",
-      "tipo": "Plantilla",
-      "categoria": "Películas",
-      "tema": "Costura",
-      "personaje": "Hechicero",
-      "autor": "RenRen",
-      "likes": 1120,
-      "duracion": "45 min",
-      "nivel": "Principiante",
-      "descripcion": "Plantilla de capa circular con capucha, fácil de adaptar al largo que necesites.",
-      "materiales": [
-        "Plantilla impresa",
-        "Tela de terciopelo o paño",
-        "Alfileres",
-        "Hilo del mismo color",
-        "Broche metálico"
-      ],
-      "pasos": [
-        "Dobla la tela en cuatro y traza el círculo con la plantilla.",
-        "Corta la abertura del cuello y cose la capucha.",
-        "Haz el dobladillo y coloca el broche."
-      ],
-      "totalComentarios": 19,
-      "comentarios": [],
-      "valoracion": 4.4,
-      "imagen": null
-    },
-    {
-      "id": "pinturas-props",
-      "titulo": "Pinturas acrílicas para props",
-      "tipo": "Material",
-      "categoria": "Videojuegos",
-      "tema": "Props",
-      "personaje": "Props y accesorios",
-      "autor": "ForjaFoam",
-      "likes": 450,
-      "duracion": "10 min",
-      "nivel": "Principiante",
-      "descripcion": "Qué pinturas, selladores y pinceles conviene usar según el material de tus accesorios.",
-      "materiales": [
-        "Imprimante flexible",
-        "Pintura acrílica",
-        "Pinceles planos y redondos",
-        "Barniz mate o brillante"
-      ],
-      "pasos": [
-        "Identifica el material del prop: foam, resina o plástico.",
-        "Elige el imprimante adecuado y aplica dos capas finas.",
-        "Pinta por capas y protege con barniz."
-      ],
-      "totalComentarios": 12,
-      "comentarios": [],
-      "valoracion": 4.3,
-      "imagen": null
-    },
-    {
-      "id": "viajar-con-props",
-      "titulo": "Guía: Viajar con tus props",
-      "tipo": "Guía",
-      "categoria": "Anime",
-      "tema": "Props",
-      "personaje": "Accesorios grandes",
-      "autor": "LunaMakeup",
-      "likes": 230,
-      "duracion": "12 min",
-      "nivel": "Principiante",
-      "descripcion": "Consejos para desarmar, empacar y transportar tus accesorios sin dañarlos.",
-      "materiales": [
-        "Caja o maleta rígida",
-        "Plástico de burbujas",
-        "Bolsas con cierre",
-        "Cinta de embalaje"
-      ],
-      "pasos": [
-        "Diseña tus props para que se puedan desarmar en piezas.",
-        "Envuelve cada pieza y guarda los tornillos en bolsas marcadas.",
-        "Lleva un kit de reparación con pegamento y cinta."
-      ],
-      "totalComentarios": 9,
-      "comentarios": [],
-      "valoracion": 4.2,
-      "imagen": null
-    },
-    {
-      "id": "telas-uniformes",
-      "titulo": "Telas para uniformes",
-      "tipo": "Material",
-      "categoria": "Series",
-      "tema": "Costura",
-      "personaje": "Uniformes",
-      "autor": "RenRen",
-      "likes": 310,
-      "duracion": "8 min",
-      "nivel": "Principiante",
-      "descripcion": "Comparativa de telas para chaquetas, camisas y pantalones de uniforme según su caída y costo.",
-      "materiales": [
-        "Gabardina",
-        "Popelina",
-        "Dril",
-        "Entretela termoadhesiva"
-      ],
-      "pasos": [
-        "Define si la prenda necesita estructura o caída suave.",
-        "Compara muestras de tela con luz natural.",
-        "Compra un poco más de lo necesario para pruebas."
-      ],
-      "totalComentarios": 7,
-      "comentarios": [],
-      "valoracion": 4.3,
-      "imagen": null
-    },
-    {
-      "id": "corona-termoplastico",
-      "titulo": "Corona con termoplástico",
+      "id": "spiderman-traje",
+      "grupo": "spiderman",
+      "principal": false,
+      "titulo": "Traje de Spider-Man con telarañas",
       "tipo": "Tutorial",
       "categoria": "Películas",
-      "tema": "Props",
-      "personaje": "Princesa guerrera",
-      "autor": "mau.zef",
-      "likes": 11200,
-      "duracion": "1 h",
-      "nivel": "Avanzado",
-      "descripcion": "Moldea una corona resistente con láminas de termoplástico y dale un acabado dorado.",
+      "tema": "Costura",
+      "personaje": "Spider-Man (Marvel)",
+      "pieza": "Traje",
+      "autor": "RenRen",
+      "likes": 4200,
       "materiales": [
-        "Lámina de termoplástico",
-        "Pistola de calor",
-        "Molde cilíndrico",
-        "Pintura dorada"
+        { "nombre": "Licra roja (2 m)", "precio": 60 },
+        { "nombre": "Licra azul (2 m)", "precio": 60 },
+        { "nombre": "Pintura textil negra", "precio": 15 },
+        { "nombre": "Cierre invisible largo", "precio": 8 },
+        { "nombre": "Hilo elástico", "precio": 5 }
       ],
       "pasos": [
-        "Corta la silueta de la corona con la plantilla.",
-        "Calienta la lámina y dale forma sobre el molde.",
-        "Lija los bordes y pinta con dorado."
+        "Usa ropa ajustada como base para el molde.",
+        "Marca las zonas rojas y azules.",
+        "Corta cada zona y únelas con zigzag.",
+        "Coloca el cierre en la espalda.",
+        "Dibuja las telarañas con lápiz.",
+        "Repásalas con pintura negra y pinta la araña."
       ],
-      "totalComentarios": 15,
       "comentarios": [],
       "valoracion": 4.8,
       "imagen": null
     },
     {
-      "id": "mascara-villano",
-      "titulo": "Plantilla de máscara de villano",
-      "tipo": "Plantilla",
-      "categoria": "Cómics",
+      "id": "spiderman-lanzarredes",
+      "grupo": "spiderman",
+      "principal": false,
+      "titulo": "Lanzarredes de muñeca",
+      "tipo": "Tutorial",
+      "categoria": "Películas",
       "tema": "Props",
-      "personaje": "Villano enmascarado",
+      "personaje": "Spider-Man (Marvel)",
+      "pieza": "Lanzarredes",
       "autor": "ForjaFoam",
-      "likes": 540,
-      "duracion": "50 min",
-      "nivel": "Intermedio",
-      "descripcion": "Plantilla de máscara en piezas para armar con foam, con espacio para ventilación.",
+      "likes": 1650,
       "materiales": [
-        "Plantilla impresa",
-        "EVA foam de 5 mm",
-        "Malla negra para los ojos",
-        "Elástico ancho"
+        { "nombre": "Tapas plásticas de botella", "precio": 0 },
+        { "nombre": "EVA foam de 2 mm", "precio": 8 },
+        { "nombre": "Elástico ancho negro (30 cm)", "precio": 3 },
+        { "nombre": "Pegamento de contacto", "precio": 15 },
+        { "nombre": "Pintura plateada", "precio": 10 }
       ],
       "pasos": [
-        "Recorta las piezas de la plantilla y trázalas en el foam.",
-        "Une las piezas empezando por el centro de la cara.",
-        "Coloca la malla y el elástico, y prueba el ajuste."
+        "Corta una banda de foam del tamaño de tu muñeca.",
+        "Pega la tapa encima como cartucho.",
+        "Agrega detalles de foam alrededor.",
+        "Pinta de plateado con bordes negros.",
+        "Agrega el elástico para ajustarlo.",
+        "Úsalos encima o debajo de los guantes."
       ],
-      "totalComentarios": 22,
       "comentarios": [],
       "valoracion": 4.5,
       "imagen": null
     },
     {
-      "id": "fotos-cosplay",
-      "titulo": "Guía: Fotos para tu cosplay",
-      "tipo": "Guía",
-      "categoria": "Originales",
-      "tema": "Fotografía",
-      "personaje": "Cualquier personaje",
+      "id": "clove-maquillaje",
+      "grupo": "clove",
+      "principal": false,
+      "titulo": "Maquillaje de Clove",
+      "tipo": "Tutorial",
+      "categoria": "Videojuegos",
+      "tema": "Maquillaje",
+      "personaje": "Clove (Valorant)",
+      "pieza": "Maquillaje",
       "autor": "LunaMakeup",
-      "likes": 960,
-      "duracion": "20 min",
-      "nivel": "Principiante",
-      "descripcion": "Poses, luz y fondos para lucir tu cosplay en fotos, aunque solo tengas un celular.",
+      "likes": 2100,
       "materiales": [
-        "Celular o cámara",
-        "Trípode",
-        "Fuente de luz suave",
-        "Fondo neutro"
+        { "nombre": "Paleta de sombras rosadas y moradas", "precio": 35 },
+        { "nombre": "Delineador negro", "precio": 15 },
+        { "nombre": "Lápiz café para pecas", "precio": 10 },
+        { "nombre": "Base y polvo", "precio": 50 },
+        { "nombre": "Spray fijador", "precio": 30 }
       ],
       "pasos": [
-        "Busca luz suave: cerca de una ventana o al atardecer.",
-        "Practica tres poses que representen al personaje.",
-        "Toma varias fotos y elige las mejores."
+        "Aplica la base con esponja húmeda.",
+        "Sella con polvo.",
+        "Sombra rosada en el párpado y morada en la esquina.",
+        "Haz un delineado gráfico.",
+        "Dibuja pecas suaves.",
+        "Fija con spray."
       ],
-      "totalComentarios": 30,
       "comentarios": [],
       "valoracion": 4.6,
       "imagen": null
-    }
-  ],
-  "proyectos": [
-    {
-      "id": "mi-primer-cosplay",
-      "titulo": "Mi primer cosplay",
-      "personaje": "Hatsune Miku",
-      "likes": 128,
-      "portada": null,
-      "pasos": [
-        {
-          "texto": "Buscar tutoriales",
-          "completado": true
-        },
-        {
-          "texto": "Descargar plantillas",
-          "completado": true
-        },
-        {
-          "texto": "Preparar materiales",
-          "completado": true
-        },
-        {
-          "texto": "Registrar avances",
-          "completado": false
-        },
-        {
-          "texto": "Compartir mi cosplay",
-          "completado": false
-        }
-      ],
-      "avances": [
-        null,
-        null,
-        null,
-        null
-      ]
     },
     {
-      "id": "raiden-shogun",
-      "titulo": "Cosplay de Raiden Shogun",
-      "personaje": "Raiden Shogun",
-      "likes": 842,
-      "portada": null,
-      "pasos": [
-        {
-          "texto": "Buscar tutoriales",
-          "completado": true
-        },
-        {
-          "texto": "Descargar plantillas",
-          "completado": true
-        },
-        {
-          "texto": "Preparar materiales",
-          "completado": true
-        },
-        {
-          "texto": "Registrar avances",
-          "completado": true
-        },
-        {
-          "texto": "Compartir mi cosplay",
-          "completado": true
-        }
+      "id": "clove-traje",
+      "grupo": "clove",
+      "principal": false,
+      "titulo": "Chaqueta y falda de Clove",
+      "tipo": "Tutorial",
+      "categoria": "Videojuegos",
+      "tema": "Costura",
+      "personaje": "Clove (Valorant)",
+      "pieza": "Traje",
+      "autor": "RenRen",
+      "likes": 1900,
+      "materiales": [
+        { "nombre": "Chaqueta oversize negra (segunda mano)", "precio": 45 },
+        { "nombre": "Falda corta morada", "precio": 30 },
+        { "nombre": "Tela rosada para detalles (1/2 m)", "precio": 10 },
+        { "nombre": "Parches y pines", "precio": 15 },
+        { "nombre": "Medias de red", "precio": 15 }
       ],
-      "avances": [
-        null,
-        null,
-        null
-      ]
+      "pasos": [
+        "Busca una chaqueta negra grande usada.",
+        "Cose detalles rosados en puños y cuello.",
+        "Agrega parches y pines.",
+        "Ajusta la falda y agrega una franja rosada.",
+        "Plancha todas las piezas.",
+        "Completa con medias de red y botas."
+      ],
+      "comentarios": [],
+      "valoracion": 4.5,
+      "imagen": null
+    },
+    {
+      "id": "link-tunica",
+      "grupo": "link",
+      "principal": false,
+      "titulo": "Túnica verde de Link",
+      "tipo": "Tutorial",
+      "categoria": "Videojuegos",
+      "tema": "Costura",
+      "personaje": "Link (The Legend of Zelda)",
+      "pieza": "Túnica",
+      "autor": "RenRen",
+      "likes": 2600,
+      "materiales": [
+        { "nombre": "Tela verde (2 m)", "precio": 30 },
+        { "nombre": "Camisa blanca manga larga", "precio": 25 },
+        { "nombre": "Calzas blancas o beige", "precio": 20 },
+        { "nombre": "Cinturón café ancho", "precio": 20 },
+        { "nombre": "Hilo verde", "precio": 3 }
+      ],
+      "pasos": [
+        "Usa una polera holgada como molde.",
+        "Corta adelante y atrás en tela verde.",
+        "Cose costados y hombros.",
+        "Haz cortes en V en el borde de abajo.",
+        "Haz el dobladillo.",
+        "Combínala con camisa, calzas y cinturón."
+      ],
+      "comentarios": [],
+      "valoracion": 4.7,
+      "imagen": null
+    },
+    {
+      "id": "link-espada",
+      "plantilla": "plantillas/link-espada.pdf",
+      "grupo": "link",
+      "principal": false,
+      "titulo": "Espada Maestra de Link",
+      "tipo": "Tutorial",
+      "categoria": "Videojuegos",
+      "tema": "Props",
+      "personaje": "Link (The Legend of Zelda)",
+      "pieza": "Espada",
+      "autor": "ForjaFoam",
+      "likes": 3300,
+      "materiales": [
+        { "nombre": "EVA foam de 10 mm (1 pliego)", "precio": 25 },
+        { "nombre": "Tubo de PVC delgado (1 m)", "precio": 10 },
+        { "nombre": "Pegamento de contacto", "precio": 20 },
+        { "nombre": "Pintura plateada y morada", "precio": 25 },
+        { "nombre": "Gema plástica amarilla", "precio": 3 }
+      ],
+      "pasos": [
+        "Descarga e imprime la plantilla de la espada.",
+        "Corta dos capas de foam con el PVC en medio.",
+        "Pégalas y lija el filo.",
+        "Arma la guarda en forma de alas.",
+        "Pinta la hoja plateada y el mango morado.",
+        "Pega la gema amarilla en la guarda."
+      ],
+      "comentarios": [],
+      "valoracion": 4.8,
+      "imagen": null
     }
   ],
   "creadores": [
-    {
-      "id": "mau-zef",
-      "nombre": "mau.zef",
-      "especialidad": "Pelucas y peinados"
-    },
     {
       "id": "renren",
       "nombre": "RenRen",
@@ -473,10 +493,10 @@
   ],
   "eventos": [
     {
-      "id": "feria-invierno",
-      "fecha": "2026-12-14",
-      "titulo": "Feria Cosplay de Invierno",
-      "lugar": "Centro Cultural Altiplano"
+      "id": "quedada-plaza",
+      "fecha": "2026-12-19",
+      "titulo": "Quedada de cosplayers (todos los sábados)",
+      "lugar": "Plaza del Estudiante, La Paz"
     },
     {
       "id": "taller-pelucas",
@@ -485,13 +505,28 @@
       "lugar": "Casa Umbral, San Pedro"
     },
     {
-      "id": "concurso-pasarela",
-      "fecha": "2027-01-10",
-      "titulo": "Concurso de pasarela",
-      "lugar": "Teatro Nuna, Achumani"
+      "id": "fotos-grupal",
+      "fecha": "2027-01-09",
+      "titulo": "Sesión de fotos grupal",
+      "lugar": "Plaza del Estudiante, La Paz"
+    },
+    {
+      "id": "feria-verano",
+      "fecha": "2027-01-16",
+      "titulo": "Feria Cosplay de Verano",
+      "lugar": "Centro Cultural Altiplano"
     }
   ],
+  "origenesComunidad": [
+    "Anime",
+    "Videojuegos",
+    "Series y películas",
+    "Cómics",
+    "Original"
+  ],
   "categoriasComunidad": [
+    "Primer cosplay",
+    "Pido opinión",
     "Pelucas",
     "Maquillaje",
     "Props",
@@ -501,28 +536,61 @@
   ],
   "publicaciones": [
     {
+      "id": "post-jinx",
+      "autor": "LunaMakeup",
+      "fecha": "2026-12-16T19:20:00",
+      "categoria": "Maquillaje",
+      "origen": "Series y películas",
+      "texto": "Mi Jinx de Arcane para la quedada del sábado. Los tatuajes de nubes los hice con delineador líquido azul y sellador en spray: no se corrieron en todo el día.",
+      "imagen": "img/Imagenes%20index/jinx.jpg",
+      "likes": 72,
+      "propio": false,
+      "comentarios": []
+    },
+    {
+      "id": "post-maniobras",
+      "autor": "ForjaFoam",
+      "fecha": "2026-12-15T17:45:00",
+      "categoria": "Props",
+      "origen": "Anime",
+      "texto": "Equipo de maniobras de Shingeki no Kyojin hecho con tubos de PVC, cajas de cartón y pintura metálica. Gasté menos de Bs 80 y pesa poquito.",
+      "imagen": "img/Imagenes%20index/equipo%20tridimensional.jpg",
+      "likes": 54,
+      "propio": false,
+      "comentarios": []
+    },
+    {
+      "id": "post-spiderman",
+      "autor": "RenRen",
+      "fecha": "2026-12-14T10:30:00",
+      "categoria": "Costura",
+      "origen": "Series y películas",
+      "texto": "Traje de Spider-Man de Marvel cosido a partir de un buzo deportivo viejo. Las telarañas las pinté con pintura textil negra y un pincel fino.",
+      "imagen": "img/Imagenes%20index/spiderman.jpg",
+      "likes": 39,
+      "propio": false,
+      "comentarios": []
+    },
+    {
       "id": "post-coletas",
       "autor": "mau.zef",
       "fecha": "2026-12-02T18:00:00",
       "categoria": "Pelucas",
+      "origen": "Anime",
       "texto": "Terminé las coletas de mi Miku. Usé clips dobles para que no se caigan con el peso y quedaron firmes todo el día.",
-      "imagen": null,
+      "imagen": "img/Imagenes%20index/peluca%20miku.jpg",
       "likes": 48,
       "propio": false,
-      "comentarios": [
-        {
-          "autor": "RenRen",
-          "texto": "¡Quedaron perfectas! ¿Cuántos clips usaste en total?"
-        }
-      ]
+      "comentarios": []
     },
     {
       "id": "post-espada",
       "autor": "ForjaFoam",
       "fecha": "2026-12-01T15:30:00",
       "categoria": "Props",
+      "origen": "Videojuegos",
       "texto": "Primera espada con alma de PVC lista para la feria. Pesa menos de 400 g y pasa el control de seguridad.",
-      "imagen": null,
+      "imagen": "img/Imagenes%20index/espada%20pvc.jpeg",
       "likes": 35,
       "propio": false,
       "comentarios": []
@@ -532,8 +600,9 @@
       "autor": "LunaMakeup",
       "fecha": "2026-11-29T11:15:00",
       "categoria": "Maquillaje",
+      "origen": "Anime",
       "texto": "Prueba de maquillaje con spray fijador: aguantó seis horas bajo los focos del escenario.",
-      "imagen": null,
+      "imagen": "img/Imagenes%20index/maquillaje.jpg",
       "likes": 61,
       "propio": false,
       "comentarios": []
@@ -543,11 +612,217 @@
       "autor": "RenRen",
       "fecha": "2026-11-27T20:40:00",
       "categoria": "Costura",
+      "origen": "Series y películas",
       "texto": "Subí la plantilla de capa medieval. Si la usan, compartan fotos para ver cómo les quedó.",
-      "imagen": null,
+      "imagen": "img/Imagenes%20index/capa%20mediaval.jpg",
       "likes": 27,
       "propio": false,
       "comentarios": []
+    },
+    {
+      "id": "post-primer",
+      "autor": "RenRen",
+      "fecha": "2026-12-10T16:00:00",
+      "categoria": "Primer cosplay",
+      "origen": "Original",
+      "texto": "Este fue mi primer cosplay, lo hice con ropa vieja y cartón. Nadie nace sabiendo, ¡anímense a empezar!",
+      "imagen": "img/Imagenes%20index/mi%20primer%20cosplay.jpg",
+      "likes": 0,
+      "propio": false,
+      "comentarios": []
+    },
+    {
+      "id": "post-opinion",
+      "autor": "LunaMakeup",
+      "fecha": "2026-12-12T11:00:00",
+      "categoria": "Pido opinión",
+      "origen": "Anime",
+      "texto": "Estoy dudando entre dos tonos de peluca para mi proyecto. ¿Cuál creen que se parece más al personaje? Acepto consejos con cariño.",
+      "imagen": "img/Imagenes%20index/peluca.jpg",
+      "likes": 0,
+      "propio": false,
+      "comentarios": []
+    }
+  ],
+  "categoriasTiendas": [
+    "Pelucas",
+    "Accesorios",
+    "Caracterización",
+    "Telas",
+    "Foami y props"
+  ],
+  "tiendas": [
+    {
+      "id": "x-zone",
+      "nombre": "X Zone",
+      "tipo": "Galería comercial",
+      "calle": "",
+      "zona": "Centro",
+      "vende": [
+        "Pelucas lisas y onduladas",
+        "Pelucas largas (80 cm a 1 m)",
+        "Pelucas de colores fantasía",
+        "Gorros y redecillas para peluca",
+        "Lentes de contacto de color",
+        "Orejas, colas y diademas",
+        "Collares, aretes y joyería anime",
+        "Llaveros y figuras",
+        "Armas y props pequeños",
+        "Pestañas postizas"
+      ],
+      "categorias": [
+        "Pelucas",
+        "Accesorios",
+        "Caracterización"
+      ],
+      "precios": [
+        { "producto": "Peluca corta", "precio": "120 – 180" },
+        { "producto": "Peluca larga", "precio": "180 – 300" },
+        { "producto": "Lentes de contacto de color", "precio": "60 – 100" },
+        { "producto": "Orejas o diadema", "precio": "25 – 60" },
+        { "producto": "Gorro para peluca", "precio": "10 – 20" }
+      ]
+    },
+    {
+      "id": "hikari-shop",
+      "nombre": "Hikari Shop",
+      "tipo": "Tienda",
+      "calle": "Av. 6 de Agosto #2006, Edif. V Centenario",
+      "zona": "Sopocachi",
+      "vende": [
+        "Pelucas de personajes",
+        "Pelucas básicas de colores",
+        "Gorros para peluca",
+        "Lentes de contacto de color",
+        "Accesorios de anime y K-pop",
+        "Orejas, colas y moños",
+        "Maquillaje de caracterización",
+        "Pestañas y delineadores",
+        "Uniformes escolares estilo anime"
+      ],
+      "categorias": [
+        "Pelucas",
+        "Accesorios",
+        "Caracterización"
+      ],
+      "precios": [
+        { "producto": "Peluca básica", "precio": "130 – 200" },
+        { "producto": "Peluca de personaje", "precio": "200 – 350" },
+        { "producto": "Lentes de contacto de color", "precio": "70 – 110" },
+        { "producto": "Accesorio de anime", "precio": "20 – 70" },
+        { "producto": "Uniforme estilo anime", "precio": "180 – 300" }
+      ]
+    },
+    {
+      "id": "papelerias",
+      "nombre": "Papelerías y librerías del centro",
+      "tipo": "Varias tiendas",
+      "calle": "Calle Comercio y Av. Mariscal Santa Cruz",
+      "zona": "Centro",
+      "vende": [
+        "Foami liso, escarchado y toalla",
+        "Foami grueso (eva) por pliego",
+        "Cartón y cartulina",
+        "Silicona en barra y pistola",
+        "Pegamento de contacto",
+        "Pintura acrílica",
+        "Pinceles y esponjas",
+        "Tijeras y cúter",
+        "Papel kraft y moldes"
+      ],
+      "categorias": [
+        "Foami y props"
+      ],
+      "precios": [
+        { "producto": "Pliego de foami liso", "precio": "4 – 8" },
+        { "producto": "Pliego de foami escarchado", "precio": "8 – 12" },
+        { "producto": "Pistola de silicona", "precio": "25 – 45" },
+        { "producto": "Barras de silicona (10)", "precio": "10 – 15" },
+        { "producto": "Pintura acrílica (frasco)", "precio": "8 – 20" }
+      ]
+    },
+    {
+      "id": "telas",
+      "nombre": "Tiendas de telas y retazos",
+      "tipo": "Varias tiendas",
+      "calle": "Calle Max Paredes y Calle Tumusla",
+      "zona": "Gran Poder",
+      "vende": [
+        "Telas por metro (raso, lino, gabardina)",
+        "Tela de licra y spandex",
+        "Cuerina y cuero sintético",
+        "Tul, organza y encaje",
+        "Retazos por kilo o por pieza",
+        "Hilos y agujas",
+        "Botones, cierres y broches",
+        "Cintas, galones y pasamanería",
+        "Entretela y guata"
+      ],
+      "categorias": [
+        "Telas"
+      ],
+      "precios": [
+        { "producto": "Raso o satín (metro)", "precio": "12 – 25" },
+        { "producto": "Licra (metro)", "precio": "20 – 35" },
+        { "producto": "Cuerina (metro)", "precio": "30 – 50" },
+        { "producto": "Retazos", "precio": "5 – 20" },
+        { "producto": "Cierre", "precio": "2 – 8" }
+      ]
+    },
+    {
+      "id": "ferreterias",
+      "nombre": "Ferreterías",
+      "tipo": "Varias tiendas",
+      "calle": "Calle Tumusla y Av. Buenos Aires",
+      "zona": "14 de Septiembre",
+      "vende": [
+        "Pintura en spray",
+        "Pintura esmalte y base",
+        "Pegamento de contacto fuerte",
+        "Cinta de embalaje y masking",
+        "Láminas de goma eva y espuma",
+        "Tubos de PVC",
+        "Alambre y mallas",
+        "Lijas",
+        "Masilla"
+      ],
+      "categorias": [
+        "Foami y props"
+      ],
+      "precios": [
+        { "producto": "Pintura en spray", "precio": "25 – 45" },
+        { "producto": "Pegamento de contacto", "precio": "15 – 35" },
+        { "producto": "Tubo de PVC (metro)", "precio": "8 – 20" },
+        { "producto": "Cinta masking", "precio": "5 – 12" },
+        { "producto": "Lija (pliego)", "precio": "2 – 5" }
+      ]
+    },
+    {
+      "id": "vendedores-online",
+      "nombre": "Vendedores locales en redes sociales",
+      "tipo": "En línea",
+      "calle": "",
+      "zona": "Entregas en La Paz y El Alto",
+      "vende": [
+        "Pelucas por pedido",
+        "Trajes completos de cosplay",
+        "Lentes de contacto de color",
+        "Maquillaje y paletas de efectos",
+        "Accesorios y joyería",
+        "Props impresos en 3D",
+        "Zapatos y botas"
+      ],
+      "categorias": [
+        "Pelucas",
+        "Accesorios",
+        "Caracterización"
+      ],
+      "precios": [
+        { "producto": "Peluca por pedido", "precio": "150 – 300" },
+        { "producto": "Traje completo", "precio": "350 – 900" },
+        { "producto": "Paleta de maquillaje", "precio": "40 – 120" },
+        { "producto": "Prop impreso en 3D", "precio": "80 – 300" }
+      ]
     }
   ]
 }

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starlix | Mi elaboración</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/functions.js" defer></script>
+</head>
+
+<body data-pagina="elaboracion">
+
+    <!-- Cabecera -->
+    <header class="navbar">
+        <a class="boton-volver" href="tutoriales.html" aria-label="Volver atrás"><i class="fa-solid fa-arrow-left"></i></a>
+        <a class="logo" href="index.html"><img src="img/logo.png" alt="">Starlix</a>
+    </header>
+
+    <!-- Contenido principal -->
+    <main>
+
+        <!-- Portada -->
+        <section class="portada">
+            <img class="portada-imagen" src="img/portada.png" alt="">
+            <div class="contenedor">
+                <p class="ceja" id="elab-ceja">Estoy elaborando</p>
+                <h1 id="elab-titulo">Mi elaboración</h1>
+                <p id="elab-personaje"></p>
+            </div>
+        </section>
+
+        <div class="contenedor">
+
+            <!-- Foto y pasos -->
+            <section class="proyecto">
+
+                <label class="foto foto-proyecto" id="foto-proyecto">
+                    <span class="cambiar-foto"><i class="fa-solid fa-camera"></i>Cambiar foto</span>
+                    <input class="input-archivo" type="file" accept="image/*" id="input-foto" aria-label="Cambiar foto de la elaboración">
+                </label>
+
+                <div class="proyecto-info">
+                    <div class="progreso">
+                        <span class="ceja">Progreso</span>
+                        <div class="barra"><div class="relleno" id="barra-pasos"></div></div>
+                        <span id="porcentaje-barra">0%</span>
+                    </div>
+                    <ul class="checklist" id="checklist"></ul>
+                </div>
+
+                <aside class="card-progreso">
+                    <h2>Mi progreso</h2>
+                    <div class="anillo" id="anillo"><strong id="porcentaje-anillo">0%</strong></div>
+                    <p id="pasos-texto">0 pasos completados</p>
+                    <p class="felicitacion" id="felicitacion" hidden>¡Pieza terminada!</p>
+                </aside>
+
+            </section>
+
+            <!-- Materiales y presupuesto -->
+            <section class="seccion">
+                <p class="ceja">Lo que necesitas</p>
+                <h2 class="titulo-seccion">Mis materiales</h2>
+                <p class="ayuda">Marca cada material cuando ya lo tengas. Su precio se suma a lo que ya gastaste.</p>
+                <ul class="checklist materiales-elaboracion" id="materiales"></ul>
+
+                <div class="formulario presupuesto">
+                    <label>Presupuesto (Bs)
+                        <input type="number" id="input-presupuesto" min="0">
+                    </label>
+                    <label>Ya gasté (Bs)
+                        <input type="number" id="input-gastado" readonly>
+                    </label>
+                </div>
+                <div class="barra"><div class="relleno" id="barra-presupuesto"></div></div>
+                <p class="presupuesto-texto" id="presupuesto-texto" aria-live="polite"></p>
+                <a class="enlace" href="tiendas.html"><i class="fa-solid fa-store"></i> ¿Dónde comprar los materiales?</a>
+            </section>
+
+            <!-- Galería de avances -->
+            <section class="seccion">
+                <header class="seccion-encabezado">
+                    <div>
+                        <p class="ceja">Galería</p>
+                        <h2 class="titulo-seccion">Mis avances</h2>
+                    </div>
+                    <div class="chips">
+                        <a class="boton boton-borde" id="btn-plantilla" download hidden><i class="fa-solid fa-download"></i> Descargar plantilla</a>
+                        <a class="boton boton-borde" id="btn-ver-tutorial" href="tutoriales.html"><i class="fa-solid fa-book-open"></i> Ver tutorial</a>
+                    </div>
+                </header>
+                <div class="avances" id="avances"></div>
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
