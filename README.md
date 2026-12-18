@@ -6,19 +6,20 @@ Comunidad de cosplay para encontrar inspiración, seguir tutoriales, descargar p
 
 | Página | Qué hace |
 |---|---|
-| `index.html` | Inicio: héroe con carrusel y buscador, accesos rápidos, recomendados y tendencias en carrusel |
-| `explorar.html` | Búsqueda en vivo, filtros por categoría, tipo, nivel y orden |
-| `recurso.html?id=...` | Ficha del tutorial o plantilla: datos, valoración, materiales, pasos, relacionados y comentarios |
-| `proyecto.html?id=...` | Mi proyecto: pasos con progreso, anillo de avance, foto y galería de avances |
-| `perfil.html` | Perfil: editar datos y foto, Mis proyectos, Guardados, Me gusta y Sobre mí |
-| `comunidad.html` | Publicaciones con foto, comentarios, me gusta, creadores destacados y eventos |
+| `index.html` | Inicio: lo último de la comunidad, categorías, creadores destacados y próximos eventos |
+| `tutoriales.html` | Tutoriales: búsqueda por pieza y los más populares |
+| `tutorial.html?id=...` | Ficha del tutorial: materiales, paso a paso, comentarios y recursos relacionados |
+| `elaboracion.html?id=...` | Mi elaboración: progreso, mis materiales y mis avances |
+| `eventos.html` | Próximos eventos |
+| `tiendas.html` | Tiendas |
+| `perfil.html` | Mi perfil |
 
 ## Requisitos
 
 - **Variables:** la paleta, las sombras y las fuentes están en `:root` de `css/estilos.css` (`--amarillo`, `--naranja`, `--rojo`, `--lavanda`, `--morado`, `--titulos`, `--cuerpo`...).
 - **Componentes:** navbar, menú lateral, botones, chips, tarjetas tipo póster, carrusel y formularios, iguales en todas las páginas.
 - **Responsive:** escritorio, tableta y móvil con media queries a 1200, 960 y 768 px. En móvil aparece la barra de navegación inferior.
-- **Datos con JSON:** todo el contenido sale de `data/datos.json` y se carga con `fetch`. Las clases `Publicacion`, `Recurso`, `Proyecto` y `Post` generan el HTML.
+- **Datos con JSON:** todo el contenido sale de `data/datos.json` y se carga con `fetch`; `js/functions.js` genera el HTML de cada página.
 - **Persistencia:** guardados, me gusta, comentarios, proyectos y perfil se guardan con `localStorage`.
 
 ## Paleta
