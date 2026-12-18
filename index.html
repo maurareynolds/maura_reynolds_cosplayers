@@ -1,119 +1,92 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Starlix | Inicio</title>
     <link rel="icon" type="image/png" href="img/logo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital@1&family=Montserrat:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="css/estilos.css">
-    <script src="js/functions.js"></script>
+    <script src="js/functions.js" defer></script>
 </head>
-<body data-pagina="inicio" class="con-hero">
 
+<body data-pagina="inicio">
+
+    <!-- Cabecera -->
     <header class="navbar">
-        <div>
-            <button type="button" class="icono-nav" id="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-lateral"><i class="fa-solid fa-bars"></i></button>
-        </div>
-        <a class="logo" href="index.html"><img class="logo-icono" src="img/logo.png" alt="">Starlix</a>
-        <div class="nav-acciones">
-            <a class="icono-nav" href="explorar.html" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass"></i></a>
-            <a class="avatar avatar-usuario" href="perfil.html" aria-label="Mi perfil"><i class="fa-solid fa-user"></i></a>
-        </div>
+        <a class="logo" href="index.html"><img src="img/logo.png" alt="">Starlix</a>
     </header>
 
-    <nav class="menu-lateral" id="menu-lateral" aria-label="Menú principal">
-        <div class="menu-encabezado">
-            <a class="logo" href="index.html"><img class="logo-icono" src="img/logo.png" alt="">Starlix</a>
-            <button type="button" class="icono-nav" id="btn-cerrar-menu" aria-label="Cerrar menú"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <p class="menu-titulo">Descubre</p>
-        <a href="index.html" data-seccion="inicio"><i class="fa-solid fa-house"></i>Inicio</a>
-        <a href="explorar.html" data-seccion="explorar"><i class="fa-regular fa-compass"></i>Explorar</a>
-        <a href="explorar.html?tipo=Tutorial"><i class="fa-solid fa-play"></i>Tutoriales</a>
-        <a href="explorar.html?tipo=Plantilla"><i class="fa-solid fa-scissors"></i>Plantillas</a>
-        <a href="explorar.html?tipo=Material"><i class="fa-solid fa-cube"></i>Materiales</a>
-        <a href="explorar.html?tipo=Gu%C3%ADa"><i class="fa-solid fa-book-open"></i>Guías</a>
-        <a href="comunidad.html" data-seccion="comunidad"><i class="fa-solid fa-users"></i>Comunidad</a>
-        <p class="menu-titulo">Mi cuenta</p>
-        <a href="proyecto.html" data-seccion="proyecto"><i class="fa-solid fa-list-check"></i>Mi proyecto</a>
-        <a href="perfil.html" data-seccion="perfil"><i class="fa-regular fa-user"></i>Mi perfil</a>
-        <a href="perfil.html#guardados"><i class="fa-regular fa-bookmark"></i>Guardados</a>
-    </nav>
-    <div class="fondo-menu oculto" id="fondo-menu"></div>
-
+    <!-- Contenido principal -->
     <main>
-        <section class="hero" aria-label="Destacados">
-            <img class="imagen-real" src="img/fondo.png" alt="">
-            <div class="contenedor hero-contenido">
-                <div class="hero-slide">
-                    <p class="ceja">Comunidad de cosplay</p>
-                    <h1>¡Encuentra inspiración para tu próximo cosplay!</h1>
-                    <p class="hero-texto">Aprende, crea y comparte con nuestra comunidad.</p>
-                </div>
-                <form class="buscador" action="explorar.html" method="get" role="search">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="search" name="q" placeholder="Buscar personajes, tutoriales o recursos..." aria-label="Buscar personajes, tutoriales o recursos">
-                    <button type="submit" class="boton" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass solo-movil"></i><span>Buscar</span></button>
-                </form>
+
+        <!-- Portada -->
+        <section class="portada portada-inicio">
+            <img class="portada-imagen" src="img/portada.png" alt="">
+            <div class="contenedor">
+                <p class="ceja">Comunidad de cosplay</p>
+                <h1>Tu cosplay, con tu presupuesto</h1>
+                <p>Aprende, ahorra y comparte con otros cosplayers de La Paz.</p>
             </div>
         </section>
 
+
+        <!-- Accesos rápidos -->
         <div class="contenedor accesos-envoltura">
             <nav class="accesos" aria-label="Accesos rápidos">
-                <a class="acceso" href="explorar.html"><i class="fa-regular fa-compass"></i>Explorar</a>
-                <a class="acceso" href="explorar.html?tipo=Tutorial"><i class="fa-solid fa-play"></i>Tutoriales</a>
-                <a class="acceso" href="explorar.html?tipo=Plantilla"><i class="fa-solid fa-scissors"></i>Plantillas</a>
-                <a class="acceso" href="explorar.html?tipo=Material"><i class="fa-solid fa-cube"></i>Materiales</a>
-                <a class="acceso" href="explorar.html?tipo=Gu%C3%ADa"><i class="fa-solid fa-book-open"></i>Guías</a>
-                <a class="acceso" href="comunidad.html"><i class="fa-solid fa-users"></i>Comunidad</a>
+                <a class="acceso" href="tutoriales.html"><i class="fa-solid fa-play"></i>Tutoriales</a>
+                <a class="acceso" href="tiendas.html"><i class="fa-solid fa-store"></i>Tiendas</a>
+                <a class="acceso" href="perfil.html"><i class="fa-solid fa-user"></i>Mi perfil</a>
             </nav>
         </div>
 
-        <section class="contenedor seccion">
-            <div class="seccion-encabezado">
-                <div>
-                    <p class="ceja">Aprende paso a paso</p>
-                    <h2 class="titulo-seccion">Recomendados</h2>
-                </div>
-                <a class="ver-todo" href="explorar.html?tipo=Tutorial">Ver todo <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-            <div class="recomendados" id="lista-recomendados"></div>
-        </section>
 
-        <section class="banda-naranja seccion" aria-labelledby="titulo-tendencias">
-            <div class="contenedor">
-                <h2 class="titulo-seccion titulo-lineas" id="titulo-tendencias">Tendencias en cosplay</h2>
-                <div class="carrusel">
-                    <button type="button" class="flecha flecha-izquierda" aria-label="Ver anteriores" aria-controls="lista-tendencias"><i class="fa-solid fa-chevron-left"></i></button>
-                    <div class="carrusel-pista" id="lista-tendencias" aria-label="Tendencias"></div>
-                    <button type="button" class="flecha flecha-derecha" aria-label="Ver siguientes" aria-controls="lista-tendencias"><i class="fa-solid fa-chevron-right"></i></button>
-                </div>
-            </div>
-        </section>
+        <!-- Comunidad -->
+        <section class="contenedor contenedor-ancho seccion">
 
-        <section class="banner-comunidad">
-            <img class="imagen-real" src="img/fondo.png" alt="">
-            <div class="contenedor banner-contenido">
+            <header class="seccion-encabezado">
                 <div>
                     <p class="ceja">Comunidad Starlix</p>
-                    <h2>Únete a nuestra comunidad</h2>
-                    <p>Comparte tus creaciones, sigue a otros creadores y forma parte de Starlix.</p>
+                    <h2 class="titulo-seccion">Lo último de la comunidad</h2>
                 </div>
-                <a class="boton" href="comunidad.html">Registrarse <i class="fa-solid fa-arrow-right"></i></a>
+            </header>
+
+            <div class="comunidad">
+
+                <!-- Categorías -->
+                <aside class="caja comunidad-categorias">
+                    <h2>Categorías</h2>
+                    <div class="categorias" id="categorias" role="group" aria-label="Filtrar por categoría"></div>
+                </aside>
+
+                <!-- Publicaciones -->
+                <div>
+                    <div class="chips chips-origen" id="chips-origen" role="group" aria-label="Filtrar por origen del personaje"></div>
+                    <div class="feed" id="feed"></div>
+                    <button type="button" class="boton boton-ver-mas" id="btn-ver-mas" hidden>Ver más</button>
+                </div>
+
+                <!-- Creadores y eventos -->
+                <aside class="lateral">
+                    <section class="caja">
+                        <h2>Creadores destacados</h2>
+                        <ul id="lista-creadores"></ul>
+                    </section>
+                    <section class="caja">
+                        <h2>Próximos eventos</h2>
+                        <ul id="lista-eventos"></ul>
+                        <a class="enlace" href="eventos.html">Ver todos <i class="fa-solid fa-arrow-right"></i></a>
+                    </section>
+                </aside>
+
             </div>
+
         </section>
+
     </main>
 
-    <nav class="barra-inferior solo-movil" aria-label="Navegación rápida">
-        <a href="index.html" data-seccion="inicio"><i class="fa-solid fa-house"></i>Inicio</a>
-        <a href="explorar.html" data-seccion="explorar"><i class="fa-regular fa-compass"></i>Explorar</a>
-        <a href="proyecto.html?nuevo=1" class="boton-crear" aria-label="Crear nuevo proyecto"><i class="fa-solid fa-plus"></i></a>
-        <a href="perfil.html" data-seccion="perfil"><i class="fa-regular fa-user"></i>Perfil</a>
-    </nav>
-
 </body>
+
 </html>
